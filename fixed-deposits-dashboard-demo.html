@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Fixed Deposits Dashboard - Term Investments | Aptivo</title>
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        /* ===================================================
+           GLOBAL & LAYOUT VARIABLES (common-style + mc-style)
+           =================================================== */
+        :root {
+            --sidebar-width: 300px;
+            --header-height: 60px;
+        }
+
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            :root {
+                --sidebar-width: 240px;
+            }
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #f8f9fa;
+            color: #334155;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            background: linear-gradient(135deg, #3BB77E 0%, #0d9488 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.5px;
+            font-family: "Poppins", sans-serif;
+            color: #ffffff;
+        }
+
+        .material-icons-round {
+            font-size: 20px;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        /* ===================================================
+           DARK SIDEBAR SHELL (mc-style.css)
+           =================================================== */
+        .navbar-aside {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: #1c2333;
+            padding: 0 12px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, width 0.3s ease;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+        }
+
+        .navbar-aside::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .navbar-aside::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+        }
+
+        .aside-top {
+            padding: 18px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .navbar-aside nav {
+            flex: 1;
+            padding: 6px 0 18px;
+        }
+
+        .menu-aside {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-aside .menu-item {
+            margin-bottom: 4px;
+        }
+
+        .menu-aside .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            color: #aab2c5;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .menu-aside .menu-link .icon {
+            font-size: 20px;
+            color: #7d87a0;
+            transition: color 0.2s ease;
+        }
+
+        .menu-aside .menu-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+
+        .menu-aside .menu-link:hover .icon {
+            color: #ffffff;
+        }
+
+        .menu-aside .menu-item.active > .menu-link,
+        .menu-aside .menu-item.open > .menu-link {
+            background: #2c355082;
+            color: #ffffff;
+        }
+
+        .menu-aside .menu-item.active > .menu-link .icon,
+        .menu-aside .menu-item.open > .menu-link .icon {
+            color: #5b8def;
+        }
+
+        .menu-aside .submenu {
+            margin-left: 18px;
+            padding-left: 12px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.12);
+            list-style: none;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .menu-aside .submenu li {
+            margin: 2px 0;
+        }
+
+        .menu-aside .submenu li a,
+        .menu-aside .submenu .menu-item > .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 7px;
+            color: #8b92a8;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .menu-aside .submenu li a:hover,
+        .menu-aside .submenu .menu-item > .menu-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .menu-aside .submenu li.active > a {
+            background: #5b8def1f;
+            color: #5b8def;
+            font-weight: 600;
+        }
+
+        .submenu-dot {
+            font-size: 7px !important;
+            color: #5b8def;
+            flex-shrink: 0;
+        }
+
+        .collapse-submenu { display: none; }
+        .collapse-submenu.show { display: block; }
+
+        /* ===================================================
+           TOP HEADER & MAIN WRAPPER
+           =================================================== */
+        .main-header.navbar {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--header-height);
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+            border-bottom: 1px solid #dee2e6;
+            z-index: 1040;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3%;
+            transition: left 0.3s ease;
+        }
+
+        .main-wrap {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height));
+            background-color: #f8f9fa;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-wrap .content-main {
+            padding: 30px 3%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-mobile {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: #333;
+            line-height: 1;
+        }
+
+        .screen-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1045;
+            cursor: pointer;
+        }
+
+        .screen-overlay.show {
+            display: block;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            min-width: 240px;
+        }
+
+        .profile-header .profile-avatar {
+            font-size: 64px;
+            color: #3BB77E;
+            margin-bottom: 10px;
+        }
+
+        .profile-header span.role-pill {
+            margin-top: 6px;
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(59, 183, 126, 0.18);
+            color: #198754;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        /* Theme primary button accent */
+        .btn.btn-primary {
+            background-color: #3BB77E;
+            border-color: #3BB77E;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn.btn-primary:hover {
+            background-color: #29A56C;
+            border-color: #29A56C;
+        }
+
+        .btn-outline-primary {
+            color: #0284c7;
+            border-color: #0284c7;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+        }
+
+        /* ===================================================
+           FIXED DEPOSITS & FUND MODULE CSS (fund-fd-module.css)
+           =================================================== */
+        .fund-hero {
+            background: linear-gradient(135deg, #1b3a4b 0%, #2c5364 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .fund-kpi-card {
+            background: #334155;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            height: 100%;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .fund-kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+        }
+
+        .fund-kpi-card .kpi-label {
+            color: rgba(255, 255, 255, 0.88);
+            letter-spacing: 0.4px;
+        }
+
+        .fund-kpi-card .kpi-value {
+            color: #ffffff;
+        }
+
+        .fund-kpi-card .kpi-sub {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .fund-kpi-statutory {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+        }
+
+        .fund-kpi-designated {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            box-shadow: 0 4px 14px rgba(3, 105, 161, 0.28);
+        }
+
+        .fund-kpi-operational {
+            background: linear-gradient(135deg, #047857 0%, #059669 100%);
+            box-shadow: 0 4px 14px rgba(4, 120, 87, 0.28);
+        }
+
+        .fund-kpi-total {
+            background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+            box-shadow: 0 4px 14px rgba(67, 56, 202, 0.28);
+        }
+
+        .fund-table-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .fund-table-card > .card-header {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%) !important;
+            border-bottom: 1px solid #bfdbfe !important;
+        }
+
+        .fund-table-card > .card-body {
+            background: #ffffff;
+        }
+
+        .fd-gl-panel {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd !important;
+            border-radius: 10px;
+        }
+
+        .fd-badge-active { background: #dcfce7; color: #15803d; }
+        .fd-badge-matured { background: #fef3c7; color: #b45309; }
+        .fd-badge-renewed { background: #e0f2fe; color: #0369a1; }
+        .fd-badge-liquidated { background: #e2e8f0; color: #475569; }
+        .fd-badge-cancelled { background: #fee2e2; color: #b91c1c; }
+
+        .table th {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            color: #475569;
+            padding: 11px 14px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            font-size: 13.5px;
+            color: #334155;
+            padding: 12px 14px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-aside {
+                transform: translateX(-100%);
+            }
+
+            body.offcanvas-active .navbar-aside {
+                transform: translateX(0);
+            }
+
+            .main-header.navbar {
+                left: 0;
+            }
+
+            .main-wrap {
+                margin-left: 0;
+            }
+
+            .btn-mobile {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="screen-overlay" id="screenOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="navbar-aside" id="offcanvas_aside">
+        <div class="aside-top">
+            <a href="#dashboard" class="brand-wrap">
+                <span class="brand-logo-badge">A</span>
+                <span class="brand-name">Aptivo</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="menu-aside">
+                <li class="menu-item">
+                    <a class="menu-link" href="#mc-dashboard">
+                        <i class="icon material-icons-round">home</i>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link" href="#users">
+                        <i class="icon material-icons-round">group</i>
+                        <span class="text">Users</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link" href="#helpdesk">
+                        <i class="icon material-icons-round">support_agent</i>
+                        <span class="text">Helpdesk</span>
+                    </a>
+                </li>
+
+                <!-- Finance and Accounts (Active / Expanded) -->
+                <li class="menu-item has-submenu active open">
+                    <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#finance-accounts-submenu" aria-expanded="true">
+                        <i class="icon material-icons-round">account_balance</i>
+                        <span class="text">Finance and Accounts</span>
+                    </a>
+                    <ul class="submenu collapse-submenu show" id="finance-accounts-submenu">
+                        <li class="menu-item">
+                            <a href="#income-tracker">
+                                <i class="material-icons-round submenu-dot">circle</i>
+                                Income Tracker
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#expense-tracker">
+                                <i class="material-icons-round submenu-dot">circle</i>
+                                Expense Tracker
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#vouchers">
+                                <i class="material-icons-round submenu-dot">circle</i>
+                                Vouchers
+                            </a>
+                        </li>
+
+                        <!-- Fixed Deposits (FD) [Current Asset Side] -->
+                        <li class="menu-item has-submenu active open">
+                            <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#fixed-deposits-submenu" aria-expanded="true">
+                                <i class="icon material-icons-round">lock_clock</i>
+                                <span class="text">Fixed Deposits</span>
+                            </a>
+                            <ul class="submenu collapse-submenu show" id="fixed-deposits-submenu">
+                                <li class="active">
+                                    <a href="#fd-dashboard">
+                                        <i class="material-icons-round submenu-dot">circle</i>
+                                        Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#fd-register">
+                                        <i class="material-icons-round submenu-dot">circle</i>
+                                        Fixed Deposits
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Fund Management [Liability / Reserves Side] -->
+                        <li class="menu-item has-submenu">
+                            <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#fund-management-submenu" aria-expanded="false">
+                                <i class="icon material-icons-round">savings</i>
+                                <span class="text">Fund Management</span>
+                            </a>
+                            <ul class="submenu collapse-submenu" id="fund-management-submenu">
+                                <li>
+                                    <a href="#fund-master">
+                                        <i class="material-icons-round submenu-dot">circle</i>
+                                        Fund Master
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#fund-transactions">
+                                        <i class="material-icons-round submenu-dot">circle</i>
+                                        Fund Transactions
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="menu-item">
+                            <a href="#general-ledger">
+                                <i class="material-icons-round submenu-dot">circle</i>
+                                General Ledger
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="main-header navbar">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-icon btn-mobile me-2" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">
+                <i class="material-icons-round">apps</i>
+            </button>
+        </div>
+        <div class="col-nav">
+            <ul class="nav align-items-center gap-2">
+                <li class="dropdown nav-item">
+                    <a class="dropdown-toggle d-flex align-items-center gap-2 px-2 py-1 border text-decoration-none text-dark"
+                       style="border-radius: 0.5rem; font-size: 14px;"
+                       data-bs-toggle="dropdown" href="#" id="dropdownAccount" aria-expanded="false">
+                        <i class="material-icons-round fs-4 text-secondary">account_circle</i>
+                        Committee
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="dropdownAccount">
+                        <div class="profile-header">
+                            <i class="material-icons-round profile-avatar">account_circle</i>
+                            <h6 class="mb-0 fw-bold">Rajesh Kulkarni</h6>
+                            <p class="text-muted small mb-1">treasurer@greenwoodheights.in</p>
+                            <p class="text-primary small fw-bold mb-1">
+                                <i class="material-icons-round fs-6 me-1">business</i>Greenwood Heights CHS Ltd.
+                            </p>
+                            <span class="role-pill">Hon. Treasurer</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT (Exact Mirror of dashboard.blade.php) -->
+    <main class="main-wrap">
+        <section class="content-main">
+            <!-- Hero Header -->
+            <div class="fund-hero">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-light text-dark px-2 py-1 fw-semibold" style="font-size:11px;">CURRENT ASSET</span>
+                        </div>
+                        <h4 class="text-white fw-bold mb-1">Fixed Deposits Dashboard</h4>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="#fd-register" class="btn btn-primary btn-sm px-3 shadow-sm d-inline-flex align-items-center">
+                            <i class="material-icons-round me-1" style="font-size:16px;">format_list_bulleted</i> Fixed Deposits Register
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Cards (Live Portfolio Metrics) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="fund-kpi-card fund-kpi-designated">
+                        <div class="kpi-label small text-uppercase fw-semibold mb-1">Total Invested</div>
+                        <h4 class="kpi-value fw-bold mb-1">₹45,00,000.00</h4>
+                        <small class="kpi-sub">5 Active / Matured Deposits</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="fund-kpi-card fund-kpi-operational">
+                        <div class="kpi-label small text-uppercase fw-semibold mb-1">Accrued Interest</div>
+                        <h4 class="kpi-value fw-bold mb-1">₹2,84,650.00</h4>
+                        <small class="kpi-sub">Est. Maturity: ₹48,28,334.00</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="fund-kpi-card fund-kpi-statutory">
+                        <div class="kpi-label small text-uppercase fw-semibold mb-1">Maturing &le; 30 Days</div>
+                        <h4 class="kpi-value fw-bold mb-1">2 Deposits</h4>
+                        <small class="kpi-sub">₹15,00,000.00 Volume</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="fund-kpi-card fund-kpi-total">
+                        <div class="kpi-label small text-uppercase fw-semibold mb-1">Weighted Avg ROI</div>
+                        <h4 class="kpi-value fw-bold mb-1">7.35% p.a.</h4>
+                        <small class="kpi-sub">Annual Portfolio Yield</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank-wise Allocation & Portfolio Breakdown -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-6">
+                    <div class="card fund-table-card shadow-sm h-100">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold text-dark">Bank-wise Portfolio Allocation</h6>
+                            <span class="badge bg-light text-muted border">4 Institutions</span>
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column justify-content-between">
+                            <div class="d-flex flex-column gap-3">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="small fw-semibold text-dark">State Bank of India</span>
+                                            <small class="text-muted">(2 FDRs)</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="small fw-bold font-monospace text-dark">₹18,00,000.00</span>
+                                            <small class="text-muted ms-1">(40.0%)</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 40%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="small fw-semibold text-dark">ICICI Bank</span>
+                                            <small class="text-muted">(1 FDR)</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="small fw-bold font-monospace text-dark">₹12,00,000.00</span>
+                                            <small class="text-muted ms-1">(26.7%)</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 26.7%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="small fw-semibold text-dark">Bank of Baroda</span>
+                                            <small class="text-muted">(1 FDR)</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="small fw-bold font-monospace text-dark">₹10,00,000.00</span>
+                                            <small class="text-muted ms-1">(22.2%)</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 22.2%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="small fw-semibold text-dark">HDFC Bank</span>
+                                            <small class="text-muted">(1 FDR)</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="small fw-bold font-monospace text-dark">₹5,00,000.00</span>
+                                            <small class="text-muted ms-1">(11.1%)</small>
+                                        </div>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 11.1%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center text-muted small">
+                                <span>Current Assets • Term Deposits</span>
+                                <a href="#fd-register" class="text-primary text-decoration-none fw-semibold">View Register &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card fund-table-card shadow-sm h-100">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold text-dark">Portfolio Breakdown by Payout &amp; Status</h6>
+                            <span class="badge bg-light text-muted border">All Fixed Deposits</span>
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6 col-sm-3">
+                                        <div class="p-2 border rounded text-center bg-light">
+                                            <small class="text-muted d-block" style="font-size: 11px;">Active</small>
+                                            <h5 class="mb-0 fw-bold text-success mt-1">4</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <div class="p-2 border rounded text-center bg-light">
+                                            <small class="text-muted d-block" style="font-size: 11px;">Matured</small>
+                                            <h5 class="mb-0 fw-bold text-warning mt-1">1</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <div class="p-2 border rounded text-center bg-light">
+                                            <small class="text-muted d-block" style="font-size: 11px;">Renewed</small>
+                                            <h5 class="mb-0 fw-bold text-primary mt-1">2</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <div class="p-2 border rounded text-center bg-light">
+                                            <small class="text-muted d-block" style="font-size: 11px;">Liquidated</small>
+                                            <h5 class="mb-0 fw-bold text-secondary mt-1">1</h5>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="fd-gl-panel p-3">
+                                    <h6 class="small fw-bold text-dark mb-2">Payout Mechanism Split (Active / Matured)</h6>
+                                    <div class="d-flex flex-column gap-2">
+                                        <div class="d-flex justify-content-between align-items-center small">
+                                            <span class="text-dark fw-semibold">Cumulative (On Maturity) <span class="text-muted fw-normal">(3)</span></span>
+                                            <span class="font-monospace fw-bold text-dark">₹30,00,000.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center small">
+                                            <span class="text-dark fw-semibold">Monthly Interest Payout <span class="text-muted fw-normal">(1)</span></span>
+                                            <span class="font-monospace fw-bold text-dark">₹10,00,000.00</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center small">
+                                            <span class="text-dark fw-semibold">Quarterly Interest Payout <span class="text-muted fw-normal">(1)</span></span>
+                                            <span class="font-monospace fw-bold text-dark">₹5,00,000.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small">
+                                <span class="text-muted">Total Active Principal: <strong class="font-monospace">₹45,00,000.00</strong></span>
+                                <a href="#fd-register" class="text-primary text-decoration-none fw-semibold">Manage Deposits &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maturity Schedule & Active Deposits Table -->
+            <div class="card fund-table-card shadow-sm mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-bold text-dark">Maturity Schedule &amp; Active Deposits (5)</h6>
+                    <span class="badge bg-light text-muted border">Ordered by Maturity Date</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>FDR # / Bank</th>
+                                    <th>Payout Type</th>
+                                    <th class="text-end">Principal (₹)</th>
+                                    <th>Rate / Tenure</th>
+                                    <th>Maturity Date</th>
+                                    <th class="text-end">Est. Maturity (₹)</th>
+                                    <th class="text-end">Accrued (₹)</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">SBI-FDR-2025-312</div>
+                                        <small class="text-muted">State Bank of India • Indiranagar Br.</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Cumulative (On Maturity)</span>
+                                    </td>
+                                    <td class="text-end font-monospace fw-semibold">₹8,00,000.00</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small">7.30% p.a.</div>
+                                        <small class="text-muted">12 Months</small>
+                                    </td>
+                                    <td>
+                                        <div>25 Nov 2026</div>
+                                        <span class="badge bg-danger-subtle text-danger" style="font-size:11px;">Matured 6d ago</span>
+                                    </td>
+                                    <td class="text-end font-monospace">₹8,60,016.00</td>
+                                    <td class="text-end font-monospace text-success">₹58,400.00</td>
+                                    <td>
+                                        <span class="badge fd-badge-matured px-2 py-1" style="font-size:11px;">Matured</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#fd-register" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:12px;">
+                                            Manage
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">SBI-FDR-2025-104</div>
+                                        <small class="text-muted">State Bank of India • Indiranagar Br.</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Cumulative (On Maturity)</span>
+                                    </td>
+                                    <td class="text-end font-monospace fw-semibold">₹10,00,000.00</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small">7.40% p.a.</div>
+                                        <small class="text-muted">12 Months</small>
+                                    </td>
+                                    <td>
+                                        <div>12 Dec 2026</div>
+                                        <span class="badge bg-warning-subtle text-warning-emphasis" style="font-size:11px;">In 11 days</span>
+                                    </td>
+                                    <td class="text-end font-monospace">₹10,76,078.00</td>
+                                    <td class="text-end font-monospace text-success">₹71,840.00</td>
+                                    <td>
+                                        <span class="badge fd-badge-active px-2 py-1" style="font-size:11px;">Active</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#fd-register" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:12px;">
+                                            Manage
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">HDFC-FDR-2025-218</div>
+                                        <small class="text-muted">HDFC Bank • Koramangala Br.</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Quarterly Interest Payout</span>
+                                    </td>
+                                    <td class="text-end font-monospace fw-semibold">₹5,00,000.00</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small">7.25% p.a.</div>
+                                        <small class="text-muted">18 Months</small>
+                                    </td>
+                                    <td>
+                                        <div>24 Dec 2026</div>
+                                        <span class="badge bg-warning-subtle text-warning-emphasis" style="font-size:11px;">In 23 days</span>
+                                    </td>
+                                    <td class="text-end font-monospace">₹5,00,000.00</td>
+                                    <td class="text-end font-monospace text-success">₹18,125.00</td>
+                                    <td>
+                                        <span class="badge fd-badge-active px-2 py-1" style="font-size:11px;">Active</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#fd-register" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:12px;">
+                                            Manage
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">ICICI-FDR-2025-089</div>
+                                        <small class="text-muted">ICICI Bank • MG Road Br.</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Cumulative (On Maturity)</span>
+                                    </td>
+                                    <td class="text-end font-monospace fw-semibold">₹12,00,000.00</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small">7.50% p.a.</div>
+                                        <small class="text-muted">24 Months</small>
+                                    </td>
+                                    <td>
+                                        <div>15 Mar 2027</div>
+                                        <small class="text-muted">In 104 days</small>
+                                    </td>
+                                    <td class="text-end font-monospace">₹13,92,240.00</td>
+                                    <td class="text-end font-monospace text-success">₹1,18,500.00</td>
+                                    <td>
+                                        <span class="badge fd-badge-active px-2 py-1" style="font-size:11px;">Active</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#fd-register" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:12px;">
+                                            Manage
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">BOB-FDR-2026-041</div>
+                                        <small class="text-muted">Bank of Baroda • HSR Layout Br.</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border">Monthly Interest Payout</span>
+                                    </td>
+                                    <td class="text-end font-monospace fw-semibold">₹10,00,000.00</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark small">7.20% p.a.</div>
+                                        <small class="text-muted">36 Months</small>
+                                    </td>
+                                    <td>
+                                        <div>10 May 2029</div>
+                                        <small class="text-muted">In 891 days</small>
+                                    </td>
+                                    <td class="text-end font-monospace">₹10,00,000.00</td>
+                                    <td class="text-end font-monospace text-success">₹17,785.00</td>
+                                    <td>
+                                        <span class="badge fd-badge-active px-2 py-1" style="font-size:11px;">Active</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#fd-register" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:12px;">
+                                            Manage
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounting & TDS Reference Row -->
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card fund-table-card shadow-sm h-100">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold text-dark">Standard General Ledger Entries</h6>
+                            <span class="badge bg-light text-muted border">Auto-Posted Vouchers</span>
+                        </div>
+                        <div class="card-body p-3">
+                            <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-2">
+                                <li><strong class="text-dark">Placement (CV):</strong> Dr. Fixed Deposits (Asset) | Cr. Source Bank Account (Asset)</li>
+                                <li><strong class="text-dark">Accrual (JV):</strong> Dr. Accrued Interest on FD (Asset) | Cr. Interest on Fixed Deposits (Income)</li>
+                                <li><strong class="text-dark">Encashment (RC):</strong> Dr. Destination Bank &amp; TDS Receivable | Cr. Fixed Deposits &amp; Accrued Interest</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card fund-table-card shadow-sm h-100">
+                        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold text-dark">TDS u/s 194A &amp; Compliance</h6>
+                            <span class="badge bg-light text-muted border">Form 15G / Tax</span>
+                        </div>
+                        <div class="card-body p-3">
+                            <p class="small text-muted mb-0" style="line-height: 1.55;">
+                                Societies may claim TDS exemption on bank FD interest under Section 194A upon filing exemption declarations or Form 15G. Any TDS deducted at maturity or renewal is automatically recorded under <strong class="text-dark">TDS Receivable on FD (Asset)</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bootstrap JS & Minimal Sidebar Interaction -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const overlay = document.getElementById('screenOverlay');
+
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', function () {
+                    document.body.classList.toggle('offcanvas-active');
+                    overlay.classList.toggle('show');
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function () {
+                    document.body.classList.remove('offcanvas-active');
+                    overlay.classList.remove('show');
+                });
+            }
+
+            document.querySelectorAll('.toggle-menu').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    const targetSel = this.getAttribute('data-target');
+                    const submenu = document.querySelector(targetSel);
+                    const parentItem = this.closest('.menu-item');
+                    if (submenu && parentItem) {
+                        const isOpen = submenu.classList.contains('show');
+                        submenu.classList.toggle('show', !isOpen);
+                        parentItem.classList.toggle('open', !isOpen);
+                        this.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
