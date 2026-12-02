@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aptivo Mock Screens</title>
+    <style>
+        body { max-width: 700px; margin: 40px auto; padding: 0 16px; font: 16px Arial, sans-serif; color: #222; }
+        [role="tablist"] { display: flex; gap: 8px; border-bottom: 1px solid #ccc; }
+        [role="tab"] { padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+        [role="tab"][aria-selected="true"] { border-bottom: 2px solid #087c71; font-weight: bold; }
+        [role="tabpanel"] { padding: 20px 12px; }
+        [hidden] { display: none; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div role="tablist" aria-label="Dashboard information">
+        <button id="screens-tab" role="tab" aria-selected="true" aria-controls="screens-panel">Mock Screens</button>
+        <button id="maintenance-tab" role="tab" aria-selected="false" aria-controls="maintenance-panel" tabindex="-1">Document</button>
+    </div>
+
+    <section id="screens-panel" role="tabpanel" aria-labelledby="screens-tab">
+        <h2><time datetime="2026-12-01">1.12.2026</time></h2>
+        <ul>
+            <li><a href="fund-management-dashboard-demo.html">Fund Management Dashboard</a></li>
+            <li><a href="fixed-deposits-dashboard-demo.html">Fixed Deposits Dashboard</a></li>
+        </ul>
+    </section>
+
+    <section id="maintenance-panel" role="tabpanel" aria-labelledby="maintenance-tab" hidden>
+        <h2><time datetime="2026-12-02">2.12.2026</time></h2>
+        <ul>
+            <li><a href="Finance/Aptivo_Income_Tracker_Client_Guide.pdf">Income Tracker Client Guide</a></li>
+            <li><a href="Finance/Aptivo_Income_Tracker_Developer_Specification.pdf">Income Tracker Developer Specification</a></li>
+        </ul>
+    </section>
+
+    <script>
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+        function activateTab(tab) {
+            tabs.forEach((item) => {
+                const selected = item === tab;
+                item.setAttribute('aria-selected', String(selected));
+                item.tabIndex = selected ? 0 : -1;
+                document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+            });
+            tab.focus();
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => activateTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    activateTab(tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
