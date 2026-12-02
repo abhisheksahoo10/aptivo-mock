@@ -3,38 +3,49 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aptivo Mock Screens</title>
+    <title>Aptivo</title>
     <style>
-        body { max-width: 700px; margin: 40px auto; padding: 0 16px; font: 16px Arial, sans-serif; color: #222; }
-        [role="tablist"] { display: flex; gap: 8px; border-bottom: 1px solid #ccc; }
-        [role="tab"] { padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-        [role="tab"][aria-selected="true"] { border-bottom: 2px solid #087c71; font-weight: bold; }
-        [role="tabpanel"] { padding: 20px 12px; }
+        body { margin: 0; padding: 48px 16px; background: #f4f7f8; color: #1d2939; font: 16px Arial, sans-serif; }
+        main { max-width: 720px; margin: auto; padding: 28px; border: 1px solid #e3e9ec; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px #173b4610; }
+        h1 { margin: 0 0 24px; color: #173b46; font-size: 30px; }
+        [role="tablist"] { display: flex; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #e3e9ec; }
+        [role="tab"] { padding: 10px 14px; border: 0; border-radius: 7px; background: none; color: #5b6870; font: inherit; cursor: pointer; }
+        [role="tab"]:hover { background: #f2f7f6; }
+        [role="tab"][aria-selected="true"] { background: #e8f4f1; color: #087c71; font-weight: bold; }
+        [role="tab"]:focus-visible, a:focus-visible { outline: 2px solid #087c71; outline-offset: 2px; }
+        [role="tabpanel"] { padding: 12px 4px; }
+        h2 { margin: 12px 0; font-size: 18px; }
         [hidden] { display: none; }
-        li { margin: 10px 0; }
+        ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        a { display: block; padding: 13px 15px; border: 1px solid #e3e9ec; border-radius: 8px; color: #176b65; text-decoration: none; }
+        a:hover { border-color: #9dcfc5; background: #f8fcfb; }
+        @media (max-width: 520px) { body { padding: 20px 12px; } main { padding: 20px 16px; } }
     </style>
 </head>
 <body>
-    <div role="tablist" aria-label="Dashboard information">
-        <button id="screens-tab" role="tab" aria-selected="true" aria-controls="screens-panel">Mock Screens</button>
-        <button id="maintenance-tab" role="tab" aria-selected="false" aria-controls="maintenance-panel" tabindex="-1">Document</button>
-    </div>
+    <main>
+        <h1>Aptivo</h1>
+        <div role="tablist" aria-label="Dashboard information">
+            <button id="screens-tab" role="tab" aria-selected="true" aria-controls="screens-panel">Mock Screens</button>
+            <button id="maintenance-tab" role="tab" aria-selected="false" aria-controls="maintenance-panel" tabindex="-1">Document</button>
+        </div>
 
-    <section id="screens-panel" role="tabpanel" aria-labelledby="screens-tab">
-        <h2><time datetime="2026-12-01">1.12.2026</time></h2>
-        <ul>
-            <li><a href="fund-management-dashboard-demo.html">Fund Management Dashboard</a></li>
-            <li><a href="fixed-deposits-dashboard-demo.html">Fixed Deposits Dashboard</a></li>
-        </ul>
-    </section>
+        <section id="screens-panel" role="tabpanel" aria-labelledby="screens-tab">
+            <h2><time datetime="2026-12-01">1.12.2026</time></h2>
+            <ul>
+                <li><a href="fund-management-dashboard-demo.html">Fund Management Dashboard</a></li>
+                <li><a href="fixed-deposits-dashboard-demo.html">Fixed Deposits Dashboard</a></li>
+            </ul>
+        </section>
 
-    <section id="maintenance-panel" role="tabpanel" aria-labelledby="maintenance-tab" hidden>
-        <h2><time datetime="2026-12-02">2.12.2026</time></h2>
-        <ul>
-            <li><a href="Finance/Aptivo_Income_Tracker_Client_Guide.pdf">Income Tracker Client Guide</a></li>
-            <li><a href="Finance/Aptivo_Income_Tracker_Developer_Specification.pdf">Income Tracker Developer Specification</a></li>
-        </ul>
-    </section>
+        <section id="maintenance-panel" role="tabpanel" aria-labelledby="maintenance-tab" hidden>
+            <h2><time datetime="2026-12-02">2.12.2026</time></h2>
+            <ul>
+                <li><a href="Finance/Aptivo_Income_Tracker_Client_Guide.pdf">Income Tracker Client Guide</a></li>
+                <li><a href="Finance/Aptivo_Income_Tracker_Developer_Specification.pdf">Income Tracker Developer Specification</a></li>
+            </ul>
+        </section>
+    </main>
 
     <script>
         const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
