@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Penalty to Flat — Aptivo Committee Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           APTIVO COMMITTEE PORTAL DESIGN TOKENS
+           Matches layouts/committee.blade.php, mc-style.css & main.css
+        ========================================================= */
+        :root {
+            --sidebar-width: 270px;
+            --header-height: 60px;
+            --sidebar-bg: #1c2333;
+            --sidebar-text: #aab2c5;
+            --sidebar-icon: #7d87a0;
+            --sidebar-accent: #5b8def;
+            --sidebar-active-bg: rgba(44, 53, 80, 0.51);
+            --canvas-bg: #f4f6f9;
+            --surface: #ffffff;
+            --border: #dee2e6;
+            --border-soft: #eef2f6;
+            --primary: #3BB77E;
+            --primary-hover: #29A56C;
+            --text-dark: #1f2937;
+            --text-body: #374151;
+            --text-muted: #6c757d;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--canvas-bg);
+            color: var(--text-body);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; font-size: inherit; }
+        button { cursor: pointer; }
+
+        svg.icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================================
+           DARK SIDEBAR (committee/common/sidenavbar.blade.php)
+        ========================================================= */
+        .navbar-aside {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            padding: 0 12px 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            overflow-y: auto;
+            transition: transform 0.25s ease;
+        }
+
+        .aside-top {
+            padding: 16px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 10px;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3BB77E 0%, #259a65 100%);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .menu-aside { list-style: none; margin: 0; padding: 0; }
+        .menu-item { margin-bottom: 4px; }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .menu-link svg.icon { color: var(--sidebar-icon); width: 19px; height: 19px; }
+        .menu-link:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+        .menu-link:hover svg.icon { color: #ffffff; }
+
+        .menu-item.active > .menu-link,
+        .menu-item.open > .menu-link {
+            background: var(--sidebar-active-bg);
+            color: #ffffff;
+        }
+
+        .menu-item.active > .menu-link svg.icon,
+        .menu-item.open > .menu-link svg.icon {
+            color: var(--sidebar-accent);
+        }
+
+        .menu-caret { margin-left: auto; font-size: 11px; opacity: 0.7; }
+
+        .submenu {
+            margin: 4px 0 6px 18px;
+            padding-left: 12px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.14);
+            list-style: none;
+        }
+
+        .submenu li a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border-radius: 7px;
+            color: #8b92a8;
+            font-size: 13px;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .submenu li a:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+        .submenu li.active a { background: rgba(91, 141, 239, 0.14); color: #7ca7ff; font-weight: 700; }
+
+        .submenu-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--sidebar-accent);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           TOP HEADER (committee/common/header.blade.php)
+        ========================================================= */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--header-height);
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1040;
+            transition: left 0.25s ease;
+        }
+
+        .btn-mobile {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 8px;
+            color: var(--text-dark);
+        }
+
+        .account-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           MAIN WORKSPACE
+        ========================================================= */
+        .main-wrap {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 26px 28px 44px;
+            min-height: calc(100vh - var(--header-height));
+            transition: margin-left 0.25s ease;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .content-title {
+            margin: 0;
+            font-family: 'Poppins', 'Lato', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .content-subtitle {
+            margin: 3px 0 0;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        /* Buttons matching main.css */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-sm { padding: 4px 10px; font-size: 12.5px; }
+
+        .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+        .btn-secondary { background: #6c757d; color: #ffffff; }
+        .btn-secondary:hover { background: #5c636a; }
+
+        .btn-outline-secondary { background: #ffffff; color: #4b5563; border-color: #ced4da; }
+        .btn-outline-secondary:hover { background: #f3f4f6; }
+
+        .btn-outline-success { background: #ffffff; color: #198754; border-color: #198754; }
+        .btn-outline-success:hover { background: #d1e7dd; }
+
+        .btn-outline-warning { background: #ffffff; color: #b45309; border-color: #f59e0b; }
+        .btn-outline-warning:hover { background: #fef3c7; }
+
+        .btn-outline-danger { background: #ffffff; color: #dc3545; border-color: #dc3545; }
+        .btn-outline-danger:hover { background: #dc3545; color: #ffffff; }
+
+        /* Summary Strip */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+
+        .stat-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        .stat-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Card & Filters */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid #edf0f4;
+            background: #ffffff;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13.5px;
+        }
+
+        textarea.form-control {
+            height: auto;
+            min-height: 76px;
+            padding: 8px 12px;
+            resize: vertical;
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 183, 126, 0.14);
+        }
+
+        .card-body { padding: 18px; }
+
+        /* Table */
+        .table-responsive { width: 100%; overflow-x: auto; }
+
+        table.penalty-table {
+            width: 100%;
+            min-width: 960px;
+            border-collapse: collapse;
+        }
+
+        table.penalty-table thead th {
+            padding: 11px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #495057;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        table.penalty-table tbody td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: middle;
+            font-size: 13.5px;
+        }
+
+        table.penalty-table tbody tr:hover { background: #f8fafc; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-cat { background: #e0f2fe; color: #0369a1; }
+        .badge-offense-1 { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .badge-offense-2 { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+        .badge-offense-3 { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .status-pending { background: #fff7ed; color: #c2410c; }
+        .status-paid { background: #d1fae5; color: #065f46; }
+        .status-warning { background: #f1f5f9; color: #475569; }
+
+        .actions-cell {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           ASSIGN PENALTY MODAL
+        ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.52);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1200;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-dialog {
+            background: #ffffff;
+            width: min(600px, 100%);
+            max-height: 92vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--text-dark); }
+
+        .btn-close {
+            background: transparent;
+            border: 0;
+            font-size: 22px;
+            line-height: 1;
+            color: var(--text-muted);
+            padding: 0 4px;
+        }
+
+        .modal-body { padding: 18px 20px; overflow-y: auto; }
+        .mb-3 { margin-bottom: 14px; }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Resident Info Strip */
+        .flat-info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Auto-Selected Matrix Box */
+        .matrix-preview {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .matrix-tiers {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tier-pill {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tier-pill strong {
+            display: block;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        .tier-pill.selected {
+            border: 2px solid var(--primary);
+            background: #ecfdf5;
+            color: #065f46;
+        }
+
+        .tier-pill.selected strong {
+            color: #065f46;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #dee2e6;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1c2333;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 1300;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 991px) {
+            .navbar-aside { transform: translateX(-100%); }
+            body.offcanvas-active .navbar-aside { transform: translateX(0); }
+            .main-header { left: 0; }
+            .main-wrap { margin-left: 0; padding: 18px 16px 36px; }
+            .btn-mobile { display: inline-flex; }
+            .stats-row, .filter-row, .row-2, .matrix-tiers { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         DARK SIDEBAR (committee/common/sidenavbar)
+    ====================================================== -->
+    <aside class="navbar-aside">
+        <div class="aside-top">
+            <a href="javascript:void(0)" class="brand-wrap">
+                <div class="brand-logo">A</div>
+                <span class="brand-name">Aptivo</span>
+            </a>
+        </div>
+
+        <nav>
+            <ul class="menu-aside">
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <span>Users</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <span>Helpdesk</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Gate Keeper</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <span>Resident Management</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+
+                <!-- ACTIVE: Community Rules Submenu -->
+                <li class="menu-item active open">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+                        <span>Community Rules</span>
+                        <span class="menu-caret">&#9662;</span>
+                    </a>
+                    <ul class="submenu">
+                        <li>
+                            <a href="penalty-matrix-mockup.html">
+                                <span class="submenu-dot"></span> Rules &amp; Penalty Matrix
+                            </a>
+                        </li>
+                        <li class="active">
+                            <a href="assign-penalty-mockup.html">
+                                <span class="submenu-dot"></span> Assign Flat Penalty
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+                        <span>Finance and Accounts</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- =====================================================
+         TOP HEADER (committee/common/header)
+    ====================================================== -->
+    <header class="main-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button type="button" class="btn-mobile" onclick="document.body.classList.toggle('offcanvas-active')" aria-label="Menu">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <span style="font-size:13px;color:var(--text-muted);font-weight:600;">Emerald Heights CHS</span>
+        </div>
+
+        <div class="account-pill">
+            <svg class="icon" style="color:#6c757d;width:20px;height:20px;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Committee</span>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+    <main class="main-wrap">
+        <div class="content-header">
+            <div>
+                <h2 class="content-title">Flat Penalties</h2>
+                <p class="content-subtitle">Assign community rule penalties to flats based on offense count and track payment status.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="penalty-matrix-mockup.html" class="btn btn-outline-secondary">
+                    View Penalty Matrix
+                </a>
+                <button type="button" class="btn btn-primary" onclick="openAssignModal()">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Assign Penalty to Flat
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Total Assigned</div>
+                    <div class="stat-num" id="statTotalCount">5</div>
+                    <div class="stat-sub">Logged rule violations</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(91,141,239,0.14);color:#3b6fd8;">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Pending Collection</div>
+                    <div class="stat-num" id="statPendingAmt" style="color:#c2410c;">&#8377;2,500</div>
+                    <div class="stat-sub" id="statPendingCount">2 unpaid penalties</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(245,158,11,0.14);color:#d97706;">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Collected</div>
+                    <div class="stat-num" id="statPaidAmt" style="color:#065f46;">&#8377;2,000</div>
+                    <div class="stat-sub" id="statPaidCount">1 settled penalty</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(59,183,126,0.14);color:#248657;">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Table Card -->
+        <div class="card">
+            <header class="card-header">
+                <div class="filter-row">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search flat, resident, or rule..." oninput="renderTable()">
+                    <select id="blockFilter" class="form-select" onchange="renderTable()">
+                        <option value="">All Blocks</option>
+                        <option value="Tower A">Tower A</option>
+                        <option value="Tower B">Tower B</option>
+                        <option value="Tower C">Tower C</option>
+                    </select>
+                    <select id="statusFilter" class="form-select" onchange="renderTable()">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Warning">Warning Only</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="penalty-table">
+                        <thead>
+                            <tr>
+                                <th style="width:65px;">ID</th>
+                                <th>Flat &amp; Resident</th>
+                                <th>Community Rule</th>
+                                <th>Offense</th>
+                                <th>Penalty Amount</th>
+                                <th>Date &amp; Remark</th>
+                                <th>Status</th>
+                                <th style="text-align:right;width:215px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="penaltiesTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="showingText">Showing 5 of 5 records</span>
+                    <span>Offense count auto-increments per flat &amp; rule</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================
+         ASSIGN PENALTY TO FLAT MODAL
+    ====================================================== -->
+    <div class="modal-backdrop" id="assignModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="modal-title">Assign Penalty to Flat</h5>
+                <button type="button" class="btn-close" onclick="closeAssignModal()">&times;</button>
+            </div>
+            <form id="assignForm" onsubmit="saveAssignedPenalty(event)">
+                <div class="modal-body">
+                    <!-- Step 1: Select Block & Flat -->
+                    <div class="row-2 mb-3">
+                        <div>
+                            <label class="form-label" for="formBlock">Block / Tower <span style="color:#dc3545;">*</span></label>
+                            <select id="formBlock" class="form-select" required onchange="populateFlats()">
+                                <option value="Tower A">Tower A</option>
+                                <option value="Tower B">Tower B</option>
+                                <option value="Tower C">Tower C</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label" for="formFlat">Flat / Unit <span style="color:#dc3545;">*</span></label>
+                            <select id="formFlat" class="form-select" required onchange="updatePenaltyCalculation()"></select>
+                        </div>
+                    </div>
+
+                    <!-- Auto-loaded Resident Context -->
+                    <div class="flat-info-box mb-3" id="residentInfoBox">
+                        <div>
+                            <strong>Resident:</strong> <span id="infoResidentName">Ananya Deshmukh (Owner)</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-muted);" id="infoPriorRuleCount">
+                            Past penalties on flat: 1
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Community Rule -->
+                    <div class="mb-3">
+                        <label class="form-label" for="formRule">Community Rule Violated <span style="color:#dc3545;">*</span></label>
+                        <select id="formRule" class="form-select" required onchange="updatePenaltyCalculation()"></select>
+                    </div>
+
+                    <!-- Step 3: Auto-Detected Matrix Slab -->
+                    <div class="matrix-preview mb-3">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                            <strong style="font-size:13px;color:#065f46;" id="detectedLabel">
+                                Auto-Detected: 2nd Offense (1 prior violation for this rule)
+                            </strong>
+                            <span style="font-size:12px;color:#047857;">From Penalty Matrix</span>
+                        </div>
+                        <div class="matrix-tiers">
+                            <div class="tier-pill" id="pillTier1">
+                                1st Offense
+                                <strong id="valTier1">Warning (₹0)</strong>
+                            </div>
+                            <div class="tier-pill" id="pillTier2">
+                                2nd Offense
+                                <strong id="valTier2">₹1,000</strong>
+                            </div>
+                            <div class="tier-pill" id="pillTier3">
+                                3rd+ Offense
+                                <strong id="valTier3">₹2,500</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amount (Auto-filled, editable if committee overrides) & Date -->
+                    <div class="row-2 mb-3">
+                        <div>
+                            <label class="form-label" for="formAmount">Final Penalty Amount (&#8377;)</label>
+                            <input type="number" id="formAmount" class="form-control" min="0" step="50" required>
+                            <small style="color:var(--text-muted);font-size:11.5px;">Auto-filled from matrix (editable if needed)</small>
+                        </div>
+                        <div>
+                            <label class="form-label" for="formDate">Violation Date <span style="color:#dc3545;">*</span></label>
+                            <input type="date" id="formDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="formRemark">Remark / Evidence Note</label>
+                        <textarea id="formRemark" class="form-control" placeholder="e.g. Vehicle MH-12-AB-4321 parked in visitor slot B-04 (Reported by Gatekeeper)"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAssignModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Assign Penalty</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* Same rules as penalty-matrix-mockup.html */
+        const rulesCatalog = [
+            { id: 1, title: "Wrong Slot / Fire Lane Parking", category: "Parking", tier1: 0, tier2: 1000, tier3: 2500 },
+            { id: 2, title: "Quiet Hours Violation (10 PM – 6 AM)", category: "Noise", tier1: 0, tier2: 1000, tier3: 2000 },
+            { id: 3, title: "Pets Unleashed / Waste Not Cleaned", category: "Pets", tier1: 500, tier2: 1000, tier3: 2000 },
+            { id: 4, title: "Corridor Garbage / Shoe Rack Obstruction", category: "Garbage & Hygiene", tier1: 0, tier2: 500, tier3: 1000 },
+            { id: 5, title: "Move-In / Renovation Without MC Approval", category: "Renovation & Move-In", tier1: 1500, tier2: 3000, tier3: 5000 },
+            { id: 6, title: "Clubhouse & Pool Misuse / Overstay", category: "Amenities", tier1: 0, tier2: 1000, tier3: 2500 }
+        ];
+
+        const flatsByBlock = {
+            "Tower A": [
+                { flat: "101", resident: "Rohan Sharma", type: "Owner" },
+                { flat: "104", resident: "Ananya Deshmukh", type: "Owner" },
+                { flat: "302", resident: "Neha Joshi", type: "Tenant" }
+            ],
+            "Tower B": [
+                { flat: "205", resident: "Karan Patel", type: "Owner" },
+                { flat: "402", resident: "Vikram Mehta", type: "Tenant" }
+            ],
+            "Tower C": [
+                { flat: "501", resident: "Priya Iyer", type: "Owner" },
+                { flat: "705", resident: "Suresh Nair", type: "Owner" }
+            ]
+        };
+
+        let assignedPenalties = [
+            {
+                id: 105,
+                block: "Tower A",
+                flat: "104",
+                resident: "Ananya Deshmukh (Owner)",
+                ruleId: 1,
+                ruleTitle: "Wrong Slot / Fire Lane Parking",
+                category: "Parking",
+                offenseNo: 2,
+                amount: 1000,
+                date: "2026-12-02",
+                remark: "Car parked in Block A fire lane near lift lobby",
+                status: "Pending"
+            },
+            {
+                id: 104,
+                block: "Tower B",
+                flat: "402",
+                resident: "Vikram Mehta (Tenant)",
+                ruleId: 5,
+                ruleTitle: "Move-In / Renovation Without MC Approval",
+                category: "Renovation & Move-In",
+                offenseNo: 1,
+                amount: 1500,
+                date: "2026-12-01",
+                remark: "Carpentry work started without NOC",
+                status: "Pending"
+            },
+            {
+                id: 103,
+                block: "Tower C",
+                flat: "705",
+                resident: "Suresh Nair (Owner)",
+                ruleId: 3,
+                ruleTitle: "Pets Unleashed / Waste Not Cleaned",
+                category: "Pets",
+                offenseNo: 3,
+                amount: 2000,
+                date: "2026-11-28",
+                remark: "3rd repeat complaint in central garden",
+                status: "Paid"
+            },
+            {
+                id: 102,
+                block: "Tower A",
+                flat: "104",
+                resident: "Ananya Deshmukh (Owner)",
+                ruleId: 1,
+                ruleTitle: "Wrong Slot / Fire Lane Parking",
+                category: "Parking",
+                offenseNo: 1,
+                amount: 0,
+                date: "2026-11-15",
+                remark: "First warning issued by security guard",
+                status: "Warning"
+            },
+        ];
+
+        let nextPenaltyId = 106;
+
+        function formatINR(val) {
+            return "₹" + Number(val || 0).toLocaleString("en-IN");
+        }
+
+        function esc(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function offenseLabel(n) {
+            if (n === 1) return "1st Offense";
+            if (n === 2) return "2nd Offense";
+            return "3rd+ Offense";
+        }
+
+        function renderTable() {
+            const search = document.getElementById("searchInput").value.trim().toLowerCase();
+            const block = document.getElementById("blockFilter").value;
+            const status = document.getElementById("statusFilter").value;
+
+            const filtered = assignedPenalties.filter(p => {
+                const mSearch = !search ||
+                    `${p.block} - ${p.flat}`.toLowerCase().includes(search) ||
+                    p.resident.toLowerCase().includes(search) ||
+                    p.ruleTitle.toLowerCase().includes(search) ||
+                    p.remark.toLowerCase().includes(search);
+                const mBlock = !block || p.block === block;
+                const mStatus = !status || p.status === status;
+                return mSearch && mBlock && mStatus;
+            });
+
+            const tbody = document.getElementById("penaltiesTableBody");
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted);">No assigned flat penalties found.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(p => {
+                    const offClass = p.offenseNo === 1 ? "badge-offense-1" : (p.offenseNo === 2 ? "badge-offense-2" : "badge-offense-3");
+                    const stClass = p.status === "Pending" ? "status-pending"
+                        : p.status === "Paid" ? "status-paid"
+                        : "status-warning";
+
+                    const amountText = p.amount === 0
+                        ? `<span style="color:var(--text-muted);font-weight:700;">Warning (₹0)</span>`
+                        : `<strong style="color:var(--text-dark);">${formatINR(p.amount)}</strong>`;
+
+                    const actionButtons = p.status === "Pending"
+                        ? `<button type="button" class="btn btn-sm btn-outline-success" onclick="updatePenaltyStatus(${p.id}, 'Paid')">Mark Paid</button>`
+                        : `<button type="button" class="btn btn-sm btn-outline-secondary" disabled>${p.status}</button>`;
+
+                    return `
+                        <tr>
+                            <td>#${p.id}</td>
+                            <td>
+                                <strong>${esc(p.block)} - ${esc(p.flat)}</strong>
+                                <div style="font-size:12px;color:var(--text-muted);">${esc(p.resident)}</div>
+                            </td>
+                            <td>
+                                <strong>${esc(p.ruleTitle)}</strong>
+                                <div style="margin-top:3px;"><span class="badge badge-cat">${esc(p.category)}</span></div>
+                            </td>
+                            <td><span class="badge ${offClass}">${offenseLabel(p.offenseNo)}</span></td>
+                            <td>${amountText}</td>
+                            <td>
+                                <div style="font-weight:600;">${esc(p.date)}</div>
+                                <div style="font-size:12px;color:var(--text-muted);max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(p.remark)}">${esc(p.remark || "—")}</div>
+                            </td>
+                            <td><span class="badge ${stClass}">${p.status === "Warning" ? "Warning Only" : p.status}</span></td>
+                            <td>
+                                <div class="actions-cell">
+                                    ${actionButtons}
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deletePenalty(${p.id})">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            // Update Stats
+            const pendingItems = assignedPenalties.filter(p => p.status === "Pending");
+            const paidItems = assignedPenalties.filter(p => p.status === "Paid");
+            const pendingSum = pendingItems.reduce((s, p) => s + Number(p.amount), 0);
+            const paidSum = paidItems.reduce((s, p) => s + Number(p.amount), 0);
+
+            document.getElementById("showingText").textContent = `Showing ${filtered.length} of ${assignedPenalties.length} records`;
+            document.getElementById("statTotalCount").textContent = assignedPenalties.length;
+            document.getElementById("statPendingAmt").textContent = formatINR(pendingSum);
+            document.getElementById("statPendingCount").textContent = `${pendingItems.length} unpaid ${pendingItems.length === 1 ? "penalty" : "penalties"}`;
+            document.getElementById("statPaidAmt").textContent = formatINR(paidSum);
+            document.getElementById("statPaidCount").textContent = `${paidItems.length} settled ${paidItems.length === 1 ? "penalty" : "penalties"}`;
+        }
+
+        /* =========================================================
+           ASSIGN PENALTY MODAL LOGIC
+        ========================================================= */
+        function populateRulesDropdown() {
+            const sel = document.getElementById("formRule");
+            sel.innerHTML = rulesCatalog.map(r =>
+                `<option value="${r.id}">${esc(r.title)} (${esc(r.category)})</option>`
+            ).join("");
+        }
+
+        function populateFlats() {
+            const block = document.getElementById("formBlock").value;
+            const list = flatsByBlock[block] || [];
+            const sel = document.getElementById("formFlat");
+            sel.innerHTML = list.map(f =>
+                `<option value="${f.flat}">${f.flat} — ${f.resident} (${f.type})</option>`
+            ).join("");
+            updatePenaltyCalculation();
+        }
+
+        function updatePenaltyCalculation() {
+            const block = document.getElementById("formBlock").value;
+            const flat = document.getElementById("formFlat").value;
+            const ruleId = Number(document.getElementById("formRule").value);
+
+            const flatObj = (flatsByBlock[block] || []).find(f => f.flat === flat);
+            const ruleObj = rulesCatalog.find(r => r.id === ruleId);
+            if (!flatObj || !ruleObj) return;
+
+            // Total past violations on this flat (any rule)
+            const totalFlatHistory = assignedPenalties.filter(p => p.block === block && p.flat === flat).length;
+            // Prior violations on this flat for this specific rule
+            const priorForRule = assignedPenalties.filter(
+                p => p.block === block && p.flat === flat && p.ruleId === ruleId
+            ).length;
+
+            const nextOffense = Math.min(priorForRule + 1, 3);
+
+            document.getElementById("infoResidentName").textContent = `${flatObj.resident} (${flatObj.type})`;
+            document.getElementById("infoPriorRuleCount").textContent = `Past records on ${block} - ${flat}: ${totalFlatHistory}`;
+
+            document.getElementById("valTier1").textContent = ruleObj.tier1 === 0 ? "Warning (₹0)" : formatINR(ruleObj.tier1);
+            document.getElementById("valTier2").textContent = formatINR(ruleObj.tier2);
+            document.getElementById("valTier3").textContent = formatINR(ruleObj.tier3);
+
+            document.getElementById("pillTier1").classList.toggle("selected", nextOffense === 1);
+            document.getElementById("pillTier2").classList.toggle("selected", nextOffense === 2);
+            document.getElementById("pillTier3").classList.toggle("selected", nextOffense >= 3);
+
+            const amt = nextOffense === 1 ? ruleObj.tier1 : (nextOffense === 2 ? ruleObj.tier2 : ruleObj.tier3);
+            document.getElementById("formAmount").value = amt;
+
+            document.getElementById("detectedLabel").textContent =
+                `Auto-Detected: ${offenseLabel(nextOffense)} (${priorForRule} prior ${priorForRule === 1 ? "violation" : "violations"} for this rule)`;
+        }
+
+        function openAssignModal() {
+            populateRulesDropdown();
+            populateFlats();
+            document.getElementById("formDate").value = new Date().toISOString().split("T")[0];
+            document.getElementById("formRemark").value = "";
+            document.getElementById("assignModal").classList.add("open");
+        }
+
+        function closeAssignModal() {
+            document.getElementById("assignModal").classList.remove("open");
+        }
+
+        function saveAssignedPenalty(e) {
+            e.preventDefault();
+            const block = document.getElementById("formBlock").value;
+            const flat = document.getElementById("formFlat").value;
+            const ruleId = Number(document.getElementById("formRule").value);
+            const amount = Number(document.getElementById("formAmount").value || 0);
+            const date = document.getElementById("formDate").value;
+            const remark = document.getElementById("formRemark").value.trim();
+
+            const flatObj = (flatsByBlock[block] || []).find(f => f.flat === flat);
+            const ruleObj = rulesCatalog.find(r => r.id === ruleId);
+
+            const priorForRule = assignedPenalties.filter(
+                p => p.block === block && p.flat === flat && p.ruleId === ruleId
+            ).length;
+            const offenseNo = Math.min(priorForRule + 1, 3);
+
+            assignedPenalties.unshift({
+                id: nextPenaltyId++,
+                block,
+                flat,
+                resident: `${flatObj.resident} (${flatObj.type})`,
+                ruleId,
+                ruleTitle: ruleObj.title,
+                category: ruleObj.category,
+                offenseNo,
+                amount,
+                date,
+                remark: remark || `${offenseLabel(offenseNo)} logged by Committee`,
+                status: amount === 0 ? "Warning" : "Pending"
+            });
+
+            closeAssignModal();
+            renderTable();
+            showToast(amount === 0
+                ? `Warning issued to ${block} - ${flat}`
+                : `Penalty of ${formatINR(amount)} assigned to ${block} - ${flat}`
+            );
+        }
+
+        function updatePenaltyStatus(id, newStatus) {
+            const p = assignedPenalties.find(x => x.id === id);
+            if (!p) return;
+            p.status = newStatus;
+            renderTable();
+            showToast(`Penalty #${id} marked as ${newStatus}.`);
+        }
+
+        function deletePenalty(id) {
+            if (!confirm(`Delete penalty record #${id}?`)) return;
+            assignedPenalties = assignedPenalties.filter(x => x.id !== id);
+            renderTable();
+            showToast(`Penalty #${id} deleted.`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>

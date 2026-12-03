@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Rules &amp; Penalty Matrix — Aptivo Committee Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           APTIVO COMMITTEE PORTAL DESIGN TOKENS
+           Matches layouts/committee.blade.php, mc-style.css & main.css
+        ========================================================= */
+        :root {
+            --sidebar-width: 270px;
+            --header-height: 60px;
+            --sidebar-bg: #1c2333;
+            --sidebar-text: #aab2c5;
+            --sidebar-icon: #7d87a0;
+            --sidebar-accent: #5b8def;
+            --canvas-bg: #f4f6f9;
+            --surface: #ffffff;
+            --border: #dee2e6;
+            --border-soft: #eef2f6;
+            --primary: #3BB77E;
+            --primary-hover: #29A56C;
+            --text-dark: #1f2937;
+            --text-body: #374151;
+            --text-muted: #6c757d;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--canvas-bg);
+            color: var(--text-body);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; font-size: inherit; }
+        button { cursor: pointer; }
+
+        svg.icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================================
+           DARK SIDEBAR (committee/common/sidenavbar.blade.php)
+        ========================================================= */
+        .navbar-aside {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            padding: 0 12px 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            overflow-y: auto;
+            transition: transform 0.25s ease;
+        }
+
+        .aside-top {
+            padding: 16px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 10px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3BB77E 0%, #259a65 100%);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .menu-aside { list-style: none; margin: 0; padding: 0; }
+        .menu-item { margin-bottom: 4px; }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .menu-link svg.icon { color: var(--sidebar-icon); width: 19px; height: 19px; }
+        .menu-link:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+        .menu-link:hover svg.icon { color: #ffffff; }
+
+        .menu-item.active > .menu-link {
+            background: linear-gradient(90deg, rgba(91, 141, 239, 0.16), transparent);
+            border-left: 3px solid var(--sidebar-accent);
+            padding-left: 11px;
+            color: #ffffff;
+        }
+
+        .menu-item.active > .menu-link svg.icon { color: var(--sidebar-accent); }
+        .menu-caret { margin-left: auto; font-size: 11px; opacity: 0.7; }
+
+        /* =========================================================
+           TOP HEADER (committee/common/header.blade.php)
+        ========================================================= */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--header-height);
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1040;
+            transition: left 0.25s ease;
+        }
+
+        .btn-mobile {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 8px;
+            color: var(--text-dark);
+        }
+
+        .account-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           MAIN WORKSPACE
+        ========================================================= */
+        .main-wrap {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 26px 28px 44px;
+            min-height: calc(100vh - var(--header-height));
+            transition: margin-left 0.25s ease;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .content-title {
+            margin: 0;
+            font-family: 'Poppins', 'Lato', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .content-subtitle {
+            margin: 3px 0 0;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        /* Buttons matching main.css */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-sm {
+            padding: 4px 10px;
+            font-size: 12.5px;
+        }
+
+        .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+        .btn-secondary { background: #6c757d; color: #ffffff; }
+        .btn-secondary:hover { background: #5c636a; }
+
+        .btn-outline-primary { background: #ffffff; color: #0d6efd; border-color: #0d6efd; }
+        .btn-outline-primary:hover { background: #0d6efd; color: #ffffff; }
+
+        .btn-outline-warning { background: #ffffff; color: #b45309; border-color: #f59e0b; }
+        .btn-outline-warning:hover { background: #fef3c7; }
+
+        .btn-outline-success { background: #ffffff; color: #198754; border-color: #198754; }
+        .btn-outline-success:hover { background: #d1e7dd; }
+
+        .btn-outline-danger { background: #ffffff; color: #dc3545; border-color: #dc3545; }
+        .btn-outline-danger:hover { background: #dc3545; color: #ffffff; }
+
+        /* Simple 3-card Summary Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+
+        .stat-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Main Card (Matches community_rules/index.blade.php) */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid #edf0f4;
+            background: #ffffff;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr;
+            gap: 12px;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13.5px;
+        }
+
+        textarea.form-control {
+            height: auto;
+            min-height: 82px;
+            padding: 8px 12px;
+            resize: vertical;
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 183, 126, 0.14);
+        }
+
+        .card-body { padding: 18px; }
+
+        /* Table */
+        .table-responsive { width: 100%; overflow-x: auto; }
+
+        table.rules-table {
+            width: 100%;
+            min-width: 920px;
+            border-collapse: collapse;
+        }
+
+        table.rules-table thead th {
+            padding: 11px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #495057;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        table.rules-table tbody td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: middle;
+            font-size: 13.5px;
+        }
+
+        table.rules-table tbody tr:hover { background: #f8fafc; }
+
+        .desc-truncate {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            max-width: 240px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-cat { background: #e0f2fe; color: #0369a1; }
+        .badge-active { background: #d1fae5; color: #065f46; }
+        .badge-inactive { background: #fee2e2; color: #991b1b; }
+
+        /* Simple Penalty Amount Pills */
+        .fine-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .fine-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .fine-1 { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .fine-2 { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+        .fine-3 { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .fine-sub {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .actions-cell {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+
+        .table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        /* Modal (Matches Bootstrap Modal in community_rules/index.blade.php) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1200;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-dialog {
+            background: #ffffff;
+            width: min(560px, 100%);
+            max-height: 92vh;
+            border-radius: 8px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--text-dark); }
+
+        .btn-close {
+            background: transparent;
+            border: 0;
+            font-size: 22px;
+            line-height: 1;
+            color: var(--text-muted);
+            padding: 0 4px;
+        }
+
+        .modal-body { padding: 18px 20px; overflow-y: auto; }
+        .mb-3 { margin-bottom: 14px; }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .penalty-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #dee2e6;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1c2333;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 1300;
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 991px) {
+            .navbar-aside { transform: translateX(-100%); }
+            body.offcanvas-active .navbar-aside { transform: translateX(0); }
+            .main-header { left: 0; }
+            .main-wrap { margin-left: 0; padding: 18px 16px 36px; }
+            .btn-mobile { display: inline-flex; }
+            .stats-row, .filter-row, .penalty-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         DARK SIDEBAR (Matches committee/common/sidenavbar)
+    ====================================================== -->
+    <aside class="navbar-aside">
+        <div class="aside-top">
+            <a href="javascript:void(0)" class="brand-wrap">
+                <div class="brand-logo">A</div>
+                <span class="brand-name">Aptivo</span>
+            </a>
+        </div>
+
+        <nav>
+            <ul class="menu-aside">
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <span>Users</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <span>Helpdesk</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span>Gate Keeper</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <span>Resident Management</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                        <span>Vehicle Management</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/></svg>
+                        <span>Announcements</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span>Amenities and Events</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+                        <span>Community Rules</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+                        <span>Finance and Accounts</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- =====================================================
+         TOP HEADER (Matches committee/common/header)
+    ====================================================== -->
+    <header class="main-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button type="button" class="btn-mobile" onclick="document.body.classList.toggle('offcanvas-active')" aria-label="Menu">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </div>
+
+        <div class="account-pill">
+            <svg class="icon" style="color:#6c757d;width:20px;height:20px;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Committee</span>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         MAIN CONTENT (Extends existing Community Rules page)
+    ====================================================== -->
+    <main class="main-wrap">
+        <div class="content-header">
+            <div>
+                <h2 class="content-title">Community Rules &amp; Penalty Matrix</h2>
+                <p class="content-subtitle">Manage society rules and set 1st, 2nd, and 3rd+ offense penalty slabs.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="openModal()">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add New Rule
+            </button>
+        </div>
+
+        <!-- Simple Summary Strip -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Total Rules</div>
+                    <div class="stat-num" id="statTotal">7</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(91,141,239,0.14);color:#3b6fd8;">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Active Rules</div>
+                    <div class="stat-num" id="statActive">6</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(59,183,126,0.14);color:#248657;">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Categories</div>
+                    <div class="stat-num" id="statCategories">6</div>
+                </div>
+                <div class="stat-icon" style="background:rgba(245,158,11,0.14);color:#d97706;">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Table Card (Matches committee/community_rules/index.blade.php) -->
+        <div class="card">
+            <header class="card-header">
+                <div class="filter-row">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search rules..." oninput="renderTable()">
+                    <select id="categoryFilter" class="form-select" onchange="renderTable()">
+                        <option value="">All Categories</option>
+                        <option value="Parking">Parking</option>
+                        <option value="Noise">Noise</option>
+                        <option value="Pets">Pets</option>
+                        <option value="Garbage & Hygiene">Garbage &amp; Hygiene</option>
+                        <option value="Renovation & Move-In">Renovation &amp; Move-In</option>
+                        <option value="Amenities">Amenities</option>
+                    </select>
+                    <select id="statusFilter" class="form-select" onchange="renderTable()">
+                        <option value="">All Status</option>
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="rules-table">
+                        <thead>
+                            <tr>
+                                <th style="width:60px;">ID</th>
+                                <th>Rule &amp; Description</th>
+                                <th>Category</th>
+                                <th>1st Offense</th>
+                                <th>2nd Offense</th>
+                                <th>3rd+ Offense</th>
+                                <th>Status</th>
+                                <th style="text-align:right;width:210px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rulesTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="showingText">Showing 7 of 7 rules</span>
+                    <span>Created &amp; managed by Management Committee</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================
+         ADD / EDIT RULE + PENALTY MODAL
+    ====================================================== -->
+    <div class="modal-backdrop" id="ruleModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Add Community Rule</h5>
+                <button type="button" class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="ruleForm" onsubmit="saveRule(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+
+                    <div class="mb-3">
+                        <label class="form-label" for="ruleTitle">Title <span style="color:#dc3545;">*</span></label>
+                        <input type="text" id="ruleTitle" class="form-control" required placeholder="e.g. No Overnight Guest Parking">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="ruleCategory">Category <span style="color:#dc3545;">*</span></label>
+                        <select id="ruleCategory" class="form-select">
+                            <option value="">Select Category</option>
+                            <option value="Parking">Parking</option>
+                            <option value="Noise">Noise</option>
+                            <option value="Pets">Pets</option>
+                            <option value="Garbage & Hygiene">Garbage &amp; Hygiene</option>
+                            <option value="Renovation & Move-In">Renovation &amp; Move-In</option>
+                            <option value="Amenities">Amenities</option>
+                        </select>
+                        <small style="color:var(--text-muted);font-size:12px;">Or type new category name below:</small>
+                        <input type="text" id="ruleNewCategory" class="form-control" style="margin-top:4px;" placeholder="New Category (e.g. Safety, Visitors)">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="ruleDesc">Description <span style="color:#dc3545;">*</span></label>
+                        <textarea id="ruleDesc" class="form-control" required placeholder="Full description of the community rule..."></textarea>
+                    </div>
+
+                    <!-- Simple 3-Tier Penalty Inputs -->
+                    <div class="mb-3">
+                        <label class="form-label">Penalty Matrix (&#8377;)</label>
+                        <div class="penalty-grid">
+                            <div>
+                                <label class="form-label" for="tier1" style="font-size:12px;">1st Offense (&#8377;)</label>
+                                <input type="number" id="tier1" class="form-control" min="0" step="50" value="0" placeholder="0 = Warning">
+                                <small style="color:var(--text-muted);font-size:11px;">0 = Warning only</small>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tier2" style="font-size:12px;">2nd Offense (&#8377;)</label>
+                                <input type="number" id="tier2" class="form-control" min="0" step="50" value="500" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="tier3" style="font-size:12px;">3rd+ Offense (&#8377;)</label>
+                                <input type="number" id="tier3" class="form-control" min="0" step="50" value="1500" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="ruleNote">Penalty / Escalation Note (Optional)</label>
+                        <input type="text" id="ruleNote" class="form-control" placeholder="e.g. Committee hearing or amenity suspension on 3rd offense">
+                    </div>
+
+                    <div>
+                        <label class="form-label" for="ruleStatus">Status <span style="color:#dc3545;">*</span></label>
+                        <select id="ruleStatus" class="form-select" required>
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Save Rule</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let rules = [
+            {
+                id: 1,
+                title: "Wrong Slot / Fire Lane Parking",
+                category: "Parking",
+                description: "Vehicles must only be parked in allotted slots. Blocking driveways or fire lanes is prohibited.",
+                tier1: 0,
+                tier2: 1000,
+                tier3: 2500,
+                status: 1
+            },
+            {
+                id: 2,
+                title: "Quiet Hours Violation (10 PM – 6 AM)",
+                category: "Noise",
+                description: "Loud music, speakers, or drilling work is strictly not permitted during night quiet hours.",
+                tier1: 0,
+                tier2: 1000,
+                tier3: 2000,
+                status: 1
+            },
+            {
+                id: 3,
+                title: "Pets Unleashed / Waste Not Cleaned",
+                category: "Pets",
+                description: "Pets must be on a leash in lifts and common areas; pet owners must clean up waste immediately.",
+                tier1: 500,
+                tier2: 1000,
+                tier3: 2000,
+                status: 1
+            },
+            {
+                id: 4,
+                title: "Corridor Garbage / Shoe Rack Obstruction",
+                category: "Garbage & Hygiene",
+                description: "Do not leave garbage bags, cartons, or items in common corridors and staircases.",
+                tier1: 0,
+                tier2: 500,
+                tier3: 1000,
+                status: 1
+            },
+            {
+                id: 5,
+                title: "Move-In / Renovation Without MC Approval",
+                category: "Renovation & Move-In",
+                description: "Prior NOC and lift padding booking are mandatory before shifting heavy furniture or starting civil work.",
+                tier1: 1500,
+                tier2: 3000,
+                tier3: 5000,
+                status: 1
+            },
+            {
+                id: 6,
+                title: "Clubhouse & Pool Misuse / Overstay",
+                category: "Amenities",
+                description: "Follow booked slot timings and guest limits; no glass bottles or food near the swimming pool.",
+                tier1: 0,
+                tier2: 1000,
+                tier3: 2500,
+                status: 1
+            },
+            {
+                id: 7,
+                title: "Commercial Vehicle Overnight Stay",
+                category: "Parking",
+                description: "Delivery vans and commercial vehicles are not allowed to park inside society premises overnight.",
+                tier1: 500,
+                tier2: 1000,
+                tier3: 2000,
+                status: 0
+            }
+        ];
+
+        let nextId = 8;
+
+        function formatINR(val) {
+            return "₹" + Number(val || 0).toLocaleString("en-IN");
+        }
+
+        function esc(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderTable() {
+            const search = document.getElementById("searchInput").value.trim().toLowerCase();
+            const cat = document.getElementById("categoryFilter").value;
+            const status = document.getElementById("statusFilter").value;
+
+            const filtered = rules.filter(r => {
+                const mSearch = !search ||
+                    r.title.toLowerCase().includes(search) ||
+                    r.description.toLowerCase().includes(search) ||
+                    r.category.toLowerCase().includes(search);
+                const mCat = !cat || r.category === cat;
+                const mStatus = status === "" || String(r.status) === status;
+                return mSearch && mCat && mStatus;
+            });
+
+            const tbody = document.getElementById("rulesTableBody");
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted);">No community rules found.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(r => {
+                    const t1 = Number(r.tier1) === 0
+                        ? `<span class="fine-pill fine-warn">Warning (₹0)</span>`
+                        : `<span class="fine-pill fine-1">${formatINR(r.tier1)}</span>`;
+
+                    const t2 = `<span class="fine-pill fine-2">${formatINR(r.tier2)}</span>`;
+                    const t3 = `<span class="fine-pill fine-3">${formatINR(r.tier3)}</span>` +
+                               (r.note ? `<span class="fine-sub">${esc(r.note)}</span>` : "");
+
+                    const statusBadge = r.status === 1
+                        ? `<span class="badge badge-active">Active</span>`
+                        : `<span class="badge badge-inactive">Inactive</span>`;
+
+                    return `
+                        <tr>
+                            <td>${r.id}</td>
+                            <td>
+                                <strong>${esc(r.title)}</strong>
+                                <div class="desc-truncate" title="${esc(r.description)}">${esc(r.description)}</div>
+                            </td>
+                            <td><span class="badge badge-cat">${esc(r.category)}</span></td>
+                            <td>${t1}</td>
+                            <td>${t2}</td>
+                            <td>${t3}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                <div class="actions-cell">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="openModal(${r.id})">Edit</button>
+                                    <button type="button" class="btn btn-sm ${r.status === 1 ? 'btn-outline-warning' : 'btn-outline-success'}" onclick="toggleStatus(${r.id})">
+                                        ${r.status === 1 ? 'Deactivate' : 'Activate'}
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteRule(${r.id})">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            document.getElementById("showingText").textContent = `Showing ${filtered.length} of ${rules.length} rules`;
+            document.getElementById("statTotal").textContent = rules.length;
+            document.getElementById("statActive").textContent = rules.filter(r => r.status === 1).length;
+            document.getElementById("statCategories").textContent = new Set(rules.map(r => r.category)).size;
+        }
+
+        function openModal(id = null) {
+            if (id) {
+                const r = rules.find(x => x.id === id);
+                if (!r) return;
+                document.getElementById("modalTitle").textContent = "Edit Community Rule";
+                document.getElementById("submitBtn").textContent = "Update Rule";
+                document.getElementById("editId").value = r.id;
+                document.getElementById("ruleTitle").value = r.title;
+                document.getElementById("ruleCategory").value = r.category;
+                document.getElementById("ruleNewCategory").value = "";
+                document.getElementById("ruleDesc").value = r.description;
+                document.getElementById("tier1").value = r.tier1;
+                document.getElementById("tier2").value = r.tier2;
+                document.getElementById("tier3").value = r.tier3;
+                document.getElementById("ruleNote").value = r.note || "";
+                document.getElementById("ruleStatus").value = String(r.status);
+            } else {
+                document.getElementById("modalTitle").textContent = "Add Community Rule";
+                document.getElementById("submitBtn").textContent = "Save Rule";
+                document.getElementById("editId").value = "";
+                document.getElementById("ruleForm").reset();
+                document.getElementById("tier1").value = 0;
+                document.getElementById("tier2").value = 500;
+                document.getElementById("tier3").value = 1500;
+                document.getElementById("ruleStatus").value = "1";
+            }
+            document.getElementById("ruleModal").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("ruleModal").classList.remove("open");
+        }
+
+        function saveRule(e) {
+            e.preventDefault();
+            const id = document.getElementById("editId").value;
+            const newCat = document.getElementById("ruleNewCategory").value.trim();
+            const selectedCat = document.getElementById("ruleCategory").value;
+            const category = newCat || selectedCat || "General";
+
+            const payload = {
+                title: document.getElementById("ruleTitle").value.trim(),
+                category,
+                description: document.getElementById("ruleDesc").value.trim(),
+                tier1: Number(document.getElementById("tier1").value || 0),
+                tier2: Number(document.getElementById("tier2").value || 0),
+                tier3: Number(document.getElementById("tier3").value || 0),
+                note: document.getElementById("ruleNote").value.trim(),
+                status: Number(document.getElementById("ruleStatus").value)
+            };
+
+            if (id) {
+                const idx = rules.findIndex(r => r.id === Number(id));
+                if (idx !== -1) rules[idx] = { ...rules[idx], ...payload };
+                showToast("Rule updated successfully.");
+            } else {
+                rules.unshift({ id: nextId++, ...payload });
+                showToast("Rule added successfully.");
+            }
+
+            closeModal();
+            renderTable();
+        }
+
+        function toggleStatus(id) {
+            const r = rules.find(x => x.id === id);
+            if (!r) return;
+            r.status = r.status === 1 ? 0 : 1;
+            renderTable();
+            showToast(`Rule "${r.title}" ${r.status === 1 ? "activated" : "deactivated"}.`);
+        }
+
+        function deleteRule(id) {
+            const r = rules.find(x => x.id === id);
+            if (!r) return;
+            if (!confirm(`Are you sure you want to delete "${r.title}"?`)) return;
+            rules = rules.filter(x => x.id !== id);
+            renderTable();
+            showToast("Rule deleted.");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+        }
+
+        renderTable();
+    </script>
+</body>
+</html>
