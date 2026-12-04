@@ -31,35 +31,11 @@
         </div>
 
         <section id="screens-panel" role="tabpanel" aria-labelledby="screens-tab">
-            <h2><time datetime="2026-12-03">3.12.2026</time></h2>
-            <ul>
-                <li><a href="community/penalty-matrix-mockup.html">Community Rules &amp; Penalty Matrix</a></li>
-                <li><a href="community/assign-penalty-mockup.html">Assign Penalty</a></li>
-            </ul>
-            <p>as feedback given by ramya</p>
-            <ul>
-                <li><a href="finance-screens/deepseek_html_20261203_8bf6fa.html">Fund Management Dashboard</a></li>
-                <li><a href="finance-screens/deepseek_html_20261203_cefc8f.html">Fixed Deposits Dashboard</a></li>
-            </ul>
-            <h2><time datetime="2026-12-01">1.12.2026</time></h2>
-            <ul>
-                <li><a href="fund-management-dashboard-demo.html">Fund Management Dashboard</a></li>
-                <li><a href="fixed-deposits-dashboard-demo.html">Fixed Deposits Dashboard</a></li>
-            </ul>
+            <p role="status">Loading mock screens...</p>
         </section>
 
         <section id="maintenance-panel" role="tabpanel" aria-labelledby="maintenance-tab" hidden>
-            <h2><time datetime="2026-12-02">3.12.2026</time></h2>
-            <ul>
-                <li><a href="community/COMMUNITY_RULES_SPECIFICATION.pdf">Community Rules Specification</a></li>
-            </ul>
-            <h2><time datetime="2026-12-02">2.12.2026</time></h2>
-            <ul>
-                <li><a href="Finance/Aptivo_Income_Tracker_Client_Guide.pdf">Income Tracker Client Guide</a></li>
-                <li><a href="Finance/Aptivo_Income_Tracker_Developer_Specification.pdf">Income Tracker Developer Specification</a></li>
-                <li><a href="Finance/Aptivo_Utility_Tracker_Client_Guide.pdf">Utility Tracker Client Guide</a></li>
-                <li><a href="Finance/Aptivo_Utility_Tracker_Developer_Specification.pdf">Utility Tracker Developer Specification</a></li>
-            </ul>
+            <p role="status">Loading documents...</p>
         </section>
     </main>
 
@@ -85,6 +61,78 @@
                 }
             });
         });
+
+        function renderSection(panel, data) {
+            if (!Array.isArray(data)) {
+                throw new Error('Section data must be an array.');
+            }
+
+            const content = document.createDocumentFragment();
+            data.forEach((group) => {
+                if (typeof group.date !== 'string' || !Array.isArray(group.items)) {
+                    throw new Error('Each group must have a date and items array.');
+                }
+
+                const heading = document.createElement('h2');
+                const date = document.createElement('time');
+                date.dateTime = group.date;
+                date.textContent = group.date.split('-').reverse().join('.');
+                heading.append(date);
+                content.append(heading);
+
+                let list;
+                group.items.forEach((item) => {
+                    if (typeof item.note === 'string') {
+                        if (list) {
+                            content.append(list);
+                            list = null;
+                        }
+                        const note = document.createElement('p');
+                        note.textContent = item.note;
+                        content.append(note);
+                        return;
+                    }
+
+                    if (typeof item.href !== 'string' || typeof item.label !== 'string') {
+                        throw new Error('Each item must have a note or an href and label.');
+                    }
+
+                    if (!list) {
+                        list = document.createElement('ul');
+                    }
+                    const listItem = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = item.href;
+                    link.textContent = item.label;
+                    listItem.append(link);
+                    list.append(listItem);
+                });
+
+                if (list) {
+                    content.append(list);
+                }
+            });
+
+            panel.replaceChildren(content);
+        }
+
+        function loadSection(panel, url) {
+            fetch(url)
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`Request failed with status ${response.status}.`);
+                    }
+                    return response.json();
+                })
+                .then((data) => renderSection(panel, data))
+                .catch((error) => {
+                    console.error(`Unable to load section data (${url}):`, error);
+                    panel.textContent = 'Unable to load this section. Check its JSON file and reload.';
+                });
+        }
+
+        loadSection(document.getElementById('screens-panel'), 'data/mock-screens.json');
+        loadSection(document.getElementById('maintenance-panel'), 'data/documents.json');
     </script>
 </body>
 </html>

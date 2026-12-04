@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Rules Setup — Aptivo Committee Portal Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           APTIVO COMMITTEE PORTAL + MC UI TEMPLATE TOKENS
+        ========================================================= */
+        :root {
+            --sidebar-width: 270px;
+            --header-height: 60px;
+            --sidebar-bg: #1c2333;
+            --sidebar-text: #aab2c5;
+            --sidebar-icon: #7d87a0;
+            --sidebar-accent: #5b8def;
+            --sidebar-active-bg: rgba(44, 53, 80, 0.51);
+            --canvas-bg: #f4f6f9;
+            --surface: #ffffff;
+            --primary: #3BB77E;
+            --primary-hover: #29A56C;
+            --text-dark: #1f2937;
+            --text-body: #374151;
+            --text-muted: #64748b;
+
+            --mc-hero-bg: linear-gradient(135deg, #1b3a4b 0%, #2c5364 100%);
+            --mc-grad-emerald: linear-gradient(135deg, #047857 0%, #059669 100%);
+            --mc-grad-ocean:   linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            --mc-grad-indigo:  linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+            --mc-grad-amber:   linear-gradient(135deg, #b45309 0%, #d97706 100%);
+            --mc-grad-crimson: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+            --mc-header-tint:  linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            --mc-surface-soft: #f8fafc;
+            --mc-border-soft:  #cbd5e1;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--canvas-bg);
+            color: var(--text-body);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; font-size: inherit; }
+        button { cursor: pointer; }
+
+        svg.icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================================
+           SIDEBAR & HEADER
+        ========================================================= */
+        .navbar-aside {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            padding: 0 12px 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+            overflow-y: auto;
+            transition: transform 0.25s ease;
+        }
+
+        .aside-top {
+            padding: 16px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 10px;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 10px; }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3BB77E 0%, #259a65 100%);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .menu-aside { list-style: none; margin: 0; padding: 0; }
+        .menu-item { margin-bottom: 4px; }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu-link svg.icon { color: var(--sidebar-icon); width: 19px; height: 19px; }
+        .menu-link:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+        .menu-item.active > .menu-link { background: var(--sidebar-active-bg); color: #ffffff; }
+        .menu-item.active > .menu-link svg.icon { color: var(--sidebar-accent); }
+        .menu-caret { margin-left: auto; font-size: 11px; opacity: 0.7; }
+
+        .submenu {
+            margin: 4px 0 6px 18px;
+            padding-left: 12px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.14);
+            list-style: none;
+        }
+
+        .submenu li a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border-radius: 7px;
+            color: #8b92a8;
+            font-size: 13px;
+        }
+
+        .submenu li a:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+        .submenu li.active a { background: rgba(91, 141, 239, 0.14); color: #7ca7ff; font-weight: 700; }
+
+        .submenu-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--sidebar-accent);
+            flex-shrink: 0;
+        }
+
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            height: var(--header-height);
+            background: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            z-index: 1040;
+            transition: left 0.25s ease;
+        }
+
+        .btn-mobile {
+            display: none;
+            background: transparent;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 6px 8px;
+        }
+
+        .role-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+        }
+
+        .role-switcher select {
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 3px 8px;
+            background: #fff;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 12.5px;
+        }
+
+        .account-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .main-wrap {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 24px 28px 44px;
+            min-height: calc(100vh - var(--header-height));
+            transition: margin-left 0.25s ease;
+        }
+
+        /* =========================================================
+           MC PORTAL UI TEMPLATE COMPONENTS
+        ========================================================= */
+        .mc-hero {
+            background: var(--mc-hero-bg);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(27, 58, 75, 0.22);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .mc-hero-title {
+            margin: 0 0 4px;
+            font-family: 'Poppins', 'Lato', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mc-hero-sub {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 13.5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 5px; }
+        .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-secondary { background: #6c757d; color: #ffffff; }
+        .btn-success { background: #15803d; color: #ffffff; }
+        .btn-danger { background: #dc2626; color: #ffffff; }
+        .btn-warning { background: #f59e0b; color: #1f2937; }
+        .btn-outline-light { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.6); }
+        .btn-outline-light:hover { background: rgba(255,255,255,0.12); }
+        .btn-outline-secondary { background: #ffffff; color: #475569; border-color: #cbd5e1; }
+        .btn-outline-primary { background: #ffffff; color: #0284c7; border-color: #0284c7; }
+        .btn-outline-primary:hover { background: #0284c7; color: #ffffff; }
+        .btn-outline-warning { background: #ffffff; color: #b45309; border-color: #f59e0b; }
+        .btn-outline-success { background: #ffffff; color: #15803d; border-color: #15803d; }
+        .btn-outline-danger { background: #ffffff; color: #dc2626; border-color: #dc2626; }
+        .btn-outline-danger:hover { background: #dc2626; color: #ffffff; }
+
+        .mc-table-card {
+            background: var(--mc-surface-soft);
+            border: 1px solid var(--mc-border-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        .mc-table-card > .card-header {
+            background: var(--mc-header-tint);
+            border-bottom: 1px solid #bfdbfe;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .mc-table-card > .card-body { background: #ffffff; }
+
+        .mc-setup-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 6px;
+            border-bottom: 1px solid var(--mc-border-soft);
+            background: #ffffff;
+            padding: 0 20px;
+        }
+
+        .mc-setup-tab {
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 13px 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748b;
+            background: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .mc-setup-tab:hover { color: #0369a1; }
+        .mc-setup-tab.active { color: #0369a1; border-bottom-color: #0284c7; }
+
+        .tab-pane { padding: 22px; background: #ffffff; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mc-kpi-card {
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+        }
+
+        .mc-kpi-ocean { background: var(--mc-grad-ocean); }
+        .mc-kpi-emerald { background: var(--mc-grad-emerald); }
+        .mc-kpi-amber { background: var(--mc-grad-amber); }
+
+        .kpi-label {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .kpi-value { font-size: 24px; font-weight: 900; margin: 4px 0; }
+        .kpi-sub { color: rgba(255, 255, 255, 0.85); font-size: 12px; }
+
+        .mc-box-emerald { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 14px 18px; }
+        .mc-box-ocean   { background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px; padding: 14px 18px; }
+        .mc-box-indigo  { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border: 1px solid #a5b4fc; border-radius: 10px; padding: 14px 18px; }
+        .mc-box-amber   { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 18px; }
+        .mc-box-crimson { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 14px 18px; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mc-badge-emerald { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .mc-badge-ocean   { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+        .mc-badge-amber   { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .mc-badge-crimson { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .mc-badge-slate   { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+        /* Filters & Inputs */
+        .filter-row {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            height: 38px;
+            padding: 6px 11px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 13.5px;
+        }
+
+        textarea.form-control { height: auto; min-height: 74px; padding: 8px 11px; resize: vertical; }
+        .form-label { display: block; font-weight: 700; font-size: 12.5px; color: var(--text-dark); margin-bottom: 5px; }
+
+        /* Table */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        table.rules-table { width: 100%; min-width: 960px; border-collapse: collapse; }
+        table.rules-table thead th {
+            padding: 11px 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #475569;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            white-space: nowrap;
+        }
+        table.rules-table tbody td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+        table.rules-table tbody tr:hover { background: #f8fafc; }
+
+        .cr-fine-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .cr-fine-sub { display: block; font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+        .cr-desc-truncate { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-size: 12px; }
+
+        .cr-verifier-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin: 3px 3px 0 0;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+        }
+        .cr-verifier-chip.approved { background: #dcfce7; border-color: #86efac; color: #166534; }
+        .cr-verifier-chip.rejected { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+        /* Select2-style Verifier Search Boxes */
+        .verifiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .s2-wrap { position: relative; }
+
+        .s2-trigger {
+            width: 100%;
+            min-height: 38px;
+            padding: 6px 32px 6px 11px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            background: #ffffff;
+            text-align: left;
+            color: var(--text-dark);
+            font-size: 13px;
+            position: relative;
+        }
+
+        .s2-trigger::after {
+            content: "▾";
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .s2-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+            padding: 8px;
+            display: none;
+            z-index: 40;
+        }
+
+        .s2-dropdown.open { display: block; }
+
+        .s2-search {
+            width: 100%;
+            height: 32px;
+            padding: 4px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+        }
+
+        .s2-options { max-height: 170px; overflow-y: auto; }
+
+        .s2-option {
+            padding: 7px 9px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .s2-option:hover:not(.disabled) { background: #e0f2fe; color: #0369a1; }
+        .s2-option.selected { background: #0284c7; color: #ffffff; font-weight: 700; }
+        .s2-option.disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1200;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            background: #ffffff;
+            width: min(560px, 100%);
+            max-height: 92vh;
+            border-radius: 12px;
+            box-shadow: 0 24px 55px rgba(15, 23, 42, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .mc-modal-header {
+            padding: 15px 20px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mc-modal-header-emerald { background: var(--mc-grad-emerald); }
+        .mc-modal-header-ocean { background: var(--mc-grad-ocean); }
+        .mc-modal-header-crimson { background: var(--mc-grad-crimson); }
+
+        .modal-body { padding: 18px 20px; overflow-y: auto; }
+        .mb-3 { margin-bottom: 13px; }
+        .penalty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .mc-modal-footer {
+            padding: 12px 20px;
+            background: #f1f5f9;
+            border-top: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1c2333;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 1300;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 991px) {
+            .navbar-aside { transform: translateX(-100%); }
+            body.offcanvas-active .navbar-aside { transform: translateX(0); }
+            .main-header { left: 0; }
+            .main-wrap { margin-left: 0; padding: 18px 16px 36px; }
+            .btn-mobile { display: inline-flex; }
+            .kpi-grid, .filter-row, .verifiers-grid, .penalty-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="navbar-aside">
+        <div class="aside-top">
+            <a href="javascript:void(0)" class="brand-wrap">
+                <div class="brand-logo">A</div>
+                <span class="brand-name">Aptivo</span>
+            </a>
+        </div>
+        <nav>
+            <ul class="menu-aside">
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        <span>Users</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+                <li class="menu-item active open">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+                        <span>Community Rules</span>
+                        <span class="menu-caret">&#9662;</span>
+                    </a>
+                    <ul class="submenu">
+                        <li class="active">
+                            <a href="community-rules-setup-mockup.html">
+                                <span class="submenu-dot"></span> Setup
+                            </a>
+                        </li>
+                        <li>
+                            <a href="assign-penalty-mockup.html">
+                                <span class="submenu-dot"></span> Assign Flat Penalty
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link" href="javascript:void(0)">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/></svg>
+                        <span>Finance and Accounts</span><span class="menu-caret">&#9656;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- HEADER WITH LIVE ROLE PREVIEW SWITCHER -->
+    <header class="main-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button type="button" class="btn-mobile" onclick="document.body.classList.toggle('offcanvas-active')">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+            <!-- <span style="font-size:13px;color:var(--text-muted);font-weight:700;">Emerald Heights CHS</span> -->
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="role-switcher">
+                <span style="color:#475569;font-weight:700;">Preview Role:</span>
+                <select id="previewRoleSelect" onchange="switchPreviewRole()">
+                    <option value="president">President (Rajesh Kulkarni)</option>
+                    <option value="verifier2">Verifier #2 — Secretary (Meera Nair)</option>
+                    <option value="member">Non-President Member (Amit Shah)</option>
+                </select>
+            </div>
+            <div class="account-pill">
+                <svg class="icon" style="color:#6c757d;" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span id="headerRoleLabel">President</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrap">
+        <div class="mc-hero">
+            <div>
+                <h3 class="mc-hero-title">Community Rules Setup</h3>
+                <p class="mc-hero-sub">Manage community rules, penalty matrix slabs, and 3-member verification.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a href="assign-penalty-mockup.html" class="btn btn-outline-light">Assign Flat Penalty</a>
+                <button type="button" class="btn btn-primary" id="heroAddRuleBtn" onclick="openRuleModal()">
+                    + Add New Rule
+                </button>
+            </div>
+        </div>
+
+        <!-- 2-TAB SETUP CARD -->
+        <div class="mc-table-card">
+            <div class="mc-setup-tabs">
+                <button type="button" class="mc-setup-tab active" id="tabBtnRules" onclick="switchTab('rules')">
+                    Rules &amp; Penalty Matrix
+                    <span class="badge mc-badge-ocean" id="tabRulesCount">5</span>
+                </button>
+                <button type="button" class="mc-setup-tab" id="tabBtnVerifiers" onclick="switchTab('verifiers')">
+                    Rule Verifiers
+                    <span class="badge mc-badge-emerald" id="tabVerifiersCount">3/3</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: RULES & PENALTY MATRIX -->
+            <div class="tab-pane" id="paneRules">
+                <div class="mc-box-amber" id="setupIncompleteBanner" style="display:none;margin-bottom:18px;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div>
+                        <strong>Verifier Setup Required (<span id="bannerVerifierCount">0</span>/3 assigned):</strong>
+                        <span id="bannerVerifierMsg">Please select 3 committee verifiers in the Rule Verifiers tab before adding new rules.</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-warning" onclick="switchTab('verifiers')" id="bannerVerifiersBtn">Configure Verifiers</button>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="mc-kpi-card mc-kpi-ocean">
+                        <div class="kpi-label">Total Rules</div>
+                        <div class="kpi-value" id="kpiTotal">5</div>
+                        <div class="kpi-sub">Configured across 5 categories</div>
+                    </div>
+                    <div class="mc-kpi-card mc-kpi-emerald">
+                        <div class="kpi-label">Live Rules</div>
+                        <div class="kpi-value" id="kpiLive">3</div>
+                        <div class="kpi-sub">Verified &amp; active for residents</div>
+                    </div>
+                    <div class="mc-kpi-card mc-kpi-amber">
+                        <div class="kpi-label">Pending Verification</div>
+                        <div class="kpi-value" id="kpiPending">1</div>
+                        <div class="kpi-sub">Awaiting 3-member approval</div>
+                    </div>
+                </div>
+
+                <div class="mc-table-card" style="margin-bottom:0;">
+                    <div class="card-header">
+                        <div class="filter-row">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search rules..." oninput="renderRules()">
+                            <select id="catFilter" class="form-select" onchange="renderRules()">
+                                <option value="">All Categories</option>
+                                <option value="Parking">Parking</option>
+                                <option value="Noise">Noise</option>
+                                <option value="Pets">Pets</option>
+                                <option value="Garbage & Hygiene">Garbage &amp; Hygiene</option>
+                                <option value="Renovation & Move-In">Renovation &amp; Move-In</option>
+                            </select>
+                            <select id="verifyFilter" class="form-select" onchange="renderRules()">
+                                <option value="">All Verification</option>
+                                <option value="0">Pending</option>
+                                <option value="1">Verified</option>
+                                <option value="2">Rejected</option>
+                            </select>
+                            <select id="statusFilter" class="form-select" onchange="renderRules()">
+                                <option value="">All Status</option>
+                                <option value="1">Live / Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="rules-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Rule &amp; Description</th>
+                                        <th>Category</th>
+                                        <th>1st Offense</th>
+                                        <th>2nd Offense</th>
+                                        <th>3rd+ Offense</th>
+                                        <th>Verification</th>
+                                        <th>Status</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rulesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: RULE VERIFIERS (Dynamic President vs Non-President View) -->
+            <div class="tab-pane" id="paneVerifiers" style="display:none;"></div>
+        </div>
+    </main>
+
+    <!-- ADD / EDIT RULE MODAL -->
+    <div class="modal-backdrop" id="ruleModal">
+        <div class="modal-card">
+            <div class="mc-modal-header mc-modal-header-emerald" id="ruleModalHeader">
+                <div>
+                    <strong style="font-size:16px;" id="ruleModalTitle">Add Community Rule</strong>
+                    <div style="font-size:12px;opacity:0.85;" id="ruleModalSub">Submitted rules require 3-member verification</div>
+                </div>
+                <button type="button" onclick="closeRuleModal()" style="background:transparent;border:0;color:#fff;font-size:22px;">&times;</button>
+            </div>
+            <form onsubmit="saveRule(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="editRuleId">
+                    <div class="mc-box-ocean mb-3" style="font-size:12.5px;" id="ruleModalInfo">
+                        New rules stay <strong>Inactive</strong> until verified by all 3 assigned committee verifiers.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Title <span style="color:#dc2626;">*</span></label>
+                        <input type="text" id="formTitle" class="form-control" required placeholder="e.g. No Overnight Guest Parking">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category <span style="color:#dc2626;">*</span></label>
+                        <select id="formCat" class="form-select" required>
+                            <option value="Parking">Parking</option>
+                            <option value="Noise">Noise</option>
+                            <option value="Pets">Pets</option>
+                            <option value="Garbage & Hygiene">Garbage &amp; Hygiene</option>
+                            <option value="Renovation & Move-In">Renovation &amp; Move-In</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description <span style="color:#dc2626;">*</span></label>
+                        <textarea id="formDesc" class="form-control" required placeholder="Full description of the community rule..."></textarea>
+                    </div>
+                    <div class="mc-box-indigo mb-3">
+                        <label class="form-label" style="margin-bottom:8px;">Penalty Matrix (&#8377;)</label>
+                        <div class="penalty-grid">
+                            <div>
+                                <label class="form-label" style="font-size:11.5px;">1st Offense</label>
+                                <input type="number" id="formT1" class="form-control" min="0" step="50" value="0" required>
+                                <small style="color:var(--text-muted);font-size:11px;">0 = Warning</small>
+                            </div>
+                            <div>
+                                <label class="form-label" style="font-size:11.5px;">2nd Offense</label>
+                                <input type="number" id="formT2" class="form-control" min="0" step="50" value="500" required>
+                            </div>
+                            <div>
+                                <label class="form-label" style="font-size:11.5px;">3rd+ Offense</label>
+                                <input type="number" id="formT3" class="form-control" min="0" step="50" value="1500" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">Penalty / Escalation Note (Optional)</label>
+                        <input type="text" id="formNote" class="form-control" placeholder="e.g. Committee hearing on 3rd offense">
+                    </div>
+                </div>
+                <div class="mc-modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeRuleModal()">Close</button>
+                    <button type="submit" class="btn btn-primary" id="ruleSubmitBtn">Submit for Verification</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- REJECT MODAL -->
+    <div class="modal-backdrop" id="rejectModal">
+        <div class="modal-card" style="width:min(460px, 100%);">
+            <div class="mc-modal-header mc-modal-header-crimson">
+                <div>
+                    <strong style="font-size:16px;">Reject Community Rule</strong>
+                    <div style="font-size:12px;opacity:0.85;">Provide feedback so the rule can be revised</div>
+                </div>
+                <button type="button" onclick="closeRejectModal()" style="background:transparent;border:0;color:#fff;font-size:22px;">&times;</button>
+            </div>
+            <form onsubmit="confirmReject(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="rejectRuleId">
+                    <div class="mc-box-crimson mb-3" style="font-size:13px;">
+                        Rule: <strong id="rejectRuleTitle"></strong>
+                    </div>
+                    <label class="form-label">Rejection Reason <span style="color:#dc2626;">*</span></label>
+                    <textarea id="rejectReason" class="form-control" required placeholder="Enter reason for rejection..."></textarea>
+                </div>
+                <div class="mc-modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeRejectModal()">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Confirm Reject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const committeeMembers = [
+            { id: 1, name: "Rajesh Kulkarni", role: "President" },
+            { id: 2, name: "Meera Nair", role: "Secretary" },
+            { id: 3, name: "Suresh Iyer", role: "Treasurer" },
+            { id: 4, name: "Anita Deshmukh", role: "MC Member" },
+            { id: 5, name: "Amit Shah", role: "MC Member" },
+            { id: 6, name: "Vikram Joshi", role: "MC Member" }
+        ];
+
+        // Assigned verifier user IDs for slots 1, 2, 3
+        let assignedVerifierIds = [1, 2, 3];
+        let activeTab = "rules";
+        let currentRoleMode = "president"; // 'president' | 'verifier2' | 'member'
+        let nextRuleId = 6;
+
+        let rules = [
+            {
+                id: 5,
+                title: "EV Charging Cable Safety",
+                category: "Parking",
+                description: "Residents must use society-approved meter points only; loose extension cords across basement bays are prohibited.",
+                t1: 0, t2: 1000, t3: 2500, note: "Power point lock on 3rd offense",
+                verificationStatus: 0, // 0=Pending, 1=Verified, 2=Rejected
+                status: 0,
+                rejectionReason: "",
+                verifications: [
+                    { userId: 1, name: "Rajesh Kulkarni", status: "approved" },
+                    { userId: 2, name: "Meera Nair", status: "pending" },
+                    { userId: 3, name: "Suresh Iyer", status: "pending" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Late-Night Terrace Party Restriction",
+                category: "Noise",
+                description: "Common terrace bookings must conclude by 10:00 PM.",
+                t1: 500, t2: 1500, t3: 3000, note: "",
+                verificationStatus: 2,
+                status: 0,
+                rejectionReason: "Clarify weekend vs weekday cut-off timing",
+                verifications: [
+                    { userId: 1, name: "Rajesh Kulkarni", status: "approved" },
+                    { userId: 2, name: "Meera Nair", status: "rejected" },
+                    { userId: 3, name: "Suresh Iyer", status: "pending" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Pets Unleashed / Waste Not Cleared",
+                category: "Pets",
+                description: "Pets must remain leashed in elevators and common areas; owners must clean waste immediately.",
+                t1: 500, t2: 1000, t3: 2000, note: "Pet agreement review",
+                verificationStatus: 1,
+                status: 1,
+                rejectionReason: "",
+                verifications: [
+                    { userId: 1, name: "Rajesh Kulkarni", status: "approved" },
+                    { userId: 2, name: "Meera Nair", status: "approved" },
+                    { userId: 3, name: "Suresh Iyer", status: "approved" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Quiet Hours Violation (10 PM – 6 AM)",
+                category: "Noise",
+                description: "Loud music, party speakers, or drilling work is not permitted during night quiet hours.",
+                t1: 0, t2: 1000, t3: 2000, note: "Notice sent to owner",
+                verificationStatus: 1,
+                status: 1,
+                rejectionReason: "",
+                verifications: [
+                    { userId: 1, name: "Rajesh Kulkarni", status: "approved" },
+                    { userId: 2, name: "Meera Nair", status: "approved" },
+                    { userId: 3, name: "Suresh Iyer", status: "approved" }
+                ]
+            },
+            {
+                id: 1,
+                title: "Wrong Slot / Fire Lane Parking",
+                category: "Parking",
+                description: "Vehicles must only be parked in allotted slots; fire lanes and ramps must remain clear.",
+                t1: 0, t2: 1000, t3: 2500, note: "Sticker hold on 3rd offense",
+                verificationStatus: 1,
+                status: 1,
+                rejectionReason: "",
+                verifications: [
+                    { userId: 1, name: "Rajesh Kulkarni", status: "approved" },
+                    { userId: 2, name: "Meera Nair", status: "approved" },
+                    { userId: 3, name: "Suresh Iyer", status: "approved" }
+                ]
+            }
+        ];
+
+        function currentUserId() {
+            if (currentRoleMode === "president") return 1;
+            if (currentRoleMode === "verifier2") return 2;
+            return 5; // Non-president, non-verifier member
+        }
+
+        function isPresident() {
+            return currentRoleMode === "president";
+        }
+
+        function formatINR(v) {
+            return "₹" + Number(v || 0).toLocaleString("en-IN");
+        }
+
+        function esc(s) {
+            return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+
+        function switchPreviewRole() {
+            currentRoleMode = document.getElementById("previewRoleSelect").value;
+            const labels = {
+                president: "President",
+                verifier2: "Secretary (Verifier #2)",
+                member: "MC Member (Non-President)"
+            };
+            document.getElementById("headerRoleLabel").textContent = labels[currentRoleMode];
+            renderAll();
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.getElementById("tabBtnRules").classList.toggle("active", tab === "rules");
+            document.getElementById("tabBtnVerifiers").classList.toggle("active", tab === "verifiers");
+            document.getElementById("paneRules").style.display = tab === "rules" ? "block" : "none";
+            document.getElementById("paneVerifiers").style.display = tab === "verifiers" ? "block" : "none";
+            document.getElementById("heroAddRuleBtn").style.display = tab === "rules" ? "inline-flex" : "none";
+            renderAll();
+        }
+
+        function renderAll() {
+            renderRules();
+            renderVerifiersTab();
+        }
+
+        function renderRules() {
+            const complete = assignedVerifierIds.filter(Boolean).length === 3;
+            document.getElementById("heroAddRuleBtn").disabled = !complete;
+            document.getElementById("setupIncompleteBanner").style.display = complete ? "none" : "flex";
+            document.getElementById("bannerVerifierCount").textContent = assignedVerifierIds.filter(Boolean).length;
+            document.getElementById("bannerVerifiersBtn").textContent = isPresident() ? "Configure Verifiers" : "View Verifiers";
+            document.getElementById("bannerVerifierMsg").textContent = isPresident()
+                ? "Please select 3 committee verifiers in the Rule Verifiers tab before adding new rules."
+                : "Only the Society President can configure the 3 rule verifiers before new rules can be added.";
+
+            const search = document.getElementById("searchInput").value.trim().toLowerCase();
+            const cat = document.getElementById("catFilter").value;
+            const ver = document.getElementById("verifyFilter").value;
+            const st = document.getElementById("statusFilter").value;
+            const uid = currentUserId();
+
+            const filtered = rules.filter(r => {
+                const mSearch = !search || r.title.toLowerCase().includes(search) || r.description.toLowerCase().includes(search);
+                const mCat = !cat || r.category === cat;
+                const mVer = ver === "" || String(r.verificationStatus) === ver;
+                const mSt = st === "" || String(r.status) === st;
+                return mSearch && mCat && mVer && mSt;
+            });
+
+            const tbody = document.getElementById("rulesTableBody");
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-muted);">No community rules found.</td></tr>`;
+            } else {
+                tbody.innerHTML = filtered.map(r => {
+                    const approvedCount = r.verifications.filter(v => v.status === "approved").length;
+                    const myPending = r.verificationStatus === 0 && r.verifications.some(v => v.userId === uid && v.status === "pending");
+
+                    let verHtml = "";
+                    if (r.verificationStatus === 1) {
+                        verHtml = `<span class="badge mc-badge-emerald">Verified (3/3)</span>`;
+                    } else if (r.verificationStatus === 2) {
+                        verHtml = `<span class="badge mc-badge-crimson">Rejected</span>` +
+                                  (r.rejectionReason ? `<span class="cr-fine-sub" style="color:#dc2626;">${esc(r.rejectionReason)}</span>` : "");
+                    } else {
+                        verHtml = `<span class="badge mc-badge-amber">Pending (${approvedCount}/3)</span><div>` +
+                            r.verifications.map(v => {
+                                const mark = v.status === "approved" ? "✓" : (v.status === "rejected" ? "✕" : "•");
+                                return `<span class="cr-verifier-chip ${v.status}">${esc(v.name)} ${mark}</span>`;
+                            }).join("") + `</div>`;
+                    }
+
+                    const statusBadge = (r.status === 1 && r.verificationStatus === 1)
+                        ? `<span class="badge mc-badge-emerald">Live</span>`
+                        : `<span class="badge mc-badge-slate">Inactive</span>`;
+
+                    const verifyBtns = myPending
+                        ? `<button type="button" class="btn btn-sm btn-success" onclick="approveRule(${r.id})">Approve</button>
+                           <button type="button" class="btn btn-sm btn-outline-danger" onclick="openRejectModal(${r.id})">Reject</button>`
+                        : "";
+
+                    const toggleBtn = r.verificationStatus === 1
+                        ? `<button type="button" class="btn btn-sm ${r.status === 1 ? 'btn-outline-warning' : 'btn-outline-success'}" onclick="toggleRuleStatus(${r.id})">${r.status === 1 ? 'Deactivate' : 'Activate'}</button>`
+                        : "";
+
+                    return `
+                        <tr>
+                            <td><strong>#${r.id}</strong></td>
+                            <td>
+                                <strong style="color:var(--text-dark);">${esc(r.title)}</strong>
+                                <div class="cr-desc-truncate" title="${esc(r.description)}">${esc(r.description)}</div>
+                            </td>
+                            <td><span class="badge mc-badge-ocean">${esc(r.category)}</span></td>
+                            <td>${r.t1 <= 0 ? `<span class="cr-fine-pill mc-badge-amber">Warning (₹0)</span>` : `<span class="cr-fine-pill mc-badge-emerald">${formatINR(r.t1)}</span>`}</td>
+                            <td><span class="cr-fine-pill mc-badge-amber">${formatINR(r.t2)}</span></td>
+                            <td><span class="cr-fine-pill mc-badge-crimson">${formatINR(r.t3)}</span>${r.note ? `<span class="cr-fine-sub">${esc(r.note)}</span>` : ""}</td>
+                            <td>${verHtml}</td>
+                            <td>${statusBadge}</td>
+                            <td style="text-align:right;white-space:nowrap;">
+                                <div style="display:inline-flex;gap:5px;">
+                                    ${verifyBtns}
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="openRuleModal(${r.id})">Edit</button>
+                                    ${toggleBtn}
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteRule(${r.id})">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            document.getElementById("kpiTotal").textContent = rules.length;
+            document.getElementById("kpiLive").textContent = rules.filter(r => r.verificationStatus === 1 && r.status === 1).length;
+            document.getElementById("kpiPending").textContent = rules.filter(r => r.verificationStatus === 0).length;
+            document.getElementById("tabRulesCount").textContent = rules.length;
+            document.getElementById("tabVerifiersCount").textContent = `${assignedVerifierIds.filter(Boolean).length}/3`;
+        }
+
+        function renderVerifiersTab() {
+            const pane = document.getElementById("paneVerifiers");
+            const count = assignedVerifierIds.filter(Boolean).length;
+            const complete = count === 3;
+
+            if (isPresident()) {
+                // PRESIDENT EDITABLE SELECT2 VIEW
+                pane.innerHTML = `
+                    <div class="${complete ? 'mc-box-emerald' : 'mc-box-amber'} mb-3" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+                        <div>
+                            <strong style="display:block;margin-bottom:2px;">
+                                ${complete ? `Setup Complete (${count}/3 Verifiers Assigned)` : `Setup Required (${count}/3 Verifiers Assigned)`}
+                            </strong>
+                            <div style="font-size:12.5px;color:var(--text-muted);">
+                                Only the Society <strong>President</strong> can assign or change rule verifiers. All 3 selected verifiers must approve a rule before it becomes Live.
+                            </div>
+                        </div>
+                        <span class="badge ${complete ? 'mc-badge-emerald' : 'mc-badge-amber'}" style="padding:6px 12px;">President Access Only</span>
+                    </div>
+
+                    <div class="mc-table-card" style="margin-bottom:0;">
+                        <div class="card-header">
+                            <strong style="color:var(--text-dark);">Assign Rule Verifiers (3 Committee Members)</strong>
+                            <span class="badge mc-badge-ocean">Required Approvals: 3</span>
+                        </div>
+                        <div class="card-body" style="padding:20px;">
+                            <div class="verifiers-grid">
+                                ${[0, 1, 2].map(idx => {
+                                    const selectedId = assignedVerifierIds[idx];
+                                    const member = committeeMembers.find(m => m.id === selectedId);
+                                    const label = member ? `${member.name} (${member.role})` : "Search committee member...";
+                                    return `
+                                        <div class="mc-box-ocean">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                                <strong style="font-size:13px;">Verifier ${idx + 1} <span style="color:#dc2626;">*</span></strong>
+                                                <span class="badge mc-badge-ocean">Slot #${idx + 1}</span>
+                                            </div>
+                                            <div class="s2-wrap">
+                                                <button type="button" class="s2-trigger" onclick="toggleS2(${idx})">${esc(label)}</button>
+                                                <div class="s2-dropdown" id="s2Drop_${idx}">
+                                                    <input type="text" class="s2-search" placeholder="Search committee member..." oninput="filterS2(${idx}, this.value)">
+                                                    <div class="s2-options" id="s2Opts_${idx}">
+                                                        ${renderS2Options(idx, "")}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <small style="display:block;margin-top:8px;color:var(--text-muted);font-size:11.5px;">Approval slot #${idx + 1} of 3 (Select2 search)</small>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+
+                            <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:10px;">
+                                <button type="button" class="btn btn-outline-secondary" onclick="switchTab('rules')">Back to Rules</button>
+                                <button type="button" class="btn btn-primary" onclick="saveVerifiers()">Save Verifiers</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // NON-PRESIDENT SIMPLE VIEW-ONLY SCREEN
+                pane.innerHTML = `
+                    <div class="mc-box-ocean" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+                        <div>
+                            <strong style="display:block;margin-bottom:2px;">Assigned Rule Verifiers (${count}/3)</strong>
+                            <div style="font-size:12.5px;color:var(--text-muted);">
+                                Every new or updated rule must be approved by all 3 assigned verifiers below. Only the Society President can update this list.
+                            </div>
+                        </div>
+                        <span class="badge mc-badge-slate" style="padding:6px 12px;">View Only</span>
+                    </div>
+
+                    <div class="mc-table-card" style="margin-bottom:0;">
+                        <div class="card-header">
+                            <strong style="color:var(--text-dark);">Rule Verifiers</strong>
+                            <span class="badge ${complete ? 'mc-badge-emerald' : 'mc-badge-amber'}">${complete ? 'Active' : 'Pending President Setup'}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="rules-table" style="min-width:560px;">
+                                    <thead>
+                                        <tr>
+                                            <th>Verifier Slot</th>
+                                            <th>Committee Member</th>
+                                            <th>Role</th>
+                                            <th style="text-align:right;">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${[0, 1, 2].map(idx => {
+                                            const m = committeeMembers.find(x => x.id === assignedVerifierIds[idx]);
+                                            return `
+                                                <tr>
+                                                    <td><strong>Verifier #${idx + 1}</strong></td>
+                                                    <td>${m ? `<strong>${esc(m.name)}</strong>` : `<span style="color:var(--text-muted);">Not assigned yet</span>`}</td>
+                                                    <td>${m ? `<span class="badge mc-badge-ocean">${esc(m.role)}</span>` : `<span style="color:var(--text-muted);">—</span>`}</td>
+                                                    <td style="text-align:right;">${m ? `<span class="badge mc-badge-emerald">Assigned</span>` : `<span class="badge mc-badge-amber">Pending</span>`}</td>
+                                                </tr>
+                                            `;
+                                        }).join("")}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* Select2 Dropdown Helpers */
+        function renderS2Options(slotIdx, query) {
+            const q = query.trim().toLowerCase();
+            return committeeMembers
+                .filter(m => !q || m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q))
+                .map(m => {
+                    const isSelected = assignedVerifierIds[slotIdx] === m.id;
+                    const usedElsewhere = assignedVerifierIds.some((id, idx) => idx !== slotIdx && id === m.id);
+                    const cls = isSelected ? "selected" : (usedElsewhere ? "disabled" : "");
+                    const clickAttr = usedElsewhere ? "" : `onclick="selectVerifier(${slotIdx}, ${m.id})"`;
+                    return `<div class="s2-option ${cls}" ${clickAttr}><span>${esc(m.name)}</span><span style="opacity:0.75;">${esc(m.role)}</span></div>`;
+                }).join("") || `<div style="padding:8px;font-size:12px;color:var(--text-muted);">No matching committee member</div>`;
+        }
+
+        function toggleS2(slotIdx) {
+            [0, 1, 2].forEach(i => {
+                const el = document.getElementById(`s2Drop_${i}`);
+                if (!el) return;
+                if (i === slotIdx) el.classList.toggle("open");
+                else el.classList.remove("open");
+            });
+        }
+
+        function filterS2(slotIdx, val) {
+            document.getElementById(`s2Opts_${slotIdx}`).innerHTML = renderS2Options(slotIdx, val);
+        }
+
+        function selectVerifier(slotIdx, userId) {
+            assignedVerifierIds[slotIdx] = userId;
+            renderVerifiersTab();
+        }
+
+        function saveVerifiers() {
+            if (assignedVerifierIds.filter(Boolean).length < 3) {
+                showToast("Please select all 3 distinct committee members.");
+                return;
+            }
+            renderAll();
+            showToast("3 rule verifiers saved successfully.");
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".s2-wrap")) {
+                document.querySelectorAll(".s2-dropdown").forEach(d => d.classList.remove("open"));
+            }
+        });
+
+        /* Rule CRUD + Verification Actions */
+        function openRuleModal(id = null) {
+            if (id) {
+                const r = rules.find(x => x.id === id);
+                document.getElementById("editRuleId").value = r.id;
+                document.getElementById("ruleModalHeader").className = "mc-modal-header mc-modal-header-ocean";
+                document.getElementById("ruleModalTitle").textContent = "Edit Community Rule";
+                document.getElementById("ruleModalSub").textContent = "Changes require re-verification before going live";
+                document.getElementById("ruleModalInfo").className = "mc-box-amber mb-3";
+                document.getElementById("ruleModalInfo").innerHTML = "Saving changes restarts verification by all <strong>3 assigned verifiers</strong> before the rule goes live again.";
+                document.getElementById("ruleSubmitBtn").textContent = "Update & Resubmit";
+                document.getElementById("formTitle").value = r.title;
+                document.getElementById("formCat").value = r.category;
+                document.getElementById("formDesc").value = r.description;
+                document.getElementById("formT1").value = r.t1;
+                document.getElementById("formT2").value = r.t2;
+                document.getElementById("formT3").value = r.t3;
+                document.getElementById("formNote").value = r.note || "";
+            } else {
+                document.getElementById("editRuleId").value = "";
+                document.getElementById("ruleModalHeader").className = "mc-modal-header mc-modal-header-emerald";
+                document.getElementById("ruleModalTitle").textContent = "Add Community Rule";
+                document.getElementById("ruleModalSub").textContent = "Submitted rules require 3-member verification";
+                document.getElementById("ruleModalInfo").className = "mc-box-ocean mb-3";
+                document.getElementById("ruleModalInfo").innerHTML = "New rules stay <strong>Inactive</strong> until verified by all 3 assigned committee verifiers.";
+                document.getElementById("ruleSubmitBtn").textContent = "Submit for Verification";
+                document.getElementById("formTitle").value = "";
+                document.getElementById("formDesc").value = "";
+                document.getElementById("formT1").value = 0;
+                document.getElementById("formT2").value = 500;
+                document.getElementById("formT3").value = 1500;
+                document.getElementById("formNote").value = "";
+            }
+            document.getElementById("ruleModal").classList.add("open");
+        }
+
+        function closeRuleModal() { document.getElementById("ruleModal").classList.remove("open"); }
+
+        function buildPendingVerifications() {
+            return assignedVerifierIds.map(id => {
+                const m = committeeMembers.find(x => x.id === id);
+                return { userId: id, name: m ? m.name : "Verifier", status: "pending" };
+            });
+        }
+
+        function saveRule(e) {
+            e.preventDefault();
+            const editId = document.getElementById("editRuleId").value;
+            const payload = {
+                title: document.getElementById("formTitle").value.trim(),
+                category: document.getElementById("formCat").value,
+                description: document.getElementById("formDesc").value.trim(),
+                t1: Number(document.getElementById("formT1").value || 0),
+                t2: Number(document.getElementById("formT2").value || 0),
+                t3: Number(document.getElementById("formT3").value || 0),
+                note: document.getElementById("formNote").value.trim(),
+                verificationStatus: 0,
+                status: 0,
+                rejectionReason: "",
+                verifications: buildPendingVerifications()
+            };
+
+            if (editId) {
+                const idx = rules.findIndex(r => r.id === Number(editId));
+                if (idx !== -1) rules[idx] = { ...rules[idx], ...payload };
+                showToast("Rule updated and sent for 3-member verification.");
+            } else {
+                rules.unshift({ id: nextRuleId++, ...payload });
+                showToast("Rule submitted for verification (0/3 approved).");
+            }
+            closeRuleModal();
+            renderRules();
+        }
+
+        function approveRule(id) {
+            const r = rules.find(x => x.id === id);
+            const uid = currentUserId();
+            const slot = r.verifications.find(v => v.userId === uid);
+            if (!slot) return;
+            slot.status = "approved";
+            const approved = r.verifications.filter(v => v.status === "approved").length;
+            if (approved >= 3) {
+                r.verificationStatus = 1;
+                r.status = 1;
+                showToast(`Rule "${r.title}" verified (3/3) and is now Live!`);
+            } else {
+                showToast(`Verification recorded (${approved}/3 approved).`);
+            }
+            renderRules();
+        }
+
+        function openRejectModal(id) {
+            const r = rules.find(x => x.id === id);
+            document.getElementById("rejectRuleId").value = r.id;
+            document.getElementById("rejectRuleTitle").textContent = r.title;
+            document.getElementById("rejectReason").value = "";
+            document.getElementById("rejectModal").classList.add("open");
+        }
+
+        function closeRejectModal() { document.getElementById("rejectModal").classList.remove("open"); }
+
+        function confirmReject(e) {
+            e.preventDefault();
+            const id = Number(document.getElementById("rejectRuleId").value);
+            const reason = document.getElementById("rejectReason").value.trim();
+            const r = rules.find(x => x.id === id);
+            const uid = currentUserId();
+            const slot = r.verifications.find(v => v.userId === uid);
+            if (slot) slot.status = "rejected";
+            r.verificationStatus = 2;
+            r.status = 0;
+            r.rejectionReason = reason;
+            closeRejectModal();
+            renderRules();
+            showToast(`Rule "${r.title}" rejected.`);
+        }
+
+        function toggleRuleStatus(id) {
+            const r = rules.find(x => x.id === id);
+            if (!r || r.verificationStatus !== 1) return;
+            r.status = r.status === 1 ? 0 : 1;
+            renderRules();
+            showToast(`Rule ${r.status === 1 ? "activated (Live)" : "deactivated"}.`);
+        }
+
+        function deleteRule(id) {
+            const r = rules.find(x => x.id === id);
+            if (!r || !confirm(`Delete rule "${r.title}"?`)) return;
+            rules = rules.filter(x => x.id !== id);
+            renderRules();
+            showToast("Rule deleted.");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>

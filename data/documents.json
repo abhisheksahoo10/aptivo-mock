@@ -1,0 +1,24 @@
+[
+  {
+    "date": "2026-12-04",
+    "items": [
+      {"href": "community/Community_Rules_Penalty_Matrix_Spec.pdf", "label": "Community Rules Specification Updated"}
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "items": [
+      {"note": "As per the meeting discussion – New Requirement: Community Rules Verification Process\n1. A setup page will be provided to select three committee members responsible for verifying community rules.\n2. Whenever a new rule is added, it must be reviewed and verified by all three selected members.\n3. Once all three members complete the verification, the rule will become active .\n4. The specification document and the mock up screen has to be updated accordingly."},
+      {"href": "community/COMMUNITY_RULES_SPECIFICATION.pdf", "label": "Community Rules Specification"}
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "items": [
+      {"href": "Finance/Aptivo_Income_Tracker_Client_Guide.pdf", "label": "Income Tracker Client Guide"},
+      {"href": "Finance/Aptivo_Income_Tracker_Developer_Specification.pdf", "label": "Income Tracker Developer Specification"},
+      {"href": "Finance/Aptivo_Utility_Tracker_Client_Guide.pdf", "label": "Utility Tracker Client Guide"},
+      {"href": "Finance/Aptivo_Utility_Tracker_Developer_Specification.pdf", "label": "Utility Tracker Developer Specification"}
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "date": "2026-12-04",
+    "items": [
+      {"href": "community/community-rules-setup-mockup.html", "label": "Community Rules Setup"}
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "items": [
+      {"href": "community/penalty-matrix-mockup.html", "label": "Community Rules & Penalty Matrix"},
+      {"href": "community/assign-penalty-mockup.html", "label": "Assign Penalty"},
+      {"note": "as feedback given by ramya"},
+      {"href": "finance-screens/deepseek_html_20261203_8bf6fa.html", "label": "Fund Management Dashboard"},
+      {"href": "finance-screens/deepseek_html_20261203_cefc8f.html", "label": "Fixed Deposits Dashboard"}
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "items": [
+      {"href": "fund-management-dashboard-demo.html", "label": "Fund Management Dashboard"},
+      {"href": "fixed-deposits-dashboard-demo.html", "label": "Fixed Deposits Dashboard"}
+    ]
+  }
+]
