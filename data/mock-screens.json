@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-08",
+    "items": [
+      {"href": "finance-screens/finance-dashboard-mockup.html", "label": "Finance Dashboard Mockup"}
+    ]
+  },
+  {
     "date": "2026-12-04",
     "items": [
       {"note": "As per the meeting discussion – New Requirement: Community Rules Verification Process\n1. A setup page will be provided to select three committee members responsible for verifying community rules.\n2. Whenever a new rule is added, it must be reviewed and verified by all three selected members.\n3. Once all three members complete the verification, the rule will become active .\n4. The specification document and the mock up screen has to be updated accordingly."},
