@@ -96,7 +96,7 @@
             .btn-mobile { display:inline-flex; align-items:center; justify-content:center; }
         }
 
-        /* ─── Finance Dashboard Styles (mirrors committee/finance/dashboard.blade.php) ─── */
+        /* ─── Finance Dashboard Design (Exact match to committee/finance/dashboard.blade.php) ─── */
         .fin-page { padding: 4px 2px 28px; }
         .fin-hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%);
@@ -107,56 +107,43 @@
             margin-bottom: 20px;
         }
         .fin-hero-eyebrow {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #99f6e4;
-            margin-bottom: 6px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.08em; color: #99f6e4; margin-bottom: 6px;
         }
         .fin-hero-title {
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin: 0 0 6px;
-            color: #fff;
-            font-family: 'Poppins', sans-serif;
+            font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em;
+            margin: 0 0 6px; color: #fff; font-family: 'Poppins', sans-serif;
         }
         .fin-hero-sub { font-size: 13px; color: rgba(255, 255, 255, 0.82); margin: 0; }
-        .fin-fy-select {
+        .fin-hero-control {
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.28);
             color: #fff;
             border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 13px;
-            font-weight: 600;
-            min-width: 230px;
-            cursor: pointer;
-        }
-        .fin-fy-select option { color: #0f172a; background: #fff; }
-        .fin-hero-actions .btn {
-            border-radius: 10px;
+            padding: 7px 11px;
             font-size: 12.5px;
             font-weight: 600;
-            padding: 8px 13px;
+            cursor: pointer;
+        }
+        .fin-hero-control option { color: #0f172a; background: #fff; }
+        .fin-hero-control::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+        .fin-hero-actions .btn {
+            border-radius: 10px; font-size: 12.5px; font-weight: 600; padding: 8px 13px;
         }
 
         .fin-kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
         @media (max-width: 1199px) { .fin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 575px) { .fin-kpi-grid { grid-template-columns: 1fr; } }
 
         .fin-kpi-card {
-            border-radius: 16px;
-            padding: 20px;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
+            display: block; text-decoration: none;
+            border-radius: 16px; padding: 20px; color: #fff !important;
+            position: relative; overflow: hidden;
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
             transition: transform .18s ease, box-shadow .18s ease;
         }
@@ -165,6 +152,10 @@
         .fin-kpi-emerald { background: linear-gradient(135deg, #047857 0%, #0d9488 100%); }
         .fin-kpi-rose    { background: linear-gradient(135deg, #be123c 0%, #e11d48 100%); }
         .fin-kpi-amber   { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
+        .fin-kpi-teal    { background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%); }
+        .fin-kpi-crimson { background: linear-gradient(135deg, #9f1239 0%, #dc2626 100%); }
+        .fin-kpi-indigo  { background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%); }
+        .fin-kpi-orange  { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); }
 
         .fin-kpi-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
         .fin-kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.92; }
@@ -177,20 +168,12 @@
         .fin-kpi-meta { font-size: 12px; opacity: 0.9; display: flex; flex-wrap: wrap; gap: 6px 12px; }
 
         .fin-panel {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-            overflow: hidden;
-            height: 100%;
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); overflow: hidden; height: 100%;
         }
         .fin-panel-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            padding: 16px 20px; border-bottom: 1px solid #f1f5f9;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
         .fin-panel-title {
             font-size: 15px; font-weight: 700; color: #0f172a; margin: 0;
@@ -199,33 +182,32 @@
         .fin-panel-sub { font-size: 12px; color: #64748b; }
         .fin-panel-body { padding: 18px 20px; }
 
-        .fin-strip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-        @media (max-width: 767px) { .fin-strip-grid { grid-template-columns: 1fr; } }
+        .fin-note-box {
+            background: #f0fdfa; border-left: 3px solid #0d9488;
+            padding: 9px 12px; font-size: 12px; color: #115e59; border-radius: 6px; margin-top: 12px;
+        }
 
-        .fin-stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px 14px; }
-        .fin-stat-box .lbl { font-size: 11.5px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
-        .fin-stat-box .val { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
-        .fin-stat-box .sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+        .fin-ageing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .fin-ageing-tile { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; }
+        .fin-ageing-tile .a-lbl { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+        .fin-ageing-tile .a-val { font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+
+        .fin-alert-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+        }
+        .fin-alert-row + .fin-alert-row { margin-top: 8px; }
 
         .fin-modules-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 20px;
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px;
         }
         @media (max-width: 991px) { .fin-modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 575px) { .fin-modules-grid { grid-template-columns: 1fr; } }
 
         .fin-module-card {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 15px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: border-color .16s ease, box-shadow .16s ease;
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 15px; padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03); display: flex; flex-direction: column;
+            justify-content: space-between; transition: border-color .16s ease, box-shadow .16s ease;
         }
         .fin-module-card:hover { border-color: #cbd5e1; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
         .fin-mod-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
@@ -237,8 +219,8 @@
         .fin-mod-metrics .m-lbl { font-size: 11px; color: #64748b; font-weight: 600; }
         .fin-mod-metrics .m-val { font-size: 14px; font-weight: 700; color: #0f172a; margin-top: 2px; }
 
-        .fin-chart-wrap { position: relative; height: 270px; width: 100%; }
-        .fin-donut-wrap { position: relative; height: 220px; width: 100%; }
+        .fin-chart-wrap { position: relative; height: 260px; width: 100%; }
+        .fin-donut-wrap { position: relative; height: 200px; width: 100%; }
 
         .fin-table th {
             font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
@@ -264,7 +246,7 @@
 <body>
 <div class="screen-overlay" id="screenOverlay"></div>
 
-<!-- ─── Sidebar Navigation ─── -->
+<!-- ─── Sidebar Navigation (General Ledger directly after Dashboard) ─── -->
 <aside class="navbar-aside" id="offcanvas_aside">
     <div class="aside-top">
         <a href="#dashboard" class="brand-wrap">
@@ -290,21 +272,33 @@
                         </a>
                     </li>
                     <li class="menu-item has-submenu">
+                        <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#general-ledger-submenu" aria-expanded="false">
+                            <i class="icon material-icons-round">account_balance_wallet</i><span class="text">General Ledger</span>
+                        </a>
+                        <ul class="submenu collapse-submenu" id="general-ledger-submenu">
+                            <li><a href="#coa"><i class="material-icons-round submenu-dot">circle</i> Chart of Accounts</a></li>
+                            <li><a href="#bank-summary"><i class="material-icons-round submenu-dot">circle</i> Bank &amp; Member Summary</a></li>
+                            <li><a href="#flat-statement"><i class="material-icons-round submenu-dot">circle</i> Flat Statement</a></li>
+                            <li><a href="#ledger-statement"><i class="material-icons-round submenu-dot">circle</i> Ledger Statement</a></li>
+                            <li><a href="#trial-balance"><i class="material-icons-round submenu-dot">circle</i> Trial Balance</a></li>
+                            <li><a href="#balance-sheet"><i class="material-icons-round submenu-dot">circle</i> Balance Sheet</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item has-submenu">
                         <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#income-tracker-submenu" aria-expanded="false">
-                            <i class="icon material-icons-round">receipt_long</i><span class="text">Income Tracker</span>
+                            <i class="icon material-icons-round">monetization_on</i><span class="text">Income Tracker</span>
                         </a>
                         <ul class="submenu collapse-submenu" id="income-tracker-submenu">
-                            <li><a href="#subledgers"><i class="material-icons-round submenu-dot">circle</i> Member SubLedgers</a></li>
+                            <li><a href="#subledgers"><i class="material-icons-round submenu-dot">circle</i> Member Billing</a></li>
                             <li><a href="#invoices"><i class="material-icons-round submenu-dot">circle</i> Invoices</a></li>
                             <li><a href="#defaulters"><i class="material-icons-round submenu-dot">circle</i> Defaulters</a></li>
                         </ul>
                     </li>
-                    <li><a href="#utility-billing"><i class="material-icons-round submenu-dot">circle</i> Utility Billing</a></li>
+                    <li><a href="#utility-billing"><i class="material-icons-round submenu-dot">circle</i> Utility Tracker</a></li>
                     <li><a href="#expense-tracker"><i class="material-icons-round submenu-dot">circle</i> Expense Tracker</a></li>
-                    <li><a href="#vouchers"><i class="material-icons-round submenu-dot">circle</i> Vouchers &amp; Journal</a></li>
+                    <li><a href="#vouchers"><i class="material-icons-round submenu-dot">circle</i> Vouchers</a></li>
                     <li><a href="#fixed-deposits"><i class="material-icons-round submenu-dot">circle</i> Fixed Deposits</a></li>
                     <li><a href="#fund-management"><i class="material-icons-round submenu-dot">circle</i> Fund Management</a></li>
-                    <li><a href="#general-ledger"><i class="material-icons-round submenu-dot">circle</i> General Ledger</a></li>
                 </ul>
             </li>
         </ul>
@@ -343,170 +337,122 @@
 <main class="main-wrap">
     <section class="content-main">
         <div class="fin-page">
-            <!-- Hero Banner -->
+            <!-- Hero Banner + Period / Block / As-On Filters -->
             <div class="fin-hero">
-                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3">
                     <div>
                         <div class="fin-hero-eyebrow">
                             <i class="material-icons-round align-middle me-1" style="font-size:14px;">account_balance</i>
-                            Greenwood Heights CHS Ltd. · Financial Command Center
+                            Greenwood Heights CHS Ltd. · Financial Overview
                         </div>
                         <h1 class="fin-hero-title">Finance &amp; Accounts Dashboard</h1>
                         <p class="fin-hero-sub">
-                            Unified live view of Cash &amp; Bank liquidity, Member Billing, Vendor Payables, Fixed Deposits, Statutory Funds &amp; General Ledger.
-                            <span class="ms-1 opacity-75" id="heroPeriodText">(01 Apr 2026 – 31 Mar 2027)</span>
+                            Posted-only financial position across Cash &amp; Bank, Member Receivables, Vendor Payables, Reserves &amp; Fixed Deposits.
+                            <span class="ms-1 opacity-75" id="heroPeriodText">(Period: 01 Apr 2026 – 31 Mar 2027 · As of 08 Dec 2026)</span>
                         </p>
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center gap-2 fin-hero-actions">
-                        <select id="fySelector" class="fin-fy-select" aria-label="Filter Financial Year">
+                        <select id="fySelector" class="fin-hero-control" aria-label="Financial Year">
                             <option value="2026-27" selected>FY 2026-27 (Apr 2026 - Mar 27)</option>
                             <option value="2025-26">FY 2025-26 (Apr 2025 - Mar 26)</option>
                             <option value="all">All Financial Years</option>
                         </select>
-                        <!-- <a href="#vouchers" class="btn btn-light text-dark">
-                            <i class="material-icons-round align-middle me-1" style="font-size:16px;">receipt_long</i>Vouchers
-                        </a>
-                        <a href="#balance-sheet" class="btn btn-outline-light">
-                            <i class="material-icons-round align-middle me-1" style="font-size:16px;">assessment</i>Balance Sheet
-                        </a> -->
-                        <a href="#trial-balance" class="btn btn-outline-light">
-                            <i class="material-icons-round align-middle me-1" style="font-size:16px;">balance</i>Trial Balance
-                        </a>
                     </div>
                 </div>
             </div>
 
             <!-- Top 4 Executive KPI Cards -->
             <div class="fin-kpi-grid">
-                <div class="fin-kpi-card fin-kpi-blue">
+                <a href="#bank-summary" class="fin-kpi-card fin-kpi-blue">
                     <div class="fin-kpi-head">
-                        <span class="fin-kpi-label">Cash &amp; Bank Liquidity</span>
+                        <span class="fin-kpi-label">Bank &amp; Cash</span>
                         <span class="fin-kpi-icon"><i class="material-icons-round">account_balance_wallet</i></span>
                     </div>
                     <div class="fin-kpi-value" id="kpiLiquidTotal">₹18,45,250.00</div>
-                    <div class="fin-kpi-meta" id="kpiLiquidMeta">
-                        <span>Bank: ₹17,92,400</span>
-                        <span>Cash: ₹52,850</span>
-                        <span>4 Accounts</span>
-                    </div>
-                </div>
+                    <div class="fin-kpi-meta" id="kpiLiquidMeta"></div>
+                </a>
 
-                <div class="fin-kpi-card fin-kpi-emerald">
+                <a href="#defaulters" class="fin-kpi-card fin-kpi-emerald">
                     <div class="fin-kpi-head">
-                        <span class="fin-kpi-label">Member Receivables</span>
+                        <span class="fin-kpi-label">Member Outstanding</span>
                         <span class="fin-kpi-icon"><i class="material-icons-round">payments</i></span>
                     </div>
                     <div class="fin-kpi-value" id="kpiRecDue">₹4,68,900.00</div>
-                    <div class="fin-kpi-meta" id="kpiRecMeta">
-                        <span>19 Unpaid (7 Overdue)</span>
-                        <span>89.4% Collected</span>
-                    </div>
-                </div>
+                    <div class="fin-kpi-meta" id="kpiRecMeta"></div>
+                </a>
 
-                <div class="fin-kpi-card fin-kpi-rose">
+                <a href="#vendor-bills" class="fin-kpi-card fin-kpi-rose">
                     <div class="fin-kpi-head">
                         <span class="fin-kpi-label">Vendor Payables</span>
                         <span class="fin-kpi-icon"><i class="material-icons-round">receipt</i></span>
                     </div>
                     <div class="fin-kpi-value" id="kpiPayDue">₹1,34,600.00</div>
-                    <div class="fin-kpi-meta" id="kpiPayMeta">
-                        <span>5 Bills Due (1 Overdue)</span>
-                        <span>Paid: ₹21,40,800</span>
-                    </div>
-                </div>
+                    <div class="fin-kpi-meta" id="kpiPayMeta"></div>
+                </a>
 
-                <div class="fin-kpi-card fin-kpi-amber">
+                <a href="#fund-dashboard" class="fin-kpi-card fin-kpi-amber">
                     <div class="fin-kpi-head">
-                        <span class="fin-kpi-label">FD &amp; Society Reserves</span>
+                        <span class="fin-kpi-label">Total Funds &amp; FDs</span>
                         <span class="fin-kpi-icon"><i class="material-icons-round">savings</i></span>
                     </div>
                     <div class="fin-kpi-value" id="kpiCorpusFd">₹60,50,000.00</div>
-                    <div class="fin-kpi-meta" id="kpiCorpusMeta">
-                        <span>FDs (6): ₹32,00,000</span>
-                        <span>Funds (5): ₹28,50,000</span>
-                    </div>
-                </div>
+                    <div class="fin-kpi-meta" id="kpiCorpusMeta"></div>
+                </a>
             </div>
 
-            <!-- Income & Expenditure + Balance Sheet Summary Row -->
-            <div class="row g-3 mb-4">
-                <div class="col-12 col-xl-7">
-                    <div class="fin-panel">
-                        <div class="fin-panel-header">
-                            <div>
-                                <h5 class="fin-panel-title">
-                                    <i class="material-icons-round text-primary">trending_up</i>
-                                    Income &amp; Expenditure Statement
-                                </h5>
-                                <div class="fin-panel-sub" id="iePeriodSub">General Ledger Revenue vs Operating Expenses (FY 2026-27)</div>
-                            </div>
-                            <a href="#ie-statement" class="btn btn-sm btn-outline-primary">Full Statement</a>
-                        </div>
-                        <div class="fin-panel-body">
-                            <div class="fin-strip-grid">
-                                <div class="fin-stat-box">
-                                    <div class="lbl">Total GL Income</div>
-                                    <div class="val text-success" id="ieIncome">₹44,24,000.00</div>
-                                    <div class="sub" id="ieIncomeSub">8 active income ledgers</div>
-                                </div>
-                                <div class="fin-stat-box">
-                                    <div class="lbl">Total GL Expenditure</div>
-                                    <div class="val text-danger" id="ieExpense">₹26,82,450.00</div>
-                                    <div class="sub" id="ieExpenseSub">14 active expense ledgers</div>
-                                </div>
-                                <div class="fin-stat-box">
-                                    <div class="lbl" id="ieSurplusLbl">Net Surplus</div>
-                                    <div class="val text-success" id="ieSurplus">₹17,41,550.00</div>
-                                    <div class="sub" id="ieMarginSub">39.4% net margin</div>
-                                </div>
-                            </div>
-                        </div>
+            <!-- 2nd Row Executive KPI Cards (Period Movement & Overdue) -->
+            <div class="fin-kpi-grid mb-4">
+                <a href="#subledgers" class="fin-kpi-card fin-kpi-teal">
+                    <div class="fin-kpi-head">
+                        <span class="fin-kpi-label" id="lblCollections">Collections (2026-27)</span>
+                        <span class="fin-kpi-icon"><i class="material-icons-round">trending_up</i></span>
                     </div>
-                </div>
+                    <div class="fin-kpi-value" id="valCollections">₹39,55,100.00</div>
+                    <div class="fin-kpi-meta" id="subCollections"></div>
+                </a>
 
-                <div class="col-12 col-xl-5">
-                    <div class="fin-panel">
-                        <div class="fin-panel-header">
-                            <div>
-                                <h5 class="fin-panel-title">
-                                    <i class="material-icons-round text-success">account_balance</i>
-                                    Balance Sheet Position
-                                </h5>
-                                <div class="fin-panel-sub" id="bsAsOfSub">As of 08 Dec 2026</div>
-                            </div>
-                            <span class="badge fin-pill-success" id="bsStatusBadge">Books Balanced</span>
-                        </div>
-                        <div class="fin-panel-body">
-                            <div class="fin-strip-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
-                                <div class="fin-stat-box">
-                                    <div class="lbl">Total Assets</div>
-                                    <div class="val" id="bsAssets">₹56,84,150.00</div>
-                                    <div class="sub">12 asset accounts</div>
-                                </div>
-                                <div class="fin-stat-box">
-                                    <div class="lbl">Liabilities &amp; Reserves</div>
-                                    <div class="val" id="bsLiab">₹56,84,150.00</div>
-                                    <div class="sub">9 liability ledgers</div>
-                                </div>
-                            </div>
-                        </div>
+                <a href="#ie-statement" class="fin-kpi-card fin-kpi-crimson">
+                    <div class="fin-kpi-head">
+                        <span class="fin-kpi-label" id="lblExpenses">GL Expenses (2026-27)</span>
+                        <span class="fin-kpi-icon"><i class="material-icons-round">receipt_long</i></span>
                     </div>
-                </div>
+                    <div class="fin-kpi-value" id="valExpenses">₹26,82,450.00</div>
+                    <div class="fin-kpi-meta" id="subExpenses"></div>
+                </a>
+
+                <a href="#ie-statement" class="fin-kpi-card fin-kpi-indigo">
+                    <div class="fin-kpi-head">
+                        <span class="fin-kpi-label" id="lblNetSurplus">Net Surplus (I&amp;E)</span>
+                        <span class="fin-kpi-icon"><i class="material-icons-round">insights</i></span>
+                    </div>
+                    <div class="fin-kpi-value" id="valNetSurplus">₹17,41,550.00</div>
+                    <div class="fin-kpi-meta" id="subNetSurplus"></div>
+                </a>
+
+                <a href="#defaulters" class="fin-kpi-card fin-kpi-orange">
+                    <div class="fin-kpi-head">
+                        <span class="fin-kpi-label">Overdue Receivables</span>
+                        <span class="fin-kpi-icon"><i class="material-icons-round">warning_amber</i></span>
+                    </div>
+                    <div class="fin-kpi-value" id="valOverdueDue">₹1,76,400.00</div>
+                    <div class="fin-kpi-meta" id="subOverdueDue"></div>
+                </a>
             </div>
 
-            <!-- Analytics Charts Row -->
+            <!-- Row 1 Analytics: Monthly Income vs Expense + Receivables Ageing Doughnut -->
             <div class="row g-3 mb-4">
-                <div class="col-12 col-lg-8">
+                <div class="col-12 col-lg-7">
                     <div class="fin-panel">
                         <div class="fin-panel-header">
                             <div>
                                 <h5 class="fin-panel-title">
                                     <i class="material-icons-round text-info">bar_chart</i>
-                                    6-Month Cash Flow &amp; Billing Trend
+                                    Monthly Income vs Expense
                                 </h5>
-                                <div class="fin-panel-sub">Monthly Invoices Billed, Collections Received &amp; Vendor Payments Posted</div>
+                                <div class="fin-panel-sub">Last 6 months posted income, collections &amp; expenses</div>
                             </div>
+                            <a href="#ie-statement" class="btn btn-sm btn-outline-primary">I&amp;E Report</a>
                         </div>
                         <div class="fin-panel-body">
                             <div class="fin-chart-wrap">
@@ -516,44 +462,163 @@
                     </div>
                 </div>
 
-                <div class="col-12 col-lg-4">
+                <div class="col-12 col-lg-5">
                     <div class="fin-panel">
                         <div class="fin-panel-header">
                             <div>
                                 <h5 class="fin-panel-title">
                                     <i class="material-icons-round text-warning">pie_chart</i>
-                                    Treasury &amp; Balance Mix
+                                    Receivables Ageing
                                 </h5>
-                                <div class="fin-panel-sub">Liquidity, Investments, Receivables &amp; Payables</div>
+                                <div class="fin-panel-sub" id="recAgeingSub">Based on invoice due date as of 08 Dec 2026</div>
                             </div>
+                            <a href="#defaulters" class="btn btn-sm btn-light border">Defaulters</a>
                         </div>
                         <div class="fin-panel-body">
-                            <div class="fin-donut-wrap">
-                                <canvas id="financeMixChart"></canvas>
-                            </div>
-                            <div class="mt-3 small">
-                                <div class="d-flex justify-content-between py-1 border-bottom">
-                                    <span class="text-muted">Cash &amp; Bank</span>
-                                    <strong id="mixCash">₹18,45,250.00</strong>
+                            <div class="row align-items-center g-3">
+                                <div class="col-12 col-sm-6">
+                                    <div class="fin-donut-wrap">
+                                        <canvas id="receivablesAgeingChart"></canvas>
+                                    </div>
                                 </div>
-                                <div class="d-flex justify-content-between py-1 border-bottom">
-                                    <span class="text-muted">Fixed Deposits</span>
-                                    <strong id="mixFd">₹32,00,000.00</strong>
-                                </div>
-                                <div class="d-flex justify-content-between py-1 border-bottom">
-                                    <span class="text-muted">Member Receivables</span>
-                                    <strong class="text-success" id="mixRec">₹4,68,900.00</strong>
-                                </div>
-                                <div class="d-flex justify-content-between py-1 border-bottom">
-                                    <span class="text-muted">Society Funds</span>
-                                    <strong class="text-info" id="mixFunds">₹28,50,000.00</strong>
-                                </div>
-                                <div class="d-flex justify-content-between py-1">
-                                    <span class="text-muted">Vendor Payables</span>
-                                    <strong class="text-danger" id="mixPay">₹1,34,600.00</strong>
+                                <div class="col-12 col-sm-6 small">
+                                    <div class="d-flex justify-content-between py-1 border-bottom">
+                                        <span class="text-muted">Not Due</span>
+                                        <strong id="ageNotDue">₹2,92,500.00</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1 border-bottom">
+                                        <span class="text-muted">1–30 Days</span>
+                                        <strong id="age1_30">₹94,200.00</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1 border-bottom">
+                                        <span class="text-muted">31–60 Days</span>
+                                        <strong class="text-warning" id="age31_60">₹48,500.00</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1 border-bottom">
+                                        <span class="text-muted">61–90 Days</span>
+                                        <strong class="text-danger" id="age61_90">₹21,200.00</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1">
+                                        <span class="text-muted">90+ Days</span>
+                                        <strong class="text-danger" id="age90Plus">₹12,500.00</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2 Overview: Monthly Movement Table + Fund & Investment Position -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-lg-6">
+                    <div class="fin-panel">
+                        <div class="fin-panel-header">
+                            <div>
+                                <h5 class="fin-panel-title">
+                                    <i class="material-icons-round text-primary">calendar_month</i>
+                                    Monthly Movement Summary
+                                </h5>
+                                <div class="fin-panel-sub">6-month posted income, expenditure &amp; net movement</div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table fin-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th class="text-end">Income</th>
+                                        <th class="text-end">Expense</th>
+                                        <th class="text-end">Net Movement</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="monthlyMovementTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="fin-panel">
+                        <div class="fin-panel-header">
+                            <div>
+                                <h5 class="fin-panel-title">
+                                    <i class="material-icons-round text-success">account_balance</i>
+                                    Fund &amp; Investment Position
+                                </h5>
+                                <div class="fin-panel-sub">Society Reserves (Liability) vs Fixed Deposit Assets</div>
+                            </div>
+                            <span class="badge fin-pill-success">Balance Sheet Matched</span>
+                        </div>
+                        <div class="fin-panel-body">
+                            <div class="table-responsive">
+                                <table class="table fin-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Fund / Asset Head</th>
+                                            <th>Classification</th>
+                                            <th class="text-end">Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fundPositionTbody"></tbody>
+                                </table>
+                            </div>
+                            <div class="fin-note-box" id="fundAssetNote"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3 Operations: Payables Ageing + Alerts & Attention Required -->
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-lg-5">
+                    <div class="fin-panel">
+                        <div class="fin-panel-header">
+                            <div>
+                                <h5 class="fin-panel-title">
+                                    <i class="material-icons-round text-danger">schedule</i>
+                                    Payables Ageing
+                                </h5>
+                                <div class="fin-panel-sub">Open vendor bills by due date</div>
+                            </div>
+                            <a href="#vendor-bills" class="btn btn-sm btn-light border">Vendor Bills</a>
+                        </div>
+                        <div class="fin-panel-body">
+                            <div class="fin-ageing-grid">
+                                <div class="fin-ageing-tile">
+                                    <div class="a-lbl">Not Due</div>
+                                    <div class="a-val" id="payNotDue">₹82,400.00</div>
+                                </div>
+                                <div class="fin-ageing-tile">
+                                    <div class="a-lbl">1–30 Days</div>
+                                    <div class="a-val text-warning" id="pay1_30">₹34,200.00</div>
+                                </div>
+                                <div class="fin-ageing-tile">
+                                    <div class="a-lbl">31–90 Days</div>
+                                    <div class="a-val text-danger" id="pay31_90">₹18,000.00</div>
+                                </div>
+                                <div class="fin-ageing-tile">
+                                    <div class="a-lbl">90+ Days</div>
+                                    <div class="a-val text-danger" id="pay90Plus">₹0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <div class="fin-panel">
+                        <div class="fin-panel-header">
+                            <div>
+                                <h5 class="fin-panel-title">
+                                    <i class="material-icons-round text-warning">notifications_active</i>
+                                    Alerts &amp; Attention Required
+                                </h5>
+                                <div class="fin-panel-sub">Overdue accounts, pending approvals &amp; upcoming FD maturities</div>
+                            </div>
+                            <span class="badge fin-pill-warning" id="alertsCountBadge">4 Items</span>
+                        </div>
+                        <div class="fin-panel-body" id="alertsContainer"></div>
                     </div>
                 </div>
             </div>
@@ -692,11 +757,11 @@
                                 <div class="m-val" id="modGlAssets">₹56,84,150.00</div>
                             </div>
                             <div>
-                                <div class="m-lbl">Ledger Health</div>
+                                <div class="m-lbl">Books Status</div>
                                 <div class="m-val text-success">Balanced</div>
                             </div>
                         </div>
-                        <div class="small text-muted">Double-entry Chart of Accounts &amp; Vouchers</div>
+                        <div class="small text-muted" id="modGlLiabSub">Liabilities &amp; Reserves: ₹56,84,150.00</div>
                     </div>
                     <div class="d-flex gap-2 mt-3">
                         <a href="#coa" class="btn btn-sm btn-outline-secondary flex-fill">Chart of A/c</a>
@@ -771,7 +836,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Sidebar toggle for mobile & submenus
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const overlay = document.getElementById('screenOverlay');
     const toggleDrawer = () => {
@@ -807,43 +871,40 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const datasetsByFy = {
         '2026-27': {
-            periodText: '(01 Apr 2026 – 31 Mar 2027)',
+            periodText: '(Period: 01 Apr 2026 – 31 Mar 2027 · As of 08 Dec 2026)',
+            fyCode: '2026-27',
             fyLabel: 'FY 2026-27',
             asOfText: '08 Dec 2026',
-            liquidTotal: 1845250,
-            bankTotal: 1792400,
-            cashTotal: 52850,
-            accountsCount: 4,
-            recDue: 468900,
-            unpaidInvoices: 19,
-            overdueInvoices: 7,
-            collRate: 89.4,
-            payDue: 134600,
-            unpaidBills: 5,
-            overdueBills: 1,
-            paidOut: 2140800,
-            fdPrincipal: 3200000,
-            fdCount: 6,
-            fdMaturity: 3548600,
-            fdMaturing30d: 2,
-            fundCorpus: 2850000,
-            fundCount: 5,
-            fundLiquid: 650000,
-            fundApprovals: 1,
-            ieIncome: 4424000,
-            ieExpense: 2682450,
-            bsAssets: 5684150,
-            incBilled: 4424000,
-            incCollected: 3955100,
-            expBilled: 2275400,
-            utilBilled: 384200,
-            utilUnits: 42680.0,
-            utilPending: 14,
-            vouchersCount: 312,
-            trendLabels: ['Jul 2026', 'Aug 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026', 'Dec 2026'],
-            trendBilled: [540000, 545000, 558000, 562000, 570000, 580000],
-            trendInflow: [495000, 512000, 534000, 521000, 548000, 482000],
-            trendOutflow: [248000, 295000, 260000, 318000, 274000, 219000],
+            liquidTotal: 1845250, bankTotal: 1792400, cashTotal: 52850, accountsCount: 4,
+            recDue: 468900, unpaidInvoices: 19, overdueInvoices: 7, overdueMembers: 11, overdueDue: 176400, collRate: 89.4,
+            payDue: 134600, unpaidBills: 5, overdueBills: 1, paidOut: 2140800,
+            fdPrincipal: 3200000, fdCount: 6, fdMaturity: 3548600, fdMaturing30d: 2,
+            fundCorpus: 2850000, fundCount: 5, fundLiquid: 650000, fundApprovals: 1,
+            ieIncome: 4424000, ieExpense: 2682450, bsAssets: 5684150,
+            incBilled: 4424000, incCollected: 3955100, monthCollected: 518000, expBilled: 2275400,
+            utilBilled: 384200, utilUnits: 42680.0, utilPending: 14, vouchersCount: 312,
+            recAgeing: [292500, 94200, 48500, 21200, 12500],
+            payAgeing: [82400, 34200, 18000, 0],
+            months: [
+                { label: 'Jul 2026', income: 540000, inflow: 495000, expense: 288000 },
+                { label: 'Aug 2026', income: 545000, inflow: 512000, expense: 310000 },
+                { label: 'Sep 2026', income: 558000, inflow: 534000, expense: 294000 },
+                { label: 'Oct 2026', income: 562000, inflow: 521000, expense: 332000 },
+                { label: 'Nov 2026', income: 570000, inflow: 548000, expense: 305000 },
+                { label: 'Dec 2026', income: 580000, inflow: 518000, expense: 245000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1200000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 850000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 520000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 280000 }
+            ],
+            alerts: [
+                { sev: 'danger', icon: 'warning', text: '11 flats have overdue member dues totaling ₹1,76,400.00.', cta: 'View Defaulters', href: '#defaulters' },
+                { sev: 'danger', icon: 'receipt', text: '5 vendor bills pending payment (1 overdue).', cta: 'Pay Bills', href: '#vendor-bills' },
+                { sev: 'info', icon: 'event_available', text: '2 fixed deposit(s) mature within the next 30 days.', cta: 'Review FDs', href: '#fd-dashboard' },
+                { sev: 'warning', icon: 'fact_check', text: '1 fund transaction awaiting committee approval.', cta: 'Approve', href: '#fund-dashboard' }
+            ],
             bankRows: [
                 { name: 'HDFC Bank Current A/c', code: '1101', type: 'Bank', closing: 1142400 },
                 { name: 'SBI Maintenance Escrow A/c', code: '1102', type: 'Bank', closing: 485000 },
@@ -860,43 +921,38 @@ document.addEventListener('DOMContentLoaded', function () {
             ]
         },
         '2025-26': {
-            periodText: '(01 Apr 2025 – 31 Mar 2026)',
+            periodText: '(Period: 01 Apr 2025 – 31 Mar 2026 · As of 31 Mar 2026)',
+            fyCode: '2025-26',
             fyLabel: 'FY 2025-26',
             asOfText: '31 Mar 2026',
-            liquidTotal: 1412800,
-            bankTotal: 1371200,
-            cashTotal: 41600,
-            accountsCount: 4,
-            recDue: 215400,
-            unpaidInvoices: 9,
-            overdueInvoices: 9,
-            collRate: 95.8,
-            payDue: 48200,
-            unpaidBills: 2,
-            overdueBills: 0,
-            paidOut: 2984000,
-            fdPrincipal: 2700000,
-            fdCount: 5,
-            fdMaturity: 2964000,
-            fdMaturing30d: 0,
-            fundCorpus: 2480000,
-            fundCount: 5,
-            fundLiquid: 580000,
-            fundApprovals: 0,
-            ieIncome: 5120000,
-            ieExpense: 3190500,
-            bsAssets: 4328200,
-            incBilled: 5120000,
-            incCollected: 4904600,
-            expBilled: 3032200,
-            utilBilled: 492100,
-            utilUnits: 54120.5,
-            utilPending: 0,
-            vouchersCount: 428,
-            trendLabels: ['Oct 2025', 'Nov 2025', 'Dec 2025', 'Jan 2026', 'Feb 2026', 'Mar 2026'],
-            trendBilled: [420000, 425000, 430000, 432000, 438000, 445000],
-            trendInflow: [405000, 418000, 422000, 419000, 431000, 449000],
-            trendOutflow: [255000, 241000, 289000, 263000, 248000, 312000],
+            liquidTotal: 1412800, bankTotal: 1371200, cashTotal: 41600, accountsCount: 4,
+            recDue: 215400, unpaidInvoices: 9, overdueInvoices: 9, overdueMembers: 6, overdueDue: 215400, collRate: 95.8,
+            payDue: 48200, unpaidBills: 2, overdueBills: 0, paidOut: 2984000,
+            fdPrincipal: 2700000, fdCount: 5, fdMaturity: 2964000, fdMaturing30d: 0,
+            fundCorpus: 2480000, fundCount: 5, fundLiquid: 580000, fundApprovals: 0,
+            ieIncome: 5120000, ieExpense: 3190500, bsAssets: 4328200,
+            incBilled: 5120000, incCollected: 4904600, monthCollected: 449000, expBilled: 3032200,
+            utilBilled: 492100, utilUnits: 54120.5, utilPending: 0, vouchersCount: 428,
+            recAgeing: [0, 82400, 68000, 41000, 24000],
+            payAgeing: [48200, 0, 0, 0],
+            months: [
+                { label: 'Oct 2025', income: 420000, inflow: 405000, expense: 255000 },
+                { label: 'Nov 2025', income: 425000, inflow: 418000, expense: 241000 },
+                { label: 'Dec 2025', income: 430000, inflow: 422000, expense: 289000 },
+                { label: 'Jan 2026', income: 432000, inflow: 419000, expense: 263000 },
+                { label: 'Feb 2026', income: 438000, inflow: 431000, expense: 248000 },
+                { label: 'Mar 2026', income: 445000, inflow: 449000, expense: 312000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1080000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 720000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 460000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 220000 }
+            ],
+            alerts: [
+                { sev: 'danger', icon: 'warning', text: '6 flats have overdue member dues totaling ₹2,15,400.00.', cta: 'View Defaulters', href: '#defaulters' },
+                { sev: 'warning', icon: 'receipt', text: '2 vendor bills pending payment.', cta: 'Pay Bills', href: '#vendor-bills' }
+            ],
             bankRows: [
                 { name: 'HDFC Bank Current A/c', code: '1101', type: 'Bank', closing: 892200 },
                 { name: 'SBI Maintenance Escrow A/c', code: '1102', type: 'Bank', closing: 344000 },
@@ -907,48 +963,44 @@ document.addEventListener('DOMContentLoaded', function () {
                 { date: '31 Mar 2026', no: 'JV-2025-0210', type: 'JV', desc: 'Year-end Accrued FD Interest & Audit Fees', amt: 86500 },
                 { date: '28 Mar 2026', no: 'PV-2025-0342', type: 'PV', desc: 'Municipal Property Tax & Water Cess Final', amt: 164200 },
                 { date: '22 Mar 2026', no: 'RC-2025-0891', type: 'RC', desc: 'Building B Annual Sinking Fund Settlement', amt: 95000 },
-                { date: '15 Mar 2026', no: 'SI-2025-0589', type: 'SI', desc: 'Mar 2026 Monthly Maintenance Billing', amt: 445000 },
-                { date: '09 Mar 2026', no: 'PV-2025-0338', type: 'PV', desc: 'Solar Roof Inverter Cleaning & Servicing', amt: 28400 }
+                { date: '15 Mar 2026', no: 'SI-2025-0589', type: 'SI', desc: 'Mar 2026 Monthly Maintenance Billing', amt: 445000 }
             ]
         },
         'all': {
-            periodText: '(Cumulative All Years)',
+            periodText: '(All Years · Balances as of 08 Dec 2026)',
+            fyCode: 'All Time',
             fyLabel: 'All Financial Years',
             asOfText: '08 Dec 2026',
-            liquidTotal: 1845250,
-            bankTotal: 1792400,
-            cashTotal: 52850,
-            accountsCount: 4,
-            recDue: 468900,
-            unpaidInvoices: 19,
-            overdueInvoices: 7,
-            collRate: 92.8,
-            payDue: 134600,
-            unpaidBills: 5,
-            overdueBills: 1,
-            paidOut: 5124800,
-            fdPrincipal: 3200000,
-            fdCount: 6,
-            fdMaturity: 3548600,
-            fdMaturing30d: 2,
-            fundCorpus: 2850000,
-            fundCount: 5,
-            fundLiquid: 650000,
-            fundApprovals: 1,
-            ieIncome: 9544000,
-            ieExpense: 5872950,
-            bsAssets: 5684150,
-            incBilled: 9544000,
-            incCollected: 8859700,
-            expBilled: 5307600,
-            utilBilled: 876300,
-            utilUnits: 96800.5,
-            utilPending: 14,
-            vouchersCount: 740,
-            trendLabels: ['Jul 2026', 'Aug 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026', 'Dec 2026'],
-            trendBilled: [540000, 545000, 558000, 562000, 570000, 580000],
-            trendInflow: [495000, 512000, 534000, 521000, 548000, 482000],
-            trendOutflow: [248000, 295000, 260000, 318000, 274000, 219000],
+            liquidTotal: 1845250, bankTotal: 1792400, cashTotal: 52850, accountsCount: 4,
+            recDue: 468900, unpaidInvoices: 19, overdueInvoices: 7, overdueMembers: 11, overdueDue: 176400, collRate: 92.8,
+            payDue: 134600, unpaidBills: 5, overdueBills: 1, paidOut: 5124800,
+            fdPrincipal: 3200000, fdCount: 6, fdMaturity: 3548600, fdMaturing30d: 2,
+            fundCorpus: 2850000, fundCount: 5, fundLiquid: 650000, fundApprovals: 1,
+            ieIncome: 9544000, ieExpense: 5872950, bsAssets: 5684150,
+            incBilled: 9544000, incCollected: 8859700, monthCollected: 518000, expBilled: 5307600,
+            utilBilled: 876300, utilUnits: 96800.5, utilPending: 14, vouchersCount: 740,
+            recAgeing: [292500, 94200, 48500, 21200, 12500],
+            payAgeing: [82400, 34200, 18000, 0],
+            months: [
+                { label: 'Jul 2026', income: 540000, inflow: 495000, expense: 288000 },
+                { label: 'Aug 2026', income: 545000, inflow: 512000, expense: 310000 },
+                { label: 'Sep 2026', income: 558000, inflow: 534000, expense: 294000 },
+                { label: 'Oct 2026', income: 562000, inflow: 521000, expense: 332000 },
+                { label: 'Nov 2026', income: 570000, inflow: 548000, expense: 305000 },
+                { label: 'Dec 2026', income: 580000, inflow: 518000, expense: 245000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1200000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 850000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 520000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 280000 }
+            ],
+            alerts: [
+                { sev: 'danger', icon: 'warning', text: '11 flats have overdue member dues totaling ₹1,76,400.00.', cta: 'View Defaulters', href: '#defaulters' },
+                { sev: 'danger', icon: 'receipt', text: '5 vendor bills pending payment (1 overdue).', cta: 'Pay Bills', href: '#vendor-bills' },
+                { sev: 'info', icon: 'event_available', text: '2 fixed deposit(s) mature within the next 30 days.', cta: 'Review FDs', href: '#fd-dashboard' },
+                { sev: 'warning', icon: 'fact_check', text: '1 fund transaction awaiting committee approval.', cta: 'Approve', href: '#fund-dashboard' }
+            ],
             bankRows: [
                 { name: 'HDFC Bank Current A/c', code: '1101', type: 'Bank', closing: 1142400 },
                 { name: 'SBI Maintenance Escrow A/c', code: '1102', type: 'Bank', closing: 485000 },
@@ -972,9 +1024,9 @@ document.addEventListener('DOMContentLoaded', function () {
         data: {
             labels: [],
             datasets: [
-                { label: 'Invoices Billed', data: [], backgroundColor: 'rgba(59, 130, 246, 0.78)', borderRadius: 6 },
-                { label: 'Collections Received', data: [], backgroundColor: 'rgba(13, 148, 136, 0.85)', borderRadius: 6 },
-                { label: 'Vendor Payouts', data: [], backgroundColor: 'rgba(225, 29, 72, 0.78)', borderRadius: 6 }
+                { label: 'Posted Income', data: [], backgroundColor: 'rgba(13, 148, 136, 0.86)', borderRadius: 6 },
+                { label: 'Collections Received', data: [], backgroundColor: 'rgba(59, 130, 246, 0.78)', borderRadius: 6 },
+                { label: 'Posted Expense', data: [], backgroundColor: 'rgba(225, 29, 72, 0.78)', borderRadius: 6 }
             ]
         },
         options: {
@@ -990,14 +1042,14 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    const mixCtx = document.getElementById('financeMixChart').getContext('2d');
-    const mixChart = new Chart(mixCtx, {
+    const ageingCtx = document.getElementById('receivablesAgeingChart').getContext('2d');
+    const ageingChart = new Chart(ageingCtx, {
         type: 'doughnut',
         data: {
-            labels: ['Cash & Bank', 'Fixed Deposits', 'Member Receivables', 'Society Funds', 'Vendor Payables'],
+            labels: ['Not Due', '1–30 Days', '31–60 Days', '61–90 Days', '90+ Days'],
             datasets: [{
                 data: [1, 1, 1, 1, 1],
-                backgroundColor: ['#1d4ed8', '#d97706', '#059669', '#0891b2', '#e11d48'],
+                backgroundColor: ['#059669', '#0284c7', '#d97706', '#f97316', '#e11d48'],
                 borderWidth: 0
             }]
         },
@@ -1009,8 +1061,19 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    const renderDashboard = (fyCode) => {
+    const renderDashboard = () => {
+        const fyCode = document.getElementById('fySelector').value;
+        const blockVal = document.getElementById('blockSelector').value;
+        const asOfDate = document.getElementById('asOfInput').value || '2026-12-08';
         const d = datasetsByFy[fyCode] || datasetsByFy['2026-27'];
+        const scale = blockVal === 'all' ? 1 : (blockVal === 'A' ? 0.54 : 0.46);
+
+        const recDue = Math.round(d.recDue * scale);
+        const overdueDue = Math.round(d.overdueDue * scale);
+        const incBilled = Math.round(d.incBilled * scale);
+        const incColl = Math.round(d.incCollected * scale);
+        const monthColl = Math.round(d.monthCollected * scale);
+        const recAgeing = d.recAgeing.map(v => Math.round(v * scale));
         const surplus = d.ieIncome - d.ieExpense;
         const margin = d.ieIncome > 0 ? ((surplus / d.ieIncome) * 100).toFixed(1) : '0.0';
 
@@ -1019,9 +1082,9 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('kpiLiquidMeta').innerHTML =
             `<span>Bank: ${fmtCompact(d.bankTotal)}</span><span>Cash: ${fmtCompact(d.cashTotal)}</span><span>${d.accountsCount} Accounts</span>`;
 
-        document.getElementById('kpiRecDue').textContent = fmtInr(d.recDue);
+        document.getElementById('kpiRecDue').textContent = fmtInr(recDue);
         document.getElementById('kpiRecMeta').innerHTML =
-            `<span>${d.unpaidInvoices} Unpaid (${d.overdueInvoices} Overdue)</span><span>${d.collRate}% Collected</span>`;
+            `<span>${Math.max(1, Math.round(d.unpaidInvoices * scale))} Unpaid Invoices</span><span>${d.collRate}% Collected</span>`;
 
         document.getElementById('kpiPayDue').textContent = fmtInr(d.payDue);
         document.getElementById('kpiPayMeta').innerHTML =
@@ -1029,29 +1092,83 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.getElementById('kpiCorpusFd').textContent = fmtInr(d.fdPrincipal + d.fundCorpus);
         document.getElementById('kpiCorpusMeta').innerHTML =
-            `<span>FDs (${d.fdCount}): ${fmtCompact(d.fdPrincipal)}</span><span>Funds (${d.fundCount}): ${fmtCompact(d.fundCorpus)}</span>`;
+            `<span>Funds (${d.fundCount}): ${fmtCompact(d.fundCorpus)}</span><span>FD Asset (${d.fdCount}): ${fmtCompact(d.fdPrincipal)}</span>`;
 
-        document.getElementById('iePeriodSub').textContent = `General Ledger Revenue vs Operating Expenses (${d.fyLabel})`;
-        document.getElementById('ieIncome').textContent = fmtInr(d.ieIncome);
-        document.getElementById('ieExpense').textContent = fmtInr(d.ieExpense);
-        document.getElementById('ieSurplusLbl').textContent = surplus >= 0 ? 'Net Surplus' : 'Net Deficit';
-        document.getElementById('ieSurplus').textContent = fmtInr(surplus);
-        document.getElementById('ieMarginSub').textContent = `${margin}% net margin`;
+        document.getElementById('lblCollections').textContent = `Collections (${d.fyCode})`;
+        document.getElementById('valCollections').textContent = fmtInr(incColl);
+        document.getElementById('subCollections').innerHTML =
+            `<span>This Month: ${fmtCompact(monthColl)}</span><span>Billed: ${fmtCompact(incBilled)}</span>`;
 
-        document.getElementById('bsAsOfSub').textContent = `As of ${d.asOfText}`;
-        document.getElementById('bsAssets').textContent = fmtInr(d.bsAssets);
-        document.getElementById('bsLiab').textContent = fmtInr(d.bsAssets);
+        document.getElementById('lblExpenses').textContent = `GL Expenses (${d.fyCode})`;
+        document.getElementById('valExpenses').textContent = fmtInr(d.ieExpense);
+        document.getElementById('subExpenses').innerHTML =
+            `<span>14 Expense Ledgers</span><span>Paid: ${fmtCompact(d.paidOut)}</span>`;
 
-        document.getElementById('mixCash').textContent = fmtInr(d.liquidTotal);
-        document.getElementById('mixFd').textContent = fmtInr(d.fdPrincipal);
-        document.getElementById('mixRec').textContent = fmtInr(d.recDue);
-        document.getElementById('mixFunds').textContent = fmtInr(d.fundCorpus);
-        document.getElementById('mixPay').textContent = fmtInr(d.payDue);
+        document.getElementById('lblNetSurplus').textContent = `Net ${surplus >= 0 ? 'Surplus' : 'Deficit'} (I&E)`;
+        document.getElementById('valNetSurplus').textContent = fmtInr(surplus);
+        document.getElementById('subNetSurplus').innerHTML =
+            `<span>Income: ${fmtCompact(d.ieIncome)}</span><span>${margin}% Net Margin</span>`;
+
+        document.getElementById('valOverdueDue').textContent = fmtInr(overdueDue);
+        document.getElementById('subOverdueDue').innerHTML =
+            `<span>${Math.max(1, Math.round(d.overdueMembers * scale))} Flats Overdue</span><span>${Math.max(1, Math.round(d.overdueInvoices * scale))} Overdue Invoices</span>`;
+
+        document.getElementById('recAgeingSub').textContent = `Based on invoice due date as of ${d.asOfText}`;
+        document.getElementById('ageNotDue').textContent = fmtInr(recAgeing[0]);
+        document.getElementById('age1_30').textContent = fmtInr(recAgeing[1]);
+        document.getElementById('age31_60').textContent = fmtInr(recAgeing[2]);
+        document.getElementById('age61_90').textContent = fmtInr(recAgeing[3]);
+        document.getElementById('age90Plus').textContent = fmtInr(recAgeing[4]);
+
+        document.getElementById('payNotDue').textContent = fmtInr(d.payAgeing[0]);
+        document.getElementById('pay1_30').textContent = fmtInr(d.payAgeing[1]);
+        document.getElementById('pay31_90').textContent = fmtInr(d.payAgeing[2]);
+        document.getElementById('pay90Plus').textContent = fmtInr(d.payAgeing[3]);
+
+        document.getElementById('monthlyMovementTbody').innerHTML = d.months.map(m => {
+            const net = m.income - m.expense;
+            return `<tr>
+                <td class="fw-semibold">${m.label}</td>
+                <td class="text-end text-success">${fmtInr(m.income)}</td>
+                <td class="text-end text-danger">${fmtInr(m.expense)}</td>
+                <td class="text-end fw-bold ${net >= 0 ? 'text-success' : 'text-danger'}">${fmtInr(net)}</td>
+            </tr>`;
+        }).join('');
+
+        document.getElementById('fundPositionTbody').innerHTML = d.funds.map(f => `
+            <tr>
+                <td class="fw-semibold">${f.name}</td>
+                <td><span class="badge fin-pill-info">${f.category} Fund</span></td>
+                <td class="text-end fw-bold">${fmtInr(f.balance)}</td>
+            </tr>
+        `).join('') + `
+            <tr>
+                <td class="fw-semibold">FD Investments (${d.fdCount} Active)</td>
+                <td><span class="badge fin-pill-primary">Investment Asset</span></td>
+                <td class="text-end fw-bold text-primary">${fmtInr(d.fdPrincipal)}</td>
+            </tr>
+        `;
+
+        document.getElementById('fundAssetNote').innerHTML =
+            `Bank/Cash (<strong>${fmtInr(d.liquidTotal)}</strong>) and FD Investments (<strong>${fmtInr(d.fdPrincipal)}</strong>) are Assets and are kept separate from Society Reserve Fund balances (<strong>${fmtInr(d.fundCorpus)}</strong>).`;
+
+        document.getElementById('alertsCountBadge').textContent = `${d.alerts.length} Item${d.alerts.length === 1 ? '' : 's'}`;
+        document.getElementById('alertsContainer').innerHTML = d.alerts.map(a => `
+            <div class="fin-alert-row">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge fin-pill-${a.sev}">
+                        <i class="material-icons-round align-middle" style="font-size:14px;">${a.icon}</i>
+                    </span>
+                    <span class="small fw-semibold text-dark">${a.text}</span>
+                </div>
+                <a href="${a.href}" class="btn btn-sm btn-outline-primary text-nowrap">${a.cta}</a>
+            </div>
+        `).join('');
 
         document.getElementById('modIncBadge').textContent = `${d.collRate}% Rate`;
-        document.getElementById('modIncBilled').textContent = fmtInr(d.incBilled);
-        document.getElementById('modIncColl').textContent = fmtInr(d.incCollected);
-        document.getElementById('modIncSub').textContent = `${d.unpaidInvoices} open invoices (${d.overdueInvoices} overdue)`;
+        document.getElementById('modIncBilled').textContent = fmtInr(incBilled);
+        document.getElementById('modIncColl').textContent = fmtInr(incColl);
+        document.getElementById('modIncSub').textContent = `${Math.max(1, Math.round(d.unpaidInvoices * scale))} open invoices (${Math.max(1, Math.round(d.overdueInvoices * scale))} overdue)`;
 
         document.getElementById('modExpBilled').textContent = fmtInr(d.expBilled);
         document.getElementById('modExpPaid').textContent = fmtInr(d.paidOut);
@@ -1074,8 +1191,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.getElementById('modGlBadge').textContent = `${d.vouchersCount} Posted`;
         document.getElementById('modGlAssets').textContent = fmtInr(d.bsAssets);
+        document.getElementById('modGlLiabSub').textContent = `Liabilities & Reserves: ${fmtInr(d.bsAssets)}`;
 
-        document.getElementById('bankTableSub').textContent = `Closing balances as of ${d.asOfText}`;
+        document.getElementById('bankTableSub').textContent = `Closing balances as of ${asOfDate}`;
         document.getElementById('voucherTableSub').textContent = `Latest posted ledger entries (${d.fyLabel})`;
 
         document.getElementById('bankAccountsTbody').innerHTML = d.bankRows.map(r => `
@@ -1084,9 +1202,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="fw-semibold">${r.name}</div>
                     <small class="text-muted">${r.code}</small>
                 </td>
-                <td>
-                    <span class="badge ${r.type === 'Cash' ? 'fin-pill-warning' : 'fin-pill-primary'}">${r.type}</span>
-                </td>
+                <td><span class="badge ${r.type === 'Cash' ? 'fin-pill-warning' : 'fin-pill-primary'}">${r.type}</span></td>
                 <td class="text-end fw-bold">${fmtInr(r.closing)}</td>
             </tr>
         `).join('');
@@ -1101,19 +1217,20 @@ document.addEventListener('DOMContentLoaded', function () {
             </tr>
         `).join('');
 
-        trendChart.data.labels = d.trendLabels;
-        trendChart.data.datasets[0].data = d.trendBilled;
-        trendChart.data.datasets[1].data = d.trendInflow;
-        trendChart.data.datasets[2].data = d.trendOutflow;
+        trendChart.data.labels = d.months.map(m => m.label);
+        trendChart.data.datasets[0].data = d.months.map(m => m.income);
+        trendChart.data.datasets[1].data = d.months.map(m => Math.round(m.inflow * scale));
+        trendChart.data.datasets[2].data = d.months.map(m => m.expense);
         trendChart.update();
 
-        mixChart.data.datasets[0].data = [d.liquidTotal, d.fdPrincipal, d.recDue, d.fundCorpus, d.payDue];
-        mixChart.update();
+        ageingChart.data.datasets[0].data = recAgeing;
+        ageingChart.update();
     };
 
-    const fySelector = document.getElementById('fySelector');
-    fySelector.addEventListener('change', (e) => renderDashboard(e.target.value));
-    renderDashboard(fySelector.value);
+    document.getElementById('fySelector').addEventListener('change', renderDashboard);
+    document.getElementById('blockSelector').addEventListener('change', renderDashboard);
+    document.getElementById('asOfInput').addEventListener('change', renderDashboard);
+    renderDashboard();
 });
 </script>
 </body>
