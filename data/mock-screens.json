@@ -2,7 +2,10 @@
   {
     "date": "2026-12-08",
     "items": [
-      {"href": "finance-screens/finance-dashboard-mockup.html", "label": "Finance Dashboard Mockup"}
+      {"href": "finance-screens/finance-dashboard-mockup.html", "label": "Finance Dashboard Mockup"},
+      {"href": "finance-screens/deepseek_html_20261208_7a09e1.html", "label": "Receipt Voucher"},
+      {"href": "finance-screens/deepseek_html_20261208_4f77eb.html", "label": "Credit Note"},
+      {"href": "finance-screens/deepseek_html_20261208_4b7886.html", "label": "Debit Note"}
     ]
   },
   {
