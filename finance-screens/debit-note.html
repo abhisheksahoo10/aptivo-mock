@@ -97,9 +97,9 @@
         <div class="aptivo-page aptivo-theme">
             <div class="aptivo-header">
                 <div>
-                    <h1 class="aptivo-header-title">Debit Notes (DN)</h1>
+                    <h1 class="aptivo-header-title">Debit Notes (Purchase / Expenses)</h1>
                     <p class="aptivo-header-sub">
-                        <span class="aptivo-status-dot"></span> Add supplementary charges to previously posted member invoices.
+                        <span class="aptivo-status-dot"></span> Record purchase returns and vendor expense adjustments.
                     </p>
                 </div>
                 <div style="display: flex; gap: 8px;">
@@ -121,16 +121,7 @@
                 <div class="aptivo-panel-body">
                     <table class="aptivo-table">
                         <thead>
-                            <tr>
-                                <th>Note #</th>
-                                <th>Date</th>
-                                <th>Type</th>
-                                <th>Member / Vendor &amp; Bill</th>
-                                <th>Reason / Charge Head</th>
-                                <th style="text-align: right;">Amount</th>
-                                <th>Status</th>
-                                <th style="text-align: center;">Action</th>
-                            </tr>
+                            <tr><th>Debit Note No.</th><th>Date</th><th>Vendor</th><th>Purchase Bill /<br>Expense Ref.</th><th>Reason / Adjustment</th><th style="text-align: right;">Amount (₹)</th><th>Status</th><th style="text-align: center;">Action</th></tr>
                         </thead>
                         <tbody id="dnTableBody"></tbody>
                     </table>
@@ -148,16 +139,17 @@
             </div>
             <form id="dnForm" onsubmit="submitDn(event)" oninput="updateDn()">
 <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px;">
-<div class="form-group"><label class="form-label">Debit Note No.</label><input class="form-control" id="dnNo" value="DNV-2026-0012" readonly style="background: var(--aptivo-mist);"></div>
-<div class="form-group"><label class="form-label">Note Date</label><input type="date" class="form-control" id="dnDate" value="2026-12-08" required></div>
-<div class="form-group"><label class="form-label">Vendor <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnVendor" onchange="loadBills()" required><option value="">Select Vendor</option><option>ABC Traders</option><option>XYZ Suppliers</option></select></div>
-<div class="form-group"><label class="form-label">Purchase Bill No. <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnBill" required><option value="">Select Purchase Bill</option></select></div>
-<div class="form-group"><label class="form-label">Debit Note Reason <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnReason" required><option value="">Select Reason</option><option>Purchase Return</option><option>Rate Difference</option><option>Short Supply</option></select></div>
+<div class="form-group"><label class="form-label">Debit Note No.</label><input class="form-control" id="dnNo" value="DNV-2026-0013" readonly style="background: var(--aptivo-mist);"></div>
+<div class="form-group"><label class="form-label">Note Date <span style="color: var(--aptivo-danger);">*</span></label><input type="date" class="form-control" id="dnDate" value="2026-12-08" required></div>
+<div class="form-group"><label class="form-label">Vendor <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnVendor" onchange="loadBills()" required><option value="">Select Vendor</option><option>ABC Traders</option><option>Global Solutions</option></select></div>
+<div class="form-group"><label class="form-label">Debit Note Type <span style="color: var(--aptivo-danger);">*</span></label><label style="margin-right: 20px;"><input type="radio" name="dnType" value="Purchase" checked onchange="loadBills()"> Purchase</label><label><input type="radio" name="dnType" value="Expense" onchange="loadBills()"> Expense</label></div>
+<div class="form-group"><label class="form-label"><span id="dnRefLabel">Purchase Bill No.</span> <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnBill" required><option value="">Select Purchase Bill</option></select><div class="aptivo-panel-sub">This field changes to Expense Voucher / Bill Reference when Expense is selected.</div></div>
+<div class="form-group"><label class="form-label">Debit Note Reason / Adjustment <span style="color: var(--aptivo-danger);">*</span></label><select class="form-control" id="dnReason" required><option value="">Select Reason</option><option>Purchase Return</option><option>Rate Difference</option><option>Short Supply</option></select></div>
 <div class="form-group"><label class="form-label">Amount (₹) <span style="color: var(--aptivo-danger);">*</span></label><input type="number" class="form-control" id="dnAmount" step="0.01" min="0.01" placeholder="Enter Amount" required></div>
-<div class="form-group"><label class="form-label">GST Adjustment (₹)</label><input type="number" class="form-control" id="dnGst" step="0.01" min="0" placeholder="Enter GST Amount (if any)"></div>
+<div class="form-group"><label class="form-label">GST Adjustment (₹)</label><input type="number" class="form-control" id="dnGst" step="0.01" min="0" placeholder="Enter GST Adjustment (if any)"></div>
 <div class="form-group"><label class="form-label">Total Amount (₹)</label><input class="form-control" id="dnTotal" value="0.00" readonly style="background: var(--aptivo-mist); text-align: right;"></div>
-</div>
 <div class="form-group"><label class="form-label">Reason / Narration <span style="color: var(--aptivo-danger);">*</span></label><textarea class="form-control" id="dnNarration" rows="2" maxlength="500" placeholder="Enter reason for debit note..." required></textarea><div class="aptivo-panel-sub" style="text-align: right;" id="dnChars">0/500</div></div>
+</div>
 <div class="form-group"><label class="form-label">Attachment (Optional)</label><input type="file" class="form-control" id="dnFile" accept=".pdf,.jpg,.jpeg,.png" onchange="checkFile(this)"><div class="aptivo-panel-sub">PDF, JPG, PNG up to 5MB</div></div>
 <table class="aptivo-table" style="margin-bottom: 20px;">
                     <thead>
@@ -178,69 +170,58 @@
     <div class="modal-backdrop" id="guideModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title">Voucher Posting Guide</h3>
+                <h3 class="modal-title">Debit Note Posting Guide</h3>
                 <button class="modal-close" onclick="closeModal('guideModal')">&times;</button>
             </div>
             <div class="aptivo-callout">
-                <strong>RC:</strong> Dr Bank/Cash · Cr Receivable/Income/Advance<br><br>
-                <strong>CN:</strong> Reduces receivable (Dr Charge/Waiver · Cr Receivable)<br><br>
-                <strong>DN:</strong> Increases receivable (Dr Receivable · Cr Charge/Income)
+                <strong>Purchase:</strong> Dr Vendor · Cr Purchase Returns / Adjustment A/c<br><br>
+                <strong>Expense:</strong> Dr Vendor · Cr Expense Adjustment A/c
             </div>
         </div>
     </div>
 
     <script>
+        const row = (no, date, vendor, ref, reason, amount, status) => ({ no, date, vendor, ref, reason, amount, status });
         const dnNotes = [
-            { no: 'DN-33-202612-3004', date: '07 Dec 2026', type: 'DN', flat: 'C-302', party: 'Arjun Deshmukh', invoice: 'INV-26-0120', ledger: '2110 — Sinking Fund (Liability Reserve)', reason: 'Supplementary Sinking Fund charge', amount: 1200 }
+            row('DNV-2026-0012', '08-12-2026', 'ABC Traders', 'PB-0456-2026', 'Purchase Return<br>(Damaged Goods)', 12500, 'Posted'),
+            row('DNV-2026-0011', '05-12-2026', 'Global Solutions', 'EV-0789-2026', 'Expense Adjustment<br>(Service Charges)', 8000, 'Posted'),
+            row('DNV-2026-0010', '01-12-2026', 'ABC Traders', 'PB-0431-2026', 'Price Difference', 15000, 'Draft')
         ];
 
-        const fmt = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmt = (n) => '₹ ' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
         function renderDnTable() {
             const q = document.getElementById('dnSearch').value.toLowerCase();
-            const tbody = document.getElementById('dnTableBody');
-            
-            const filtered = dnNotes.filter(n => 
-                !q || n.no.toLowerCase().includes(q) || n.flat.toLowerCase().includes(q) || n.invoice.toLowerCase().includes(q)
-            );
-
-            tbody.innerHTML = filtered.map(n => `
+            document.getElementById('dnTableBody').innerHTML = dnNotes
+                .filter(n => [n.no, n.vendor, n.ref, n.reason].join(' ').toLowerCase().includes(q))
+                .map(n => `
                 <tr>
-                    <td style="font-family: monospace; font-weight: 600; color: var(--aptivo-primary-blue);">${n.no}</td>
+                    <td><a href="javascript:void(0)" style="color: var(--aptivo-primary-blue); text-decoration: none;" onclick="alert('Viewing ${n.no}')">${n.no}</a></td>
                     <td>${n.date}</td>
-                    <td><span class="aptivo-badge badge-dn">DN</span></td>
-                    <td>
-                        <div style="font-weight: 600;">${[n.flat, n.party].filter(Boolean).join(' / ')}</div>
-                        <div style="font-size: 0.75rem; color: var(--aptivo-text-muted); font-family: monospace;">${n.vendor ? 'Bill' : 'Inv'} #${n.invoice}</div>
-                    </td>
-                    <td>
-                        <div style="font-weight: 600; font-size: 0.8rem;">${n.ledger}</div>
-                        <div style="font-size: 0.75rem; color: var(--aptivo-text-muted);">${n.reason}</div>
-                    </td>
-                    <td style="text-align: right; font-family: monospace; font-weight: 700; color: var(--aptivo-green);">${n.vendor ? '' : '+'}${fmt(n.amount)}</td>
-                    <td><span class="aptivo-badge badge-success">Posted</span></td>
-                    <td style="text-align: center;">
-                        <button class="btn-aptivo-outline" style="padding: 4px 10px; font-size: 0.75rem;" onclick="alert('Viewing ${n.no}')">View</button>
-                    </td>
-                </tr>
-            `).join('');
-
-            const total = dnNotes.reduce((s, n) => s + n.amount, 0);
-            document.getElementById('kpiDnTotal').textContent = fmt(total);
-            document.getElementById('kpiDnImpact').textContent = '+' + fmt(dnNotes.filter(n => !n.vendor).reduce((s, n) => s + n.amount, 0));
-            document.getElementById('kpiDnCount').textContent = dnNotes.length;
+                    <td>${n.vendor}</td>
+                    <td>${n.ref}</td>
+                    <td>${n.reason}</td>
+                    <td style="text-align: right;">${fmt(n.amount)}</td>
+                    <td><span class="aptivo-badge ${n.status === 'Posted' ? 'badge-success' : 'badge-connect'}">${n.status}</span></td>
+                    <td style="text-align: center;"><button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="alert('Viewing ${n.no}')">View</button></td>
+                </tr>`).join('');
         }
 
         function openModal(id) { document.getElementById(id).classList.add('show'); }
         function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 
         const el = (id) => document.getElementById(id);
-        const bills = { 'ABC Traders': ['PB-2026-0789', 'PB-2026-0801'], 'XYZ Suppliers': ['PB-2026-0795'] };
-        let nextNo = 12;
+        const bills = { 'ABC Traders': ['PB-2026-0789', 'PB-2026-0801'], 'Global Solutions': ['PB-2026-0795'] };
+        const expenses = { 'ABC Traders': ['EV-0791-2026'], 'Global Solutions': ['EV-0789-2026'] };
+        const isExpense = () => document.querySelector('input[name="dnType"]:checked').value === 'Expense';
+        let nextNo = 13;
 
         function loadBills() {
-            el('dnBill').innerHTML = '<option value="">Select Purchase Bill</option>' +
-                (bills[el('dnVendor').value] || []).map(b => `<option>${b}</option>`).join('');
+            const label = isExpense() ? 'Expense Voucher / Bill Reference' : 'Purchase Bill No.';
+            el('dnRefLabel').textContent = label;
+            el('dnBill').innerHTML = `<option value="">Select ${isExpense() ? 'Expense Reference' : 'Purchase Bill'}</option>` +
+                ((isExpense() ? expenses : bills)[el('dnVendor').value] || []).map(b => `<option>${b}</option>`).join('');
+            updateDn();
         }
 
         const dnSum = () => (Number(el('dnAmount').value) || 0) + (Number(el('dnGst').value) || 0);
@@ -251,8 +232,8 @@
             const shown = total ? text : 'Total Amount';
             el('dnTotal').value = text;
             el('dnChars').textContent = el('dnNarration').value.length + '/500';
-            const rows = [['Vendor Account', '-', shown], ['Purchase Returns / Adjustment A/c', shown, '-']];
-            if (total) rows.reverse();
+            const other = isExpense() ? 'Expense Adjustment A/c' : 'Purchase Returns / Adjustment A/c';
+            const rows = [['Vendor Account', shown, '-'], [other, '-', shown]];
             const cell = 'border: 1px solid var(--aptivo-border);';
             el('dnPreview').innerHTML = rows.map(([name, dr, cr]) =>
                 `<tr><td style="${cell}">${name}</td><td style="${cell} text-align: center;">${dr}</td><td style="${cell} text-align: center;">${cr}</td></tr>`).join('');
@@ -266,13 +247,8 @@
 
         function submitDn(e) {
             e.preventDefault();
-            dnNotes.unshift({
-                no: el('dnNo').value,
-                date: new Date(el('dnDate').value).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-                type: 'DN', vendor: true, flat: el('dnVendor').value, party: '', invoice: el('dnBill').value,
-                ledger: el('dnReason').value,
-                reason: el('dnNarration').value.replace(/</g, '&lt;'), amount: dnSum()
-            });
+            dnNotes.unshift(row(el('dnNo').value, el('dnDate').value.split('-').reverse().join('-'),
+                el('dnVendor').value, el('dnBill').value, el('dnReason').value, dnSum(), 'Posted'));
             e.target.reset();
             loadBills();
             el('dnNo').value = 'DNV-2026-' + String(++nextNo).padStart(4, '0');
