@@ -299,7 +299,7 @@ function render() {
     <td style="text-align: right; white-space: nowrap;">${fmt(v.amount)}</td><td>${v.mode}</td>
     <td><span class="aptivo-badge ${v.status === 'Posted' ? 'badge-success' : 'badge-engage'}">${v.status}</span></td>
     <td style="white-space: nowrap;"><button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="view('${v.no}')">View</button>
-    <button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="alert('Print ${v.no}')">Print</button></td></tr>`).join('') || '<tr><td colspan="11">No payment vouchers match your selected filter criteria.</td></tr>';
+    </td></tr>`).join('') || '<tr><td colspan="11">No payment vouchers match your selected filter criteria.</td></tr>';
   el('count').textContent = `Showing ${list.length} of ${data.length} entries`;
 }
 function reset() { ['fFrom','fTo','fType','fPayee','fStatus','fSearch'].forEach(i => el(i).value = ''); render(); }
