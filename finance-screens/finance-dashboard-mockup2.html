@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Finance &amp; Accounts Dashboard | Aptivo</title>
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <style>
+        /* ==========================================================================
+           Aptivo Brand Guidelines - CSS Variables & Base Styles
+           ========================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+            --aptivo-primary-blue: #2B72CE;
+            --aptivo-dark-blue: #0F1B35;
+            --aptivo-green: #4CB944;
+            --aptivo-slate: #5B7B9E;
+            --aptivo-mist: #F4F7F9;
+            --aptivo-white: #FFFFFF;
+            --aptivo-surface: #FFFFFF;
+            --aptivo-text-main: #1C2434;
+            --aptivo-text-muted: #64748B;
+            --aptivo-border: #E2E8F0;
+            --aptivo-danger: #DC2626;
+            --aptivo-warning: #D97706;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 27, 53, 0.06);
+            --shadow-md: 0 8px 20px -6px rgba(15, 27, 53, 0.12);
+            
+            /* Sidebar Layout Variables */
+            --sidebar-width: 280px;
+            --header-height: 60px;
+        }
+        @media (min-width: 992px) and (max-width: 1199.98px) { :root { --sidebar-width: 240px; } }
+
+        /* --- Base & Scoped Styles --- */
+        body { 
+            font-family: 'Lato', sans-serif; 
+            background: #f8f9fa; 
+            color: #334155; 
+            overflow-x: hidden; 
+            margin: 0; 
+        }
+        
+        .aptivo-theme {
+            font-family: var(--font-body);
+            color: var(--aptivo-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .aptivo-theme h1, .aptivo-theme h2, .aptivo-theme h3, 
+        .aptivo-theme h4, .aptivo-theme h5, .aptivo-theme h6 {
+            font-family: var(--font-headings);
+            color: var(--aptivo-dark-blue);
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        .aptivo-theme a {
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        /* ─── Aptivo Sidebar & Topbar Chrome ─── */
+        .brand-wrap { display:flex; align-items:center; gap:10px; text-decoration:none; }
+        .brand-logo-badge {
+            width:36px; height:36px; border-radius:10px; border:2px solid rgba(255,255,255,.85);
+            background: linear-gradient(135deg,#3BB77E 0%,#0d9488 100%);
+            color:#fff; display:inline-flex; align-items:center; justify-content:center;
+            font-family:"Poppins",sans-serif; font-weight:700; font-size:18px; flex-shrink:0;
+        }
+        .brand-name { font-size:1.65rem; font-weight:700; line-height:1; letter-spacing:-.5px; font-family:"Poppins",sans-serif; color:#fff; }
+        .material-icons-round { font-size:20px; line-height:1; vertical-align:middle; }
+
+        .navbar-aside {
+            position:fixed; top:0; left:0; width:var(--sidebar-width); height:100vh;
+            background:#1c2333; padding:0 12px; box-shadow:2px 0 10px rgba(0,0,0,.15);
+            z-index:1050; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column;
+            transition: transform .3s ease, width .3s ease; scrollbar-width:thin;
+            scrollbar-color:rgba(255,255,255,.12) transparent;
+        }
+        .aside-top { padding:18px 8px; border-bottom:1px solid rgba(255,255,255,.06); margin-bottom:10px; flex-shrink:0; }
+        .navbar-aside nav { flex:1; padding:6px 0 18px; }
+        .menu-aside { list-style:none; margin:0; padding:0; }
+        .menu-aside .menu-item { margin-bottom:4px; }
+        .menu-aside .menu-link {
+            display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:8px;
+            color:#aab2c5; text-decoration:none; font-size:14.5px; font-weight:500; cursor:pointer;
+            transition: background .2s ease, color .2s ease;
+        }
+        .menu-aside .menu-link .icon { font-size:20px; color:#7d87a0; transition: color .2s ease; }
+        .menu-aside .menu-link:hover { background: rgba(255,255,255,.06); color:#fff; }
+        .menu-aside .menu-link:hover .icon { color:#fff; }
+        .menu-aside .menu-item.active > .menu-link,
+        .menu-aside .menu-item.open > .menu-link { background:#2c355082; color:#fff; }
+        .menu-aside .menu-item.active > .menu-link .icon,
+        .menu-aside .menu-item.open > .menu-link .icon { color:#5b8def; }
+        .menu-aside .submenu {
+            margin-left:18px; padding-left:12px; border-left:1px dashed rgba(255,255,255,.12);
+            list-style:none; margin-top:2px; margin-bottom:4px;
+        }
+        .menu-aside .submenu li { margin:2px 0; }
+        .menu-aside .submenu li a,
+        .menu-aside .submenu .menu-item > .menu-link {
+            display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:7px;
+            color:#8b92a8; text-decoration:none; font-size:13.5px; font-weight:500;
+            transition: background .2s ease, color .2s ease;
+        }
+        .menu-aside .submenu li a:hover,
+        .menu-aside .submenu .menu-item > .menu-link:hover { background: rgba(255,255,255,.05); color:#fff; }
+        .menu-aside .submenu li.active > a { background:#5b8def1f; color:#5b8def; font-weight:600; }
+        .submenu-dot { font-size:7px !important; color:#5b8def; flex-shrink:0; }
+        .collapse-submenu { display:none; }
+        .collapse-submenu.show { display:block; }
+
+        .main-header.navbar {
+            position:fixed; top:0; left:var(--sidebar-width); right:0; height:var(--header-height);
+            background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.07); border-bottom:1px solid #dee2e6;
+            z-index:1040; display:flex; align-items:center; justify-content:space-between; padding:0 2.5%;
+            transition: left .3s ease;
+        }
+        .main-wrap {
+            margin-left:var(--sidebar-width); margin-top:var(--header-height);
+            min-height:calc(100vh - var(--header-height)); background:#f8f9fa;
+            transition: margin-left .3s ease;
+        }
+        .main-wrap .content-main { padding:24px 2.5% 36px; margin-left:auto; margin-right:auto; }
+        .btn-mobile { display:none; background:none; border:none; padding:8px; cursor:pointer; color:#333; line-height:1; }
+        .screen-overlay { display:none; position:fixed; inset:0; background: rgba(0,0,0,.45); z-index:1045; cursor:pointer; }
+        .screen-overlay.show { display:block; }
+        .profile-header { display:flex; flex-direction:column; align-items:center; text-align:center; padding:20px; min-width:240px; }
+        .profile-header .profile-avatar { font-size:64px; color:#3BB77E; margin-bottom:10px; }
+        .profile-header span.role-pill {
+            margin-top:6px; display:inline-block; padding:4px 10px;
+            background: rgba(59,183,126,.18); color:#198754; font-size:.8rem; font-weight:600; border-radius:20px;
+        }
+        @media (max-width:991.98px) {
+            .navbar-aside { transform: translateX(-100%); }
+            body.offcanvas-active .navbar-aside { transform: translateX(0); }
+            .main-header.navbar { left:0; }
+            .main-wrap { margin-left:0; }
+            .btn-mobile { display:inline-flex; align-items:center; justify-content:center; }
+        }
+        .fin-pill-info { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+
+        /* ==========================================================================
+           Reusable Aptivo Page & Dashboard Pattern Library
+           ========================================================================== */
+        .aptivo-page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 4px 2px 32px;
+        }
+
+        /* Branded Page Header Banner */
+        .aptivo-header {
+            background: linear-gradient(135deg, var(--aptivo-dark-blue) 0%, #192E59 60%, var(--aptivo-primary-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            color: var(--aptivo-white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .aptivo-header-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aptivo-white) !important;
+            margin: 0 0 4px;
+            letter-spacing: -0.01em;
+        }
+        .aptivo-header-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .aptivo-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--aptivo-green);
+            display: inline-block;
+        }
+        .aptivo-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .aptivo-header-select {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: var(--aptivo-white);
+            border-radius: var(--radius-md);
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+        .aptivo-header-select option {
+            color: var(--aptivo-text-main);
+            background: var(--aptivo-white);
+        }
+        .aptivo-header-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.78rem;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            text-decoration: none;
+        }
+        .aptivo-header-link:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--aptivo-white);
+        }
+
+        /* KPI Grid & Accent Cards */
+        .aptivo-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 1199px) {
+            .aptivo-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 575px) {
+            .aptivo-kpi-grid { grid-template-columns: 1fr; }
+        }
+
+        .aptivo-kpi-card {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--aptivo-primary-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .aptivo-kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .aptivo-kpi-card.accent-green { border-top-color: var(--aptivo-green); }
+        .aptivo-kpi-card.accent-blue  { border-top-color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-card.accent-slate { border-top-color: var(--aptivo-slate); }
+        .aptivo-kpi-card.accent-navy  { border-top-color: var(--aptivo-dark-blue); }
+
+        .aptivo-kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .aptivo-kpi-label {
+            font-family: var(--font-headings);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--aptivo-text-muted);
+        }
+        .aptivo-kpi-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .aptivo-kpi-icon.green { background: rgba(76, 185, 68, 0.12); color: #2B8A25; }
+        .aptivo-kpi-icon.blue  { background: rgba(43, 114, 206, 0.12); color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-icon.slate { background: rgba(91, 123, 158, 0.13); color: var(--aptivo-slate); }
+        .aptivo-kpi-icon.navy  { background: rgba(15, 27, 53, 0.08); color: var(--aptivo-dark-blue); }
+
+        .aptivo-kpi-value {
+            font-family: var(--font-headings);
+            font-size: 1.48rem;
+            font-weight: 800;
+            color: var(--aptivo-dark-blue);
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+        .aptivo-kpi-meta {
+            font-size: 0.77rem;
+            color: var(--aptivo-text-muted);
+            line-height: 1.45;
+        }
+        .aptivo-kpi-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--aptivo-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.76rem;
+        }
+        .aptivo-kpi-footer a {
+            color: var(--aptivo-primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .aptivo-kpi-footer a:hover {
+            color: var(--aptivo-dark-blue);
+            text-decoration: underline;
+        }
+
+        /* Section Panels */
+        .aptivo-panel {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        .aptivo-panel-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--aptivo-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .aptivo-panel-title {
+            font-family: var(--font-headings);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--aptivo-dark-blue);
+            margin: 0;
+        }
+        .aptivo-panel-sub {
+            font-size: 0.75rem;
+            color: var(--aptivo-text-muted);
+            margin-top: 2px;
+        }
+        .aptivo-panel-body {
+            padding: 18px 20px;
+            flex: 1;
+        }
+
+        /* Inline Metric Strip & Chips */
+        .aptivo-stat-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .aptivo-stat-chip {
+            background: var(--aptivo-mist);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-md);
+            padding: 7px 12px;
+            flex: 1 1 110px;
+        }
+        .aptivo-stat-chip-label {
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--aptivo-text-muted);
+            font-weight: 600;
+        }
+        .aptivo-stat-chip-val {
+            font-family: var(--font-headings);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--aptivo-dark-blue);
+        }
+
+        /* Responsive Chart Container */
+        .aptivo-chart-box {
+            position: relative;
+            height: 245px;
+        }
+
+        /* Progress Rows (Ageing / Breakdown) */
+        .aptivo-progress-row {
+            margin-bottom: 11px;
+        }
+        .aptivo-progress-row:last-child {
+            margin-bottom: 0;
+        }
+        .aptivo-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.79rem;
+            margin-bottom: 4px;
+        }
+        .aptivo-progress-track {
+            height: 7px;
+            background: var(--aptivo-mist);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .aptivo-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Sub-section Divider & 4-Tile Mini Grid */
+        .aptivo-divider-top {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--aptivo-border);
+        }
+        .aptivo-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        @media (max-width: 575px) {
+            .aptivo-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .aptivo-mini-tile {
+            background: var(--aptivo-mist);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-sm);
+            padding: 7px 8px;
+            text-align: center;
+        }
+        .aptivo-mini-tile .lbl {
+            font-size: 0.67rem;
+            color: var(--aptivo-text-muted);
+            font-weight: 600;
+        }
+        .aptivo-mini-tile .val {
+            font-family: var(--font-headings);
+            font-size: 0.79rem;
+            font-weight: 700;
+            color: var(--aptivo-dark-blue);
+            margin-top: 2px;
+        }
+
+        /* Clean Data Tables */
+        .aptivo-table {
+            width: 100%;
+            margin: 0;
+            border-collapse: collapse;
+        }
+        .aptivo-table th {
+            font-family: var(--font-headings);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--aptivo-text-muted);
+            background: var(--aptivo-mist);
+            border-bottom: 1px solid var(--aptivo-border);
+            padding: 10px 14px;
+            font-weight: 700;
+        }
+        .aptivo-table td {
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: var(--aptivo-text-main);
+            border-bottom: 1px solid #F1F5F9;
+            vertical-align: middle;
+        }
+        .aptivo-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        /* Callout / Notice Box */
+        .aptivo-callout {
+            font-size: 0.74rem;
+            color: var(--aptivo-slate);
+            background: var(--aptivo-mist);
+            border-left: 3px solid var(--aptivo-primary-blue);
+            padding: 8px 12px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin-top: 12px;
+        }
+
+        /* Buttons */
+        .aptivo-btn,
+        .aptivo-theme .btn-aptivo-primary,
+        .aptivo-theme .btn-aptivo-accent,
+        .aptivo-theme .btn-aptivo-outline {
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn-aptivo-primary {
+            background-color: var(--aptivo-primary-blue);
+            color: var(--aptivo-white);
+        }
+        .btn-aptivo-primary:hover {
+            background-color: #1C5EAF;
+            color: var(--aptivo-white);
+        }
+        .btn-aptivo-outline {
+            background-color: var(--aptivo-white);
+            border-color: var(--aptivo-border);
+            color: var(--aptivo-dark-blue);
+        }
+        .btn-aptivo-outline:hover {
+            border-color: var(--aptivo-primary-blue);
+            color: var(--aptivo-primary-blue);
+            background-color: rgba(43, 114, 206, 0.04);
+        }
+
+        /* Badges */
+        .aptivo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            font-family: var(--font-headings);
+            letter-spacing: 0.02em;
+        }
+        .badge-connect { background-color: rgba(43, 114, 206, 0.11); color: var(--aptivo-primary-blue); }
+        .badge-engage { background-color: rgba(91, 123, 158, 0.13); color: var(--aptivo-slate); }
+    </style>
+</head>
+<body>
+<div class="screen-overlay" id="screenOverlay"></div>
+
+<!-- ─── Sidebar Navigation ─── -->
+<aside class="navbar-aside" id="offcanvas_aside">
+    <div class="aside-top">
+        <a href="#dashboard" class="brand-wrap">
+            <span class="brand-logo-badge">A</span>
+            <span class="brand-name">Aptivo</span>
+        </a>
+    </div>
+    <nav>
+        <ul class="menu-aside">
+            <li class="menu-item"><a class="menu-link" href="#mc-dashboard"><i class="icon material-icons-round">home</i><span class="text">Home</span></a></li>
+            <li class="menu-item"><a class="menu-link" href="#flats"><i class="icon material-icons-round">apartment</i><span class="text">Flats &amp; Residents</span></a></li>
+            <li class="menu-item"><a class="menu-link" href="#helpdesk"><i class="icon material-icons-round">support_agent</i><span class="text">Helpdesk</span></a></li>
+            <li class="menu-item has-submenu active open">
+                <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#finance-accounts-submenu" aria-expanded="true">
+                    <i class="icon material-icons-round">account_balance</i>
+                    <span class="text">Finance and Accounts</span>
+                </a>
+                <ul class="submenu collapse-submenu show" id="finance-accounts-submenu">
+                    <li class="active">
+                        <a href="#finance-dashboard">
+                            <i class="material-icons-round submenu-dot">circle</i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="menu-item has-submenu">
+                        <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#general-ledger-submenu" aria-expanded="false">
+                            <i class="icon material-icons-round">account_balance_wallet</i><span class="text">General Ledger</span>
+                        </a>
+                        <ul class="submenu collapse-submenu" id="general-ledger-submenu">
+                            <li><a href="#coa"><i class="material-icons-round submenu-dot">circle</i> Chart of Accounts</a></li>
+                            <li><a href="#bank-summary"><i class="material-icons-round submenu-dot">circle</i> Bank &amp; Member Summary</a></li>
+                            <li><a href="#flat-statement"><i class="material-icons-round submenu-dot">circle</i> Flat Statement</a></li>
+                            <li><a href="#ledger-statement"><i class="material-icons-round submenu-dot">circle</i> Ledger Statement</a></li>
+                            <li><a href="#trial-balance"><i class="material-icons-round submenu-dot">circle</i> Trial Balance</a></li>
+                            <li><a href="#balance-sheet"><i class="material-icons-round submenu-dot">circle</i> Balance Sheet</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item has-submenu">
+                        <a href="javascript:void(0);" class="menu-link toggle-menu" data-target="#income-tracker-submenu" aria-expanded="false">
+                            <i class="icon material-icons-round">monetization_on</i><span class="text">Income Tracker</span>
+                        </a>
+                        <ul class="submenu collapse-submenu" id="income-tracker-submenu">
+                            <li><a href="#subledgers"><i class="material-icons-round submenu-dot">circle</i> Member Billing</a></li>
+                            <li><a href="#invoices"><i class="material-icons-round submenu-dot">circle</i> Invoices</a></li>
+                            <li><a href="#defaulters"><i class="material-icons-round submenu-dot">circle</i> Defaulters</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#utility-billing"><i class="material-icons-round submenu-dot">circle</i> Utility Tracker</a></li>
+                    <li><a href="#expense-tracker"><i class="material-icons-round submenu-dot">circle</i> Expense Tracker</a></li>
+                    <li><a href="#vouchers"><i class="material-icons-round submenu-dot">circle</i> Vouchers</a></li>
+                    <li><a href="#fixed-deposits"><i class="material-icons-round submenu-dot">circle</i> Fixed Deposits</a></li>
+                    <li><a href="#fund-management"><i class="material-icons-round submenu-dot">circle</i> Fund Management</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+<!-- ─── Top Navbar ─── -->
+<header class="main-header navbar">
+    <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-icon btn-mobile me-2" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">
+            <i class="material-icons-round">apps</i>
+        </button>
+        <span class="badge fin-pill-info px-2 py-1">Client UI Preview · Mock Data</span>
+    </div>
+    <div class="col-nav">
+        <ul class="nav align-items-center gap-2">
+            <li class="dropdown nav-item">
+                <a class="dropdown-toggle d-flex align-items-center gap-2 px-2 py-1 border text-decoration-none text-dark" style="border-radius:.5rem;font-size:14px;" data-bs-toggle="dropdown" href="#" id="dropdownAccount" aria-expanded="false">
+                    <i class="material-icons-round fs-4 text-secondary">account_circle</i> Committee
+                </a>
+                <div class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="dropdownAccount">
+                    <div class="profile-header">
+                        <i class="material-icons-round profile-avatar">account_circle</i>
+                        <h6 class="mb-0 fw-bold">Rajesh Kulkarni</h6>
+                        <p class="text-muted small mb-1">treasurer@greenwoodheights.in</p>
+                        <p class="text-primary small fw-bold mb-1"><i class="material-icons-round fs-6 me-1">business</i>Greenwood Heights CHS Ltd.</p>
+                        <span class="role-pill">Hon. Treasurer</span>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<!-- ─── Main Content ─── -->
+<main class="main-wrap">
+    <section class="content-main">
+        <div class="aptivo-page aptivo-theme">
+            <!-- Header & Period Selector -->
+            <div class="aptivo-header">
+                <div>
+                    <h1 class="aptivo-header-title">Finance &amp; Accounts Dashboard</h1>
+                    <p class="aptivo-header-sub">
+                        <span><span class="aptivo-status-dot"></span> Greenwood Heights CHS Ltd.</span>
+                        <span>•</span>
+                        <span id="heroFyText">FY 2026-27</span>
+                        <span>•</span>
+                        <span id="heroAsOfText">As of 08 Dec 2026</span>
+                    </p>
+                </div>
+
+                <div class="aptivo-filter-bar">
+                    <select id="fySelector" class="aptivo-header-select" aria-label="Financial Year">
+                        <option value="2026-27" selected>FY 2026-27 (Current)</option>
+                        <option value="2025-26">FY 2025-26</option>
+                        <option value="all">All Financial Years</option>
+                    </select>
+                    <select id="blockSelector" class="aptivo-header-select" aria-label="Wing or Block">
+                        <option value="all" selected>All Wings / Blocks</option>
+                        <option value="A">Wing A (54 Flats)</option>
+                        <option value="B">Wing B (46 Flats)</option>
+                    </select>
+                    <a href="javascript:void(0)" id="resetFilterBtn" class="aptivo-header-link">Reset</a>
+                </div>
+            </div>
+
+            <!-- 1–4. Core KPI Summary Cards -->
+            <div class="aptivo-kpi-grid">
+                <!-- 1. Bank & Cash Balance -->
+                <div class="aptivo-kpi-card accent-green">
+                    <div>
+                        <div class="aptivo-kpi-top">
+                            <span class="aptivo-kpi-label">1. Bank &amp; Cash Balance</span>
+                            <span class="aptivo-kpi-icon green"><i class="material-icons-round">account_balance</i></span>
+                        </div>
+                        <div class="aptivo-kpi-value" id="kpiLiquidTotal">₹18,45,250.00</div>
+                        <div class="aptivo-kpi-meta" id="kpiLiquidMeta"></div>
+                    </div>
+                    <div class="aptivo-kpi-footer">
+                        <span class="text-muted" id="kpiLiquidAccounts">4 liquid account(s)</span>
+                        <a href="#bank-summary">View Accounts →</a>
+                    </div>
+                </div>
+
+                <!-- 2. Members Outstanding -->
+                <div class="aptivo-kpi-card accent-blue">
+                    <div>
+                        <div class="aptivo-kpi-top">
+                            <span class="aptivo-kpi-label">2. Members Outstanding</span>
+                            <span class="aptivo-kpi-icon blue"><i class="material-icons-round">receipt_long</i></span>
+                        </div>
+                        <div class="aptivo-kpi-value" id="kpiRecDue">₹4,68,900.00</div>
+                        <div class="aptivo-kpi-meta" id="kpiRecMeta"></div>
+                    </div>
+                    <div class="aptivo-kpi-footer">
+                        <span class="text-muted" id="kpiRecCount">19 open invoice(s)</span>
+                        <a href="#defaulters">Defaulters →</a>
+                    </div>
+                </div>
+
+                <!-- 3. Expenses -->
+                <div class="aptivo-kpi-card accent-slate">
+                    <div>
+                        <div class="aptivo-kpi-top">
+                            <span class="aptivo-kpi-label">3. Expenses</span>
+                            <span class="aptivo-kpi-icon slate"><i class="material-icons-round">payments</i></span>
+                        </div>
+                        <div class="aptivo-kpi-value" id="kpiExpenseTotal">₹26,82,450.00</div>
+                        <div class="aptivo-kpi-meta" id="kpiExpenseMeta"></div>
+                    </div>
+                    <div class="aptivo-kpi-footer">
+                        <span class="text-muted">14 expense head(s)</span>
+                        <a href="#expense-tracker">Vendor Bills →</a>
+                    </div>
+                </div>
+
+                <!-- 4. Fixed Deposits & Funds Management -->
+                <div class="aptivo-kpi-card accent-navy">
+                    <div>
+                        <div class="aptivo-kpi-top">
+                            <span class="aptivo-kpi-label">4. Fixed Deposits &amp; Funds</span>
+                            <span class="aptivo-kpi-icon navy"><i class="material-icons-round">savings</i></span>
+                        </div>
+                        <div class="aptivo-kpi-value" id="kpiCorpusFd">₹60,50,000.00</div>
+                        <div class="aptivo-kpi-meta" id="kpiCorpusMeta"></div>
+                    </div>
+                    <div class="aptivo-kpi-footer">
+                        <a href="#fixed-deposits">FDs Dashboard →</a>
+                        <a href="#fund-management">Funds Hub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 & 6. Income vs Expense + Ageing -->
+            <div class="row g-3 mb-4">
+                <!-- 5. Income vs Expense -->
+                <div class="col-lg-7">
+                    <div class="aptivo-panel">
+                        <div class="aptivo-panel-head">
+                            <div>
+                                <h2 class="aptivo-panel-title">5. Income vs Expense</h2>
+                                <div class="aptivo-panel-sub">Last 6 months posted income &amp; expenses</div>
+                            </div>
+                            <a href="#income-expenditure" class="aptivo-btn btn-aptivo-outline">I&amp;E Statement</a>
+                        </div>
+                        <div class="aptivo-panel-body">
+                            <div class="aptivo-stat-strip">
+                                <div class="aptivo-stat-chip">
+                                    <div class="aptivo-stat-chip-label">Total Income</div>
+                                    <div class="aptivo-stat-chip-val text-success" id="ieIncomeVal">₹44,24,000.00</div>
+                                </div>
+                                <div class="aptivo-stat-chip">
+                                    <div class="aptivo-stat-chip-label">Total Expense</div>
+                                    <div class="aptivo-stat-chip-val text-danger" id="ieExpenseVal">₹26,82,450.00</div>
+                                </div>
+                                <div class="aptivo-stat-chip">
+                                    <div class="aptivo-stat-chip-label" id="ieSurplusLbl">Net Surplus</div>
+                                    <div class="aptivo-stat-chip-val text-primary" id="ieSurplusVal">₹17,41,550.00</div>
+                                </div>
+                            </div>
+
+                            <div class="aptivo-chart-box">
+                                <canvas id="financeTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Ageing -->
+                <div class="col-lg-5">
+                    <div class="aptivo-panel">
+                        <div class="aptivo-panel-head">
+                            <div>
+                                <h2 class="aptivo-panel-title">6. Ageing</h2>
+                                <div class="aptivo-panel-sub">Member receivables &amp; vendor payables due</div>
+                            </div>
+                            <a href="#subledgers" class="aptivo-btn btn-aptivo-outline">SubLedgers</a>
+                        </div>
+                        <div class="aptivo-panel-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="aptivo-badge badge-connect">Member Receivables</span>
+                                <strong class="aptivo-card-title" id="recAgeingTotal">₹4,68,900.00</strong>
+                            </div>
+
+                            <div id="recBucketsContainer"></div>
+
+                            <div class="aptivo-divider-top">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="aptivo-badge badge-engage">Vendor Payables</span>
+                                    <strong class="aptivo-card-title" style="font-size: 0.85rem;" id="payAgeingTotal">₹1,34,600.00</strong>
+                                </div>
+                                <div class="aptivo-mini-grid">
+                                    <div class="aptivo-mini-tile">
+                                        <div class="lbl">Not Due</div>
+                                        <div class="val" id="payNotDue">₹82,400.00</div>
+                                    </div>
+                                    <div class="aptivo-mini-tile">
+                                        <div class="lbl">1–30 Days</div>
+                                        <div class="val" id="pay1_30">₹34,200.00</div>
+                                    </div>
+                                    <div class="aptivo-mini-tile">
+                                        <div class="lbl">31–90 Days</div>
+                                        <div class="val" id="pay31_90">₹18,000.00</div>
+                                    </div>
+                                    <div class="aptivo-mini-tile">
+                                        <div class="lbl">90+ Days</div>
+                                        <div class="val text-danger" id="pay90Plus">₹0.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7 & 8. Fund Position + Recent Transactions -->
+            <div class="row g-3">
+                <!-- 7. Fund Position -->
+                <div class="col-lg-5">
+                    <div class="aptivo-panel">
+                        <div class="aptivo-panel-head">
+                            <div>
+                                <h2 class="aptivo-panel-title">7. Fund Position</h2>
+                                <div class="aptivo-panel-sub">Active society fund reserves &amp; FD deployment</div>
+                            </div>
+                            <a href="#fund-management" class="aptivo-btn btn-aptivo-outline">Manage Funds</a>
+                        </div>
+                        <div class="aptivo-panel-body">
+                            <div class="aptivo-stat-strip mb-3">
+                                <div class="aptivo-stat-chip">
+                                    <div class="aptivo-stat-chip-label">Fund Reserves</div>
+                                    <div class="aptivo-stat-chip-val" id="fundReservesVal">₹28,50,000.00</div>
+                                </div>
+                                <div class="aptivo-stat-chip">
+                                    <div class="aptivo-stat-chip-label">FD Principal</div>
+                                    <div class="aptivo-stat-chip-val" style="color: var(--aptivo-primary-blue);" id="fdPrincipalVal">₹32,00,000.00</div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="aptivo-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fund Name</th>
+                                            <th>Category</th>
+                                            <th class="text-end">Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fundPositionTbody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="aptivo-callout" id="fdMaturingNote"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Recent Transactions -->
+                <div class="col-lg-7">
+                    <div class="aptivo-panel">
+                        <div class="aptivo-panel-head">
+                            <div>
+                                <h2 class="aptivo-panel-title">8. Recent Transactions</h2>
+                                <div class="aptivo-panel-sub" id="voucherTableSub">Latest posted vouchers (312 in FY 2026-27)</div>
+                            </div>
+                            <a href="#vouchers" class="aptivo-btn btn-aptivo-primary">All Vouchers</a>
+                        </div>
+                        <div class="table-responsive flex-grow-1">
+                            <table class="aptivo-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Voucher #</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentVouchersTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const overlay = document.getElementById('screenOverlay');
+    const toggleDrawer = () => {
+        document.body.classList.toggle('offcanvas-active');
+        overlay.classList.toggle('show');
+    };
+    if (mobileBtn) mobileBtn.addEventListener('click', toggleDrawer);
+    if (overlay) overlay.addEventListener('click', toggleDrawer);
+
+    document.querySelectorAll('.toggle-menu').forEach(link => {
+        link.addEventListener('click', function () {
+            const target = document.querySelector(this.dataset.target);
+            const item = this.closest('.menu-item');
+            if (target && item) {
+                const open = target.classList.toggle('show');
+                item.classList.toggle('open', open);
+                this.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+        });
+    });
+
+    const fmtInr = (val) => {
+        const num = Number(val || 0);
+        return (num < 0 ? '-' : '') + '₹' + Math.abs(num).toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
+
+    const datasetsByFy = {
+        '2026-27': {
+            fyLabel: 'FY 2026-27',
+            asOfText: 'As of 08 Dec 2026',
+            liquidTotal: 1845250, bankTotal: 1792400, cashTotal: 52850, accountsCount: 4,
+            recDue: 468900, unpaidInvoices: 19, overdueMembers: 11, overdueDue: 176400, periodCollected: 3955100, collRate: 89.4,
+            payDue: 134600, unpaidBills: 5, paidOut: 2140800,
+            fdPrincipal: 3200000, fdCount: 6, fdMaturity: 3548600, fdMaturing30d: 2,
+            fundCorpus: 2850000, fundCount: 5,
+            ieIncome: 4424000, ieExpense: 2682450, vouchersCount: 312,
+            recAgeing: [292500, 94200, 48500, 21200, 12500],
+            payAgeing: [82400, 34200, 18000, 0],
+            months: [
+                { label: 'Jul 2026', income: 540000, inflow: 495000, expense: 288000 },
+                { label: 'Aug 2026', income: 545000, inflow: 512000, expense: 310000 },
+                { label: 'Sep 2026', income: 558000, inflow: 534000, expense: 294000 },
+                { label: 'Oct 2026', income: 562000, inflow: 521000, expense: 332000 },
+                { label: 'Nov 2026', income: 570000, inflow: 548000, expense: 305000 },
+                { label: 'Dec 2026', income: 580000, inflow: 518000, expense: 245000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1200000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 850000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 520000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 280000 }
+            ],
+            vouchers: [
+                { date: '08 Dec 2026', no: 'RC-2026-0418', type: 'RC', desc: 'Flat A-402 Quarterly Maintenance Receipt', amt: 18500 },
+                { date: '07 Dec 2026', no: 'PV-2026-0194', type: 'PV', desc: 'Kone Elevators Annual AMC Q3 Payout', amt: 42500 },
+                { date: '05 Dec 2026', no: 'SI-2026-0612', type: 'SI', desc: 'Dec 2026 Monthly Maintenance & Water Billing', amt: 580000 },
+                { date: '03 Dec 2026', no: 'PV-2026-0191', type: 'PV', desc: 'SecureGuard Housekeeping & Security Services', amt: 118400 },
+                { date: '01 Dec 2026', no: 'CV-2026-0044', type: 'CV', desc: 'Transfer HDFC Current -> SBI Sinking FD', amt: 300000 },
+                { date: '29 Nov 2026', no: 'JV-2026-0089', type: 'JV', desc: 'Monthly Lift & DG Depreciation Provision', amt: 24800 }
+            ]
+        },
+        '2025-26': {
+            fyLabel: 'FY 2025-26',
+            asOfText: 'As of 31 Mar 2026',
+            liquidTotal: 1412800, bankTotal: 1371200, cashTotal: 41600, accountsCount: 4,
+            recDue: 215400, unpaidInvoices: 9, overdueMembers: 6, overdueDue: 215400, periodCollected: 4904600, collRate: 95.8,
+            payDue: 48200, unpaidBills: 2, paidOut: 2984000,
+            fdPrincipal: 2700000, fdCount: 5, fdMaturity: 2964000, fdMaturing30d: 0,
+            fundCorpus: 2480000, fundCount: 5,
+            ieIncome: 5120000, ieExpense: 3190500, vouchersCount: 428,
+            recAgeing: [0, 82400, 68000, 41000, 24000],
+            payAgeing: [48200, 0, 0, 0],
+            months: [
+                { label: 'Oct 2025', income: 420000, inflow: 405000, expense: 255000 },
+                { label: 'Nov 2025', income: 425000, inflow: 418000, expense: 241000 },
+                { label: 'Dec 2025', income: 430000, inflow: 422000, expense: 289000 },
+                { label: 'Jan 2026', income: 432000, inflow: 419000, expense: 263000 },
+                { label: 'Feb 2026', income: 438000, inflow: 431000, expense: 248000 },
+                { label: 'Mar 2026', income: 445000, inflow: 449000, expense: 312000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1080000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 720000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 460000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 220000 }
+            ],
+            vouchers: [
+                { date: '31 Mar 2026', no: 'JV-2025-0210', type: 'JV', desc: 'Year-end Accrued FD Interest & Audit Fees', amt: 86500 },
+                { date: '28 Mar 2026', no: 'PV-2025-0342', type: 'PV', desc: 'Municipal Property Tax & Water Cess Final', amt: 164200 },
+                { date: '22 Mar 2026', no: 'RC-2025-0891', type: 'RC', desc: 'Building B Annual Sinking Fund Settlement', amt: 95000 },
+                { date: '15 Mar 2026', no: 'SI-2025-0589', type: 'SI', desc: 'Mar 2026 Monthly Maintenance Billing', amt: 445000 }
+            ]
+        },
+        'all': {
+            fyLabel: 'All Financial Years',
+            asOfText: 'As of 08 Dec 2026',
+            liquidTotal: 1845250, bankTotal: 1792400, cashTotal: 52850, accountsCount: 4,
+            recDue: 468900, unpaidInvoices: 19, overdueMembers: 11, overdueDue: 176400, periodCollected: 8859700, collRate: 92.8,
+            payDue: 134600, unpaidBills: 5, paidOut: 5124800,
+            fdPrincipal: 3200000, fdCount: 6, fdMaturity: 3548600, fdMaturing30d: 2,
+            fundCorpus: 2850000, fundCount: 5,
+            ieIncome: 9544000, ieExpense: 5872950, vouchersCount: 740,
+            recAgeing: [292500, 94200, 48500, 21200, 12500],
+            payAgeing: [82400, 34200, 18000, 0],
+            months: [
+                { label: 'Jul 2026', income: 540000, inflow: 495000, expense: 288000 },
+                { label: 'Aug 2026', income: 545000, inflow: 512000, expense: 310000 },
+                { label: 'Sep 2026', income: 558000, inflow: 534000, expense: 294000 },
+                { label: 'Oct 2026', income: 562000, inflow: 521000, expense: 332000 },
+                { label: 'Nov 2026', income: 570000, inflow: 548000, expense: 305000 },
+                { label: 'Dec 2026', income: 580000, inflow: 518000, expense: 245000 }
+            ],
+            funds: [
+                { name: 'Corpus Fund', category: 'Statutory', balance: 1200000 },
+                { name: 'Sinking Fund', category: 'Statutory', balance: 850000 },
+                { name: 'General Reserve Fund', category: 'Operational', balance: 520000 },
+                { name: 'Major Repairs Fund', category: 'Designated', balance: 280000 }
+            ],
+            vouchers: [
+                { date: '08 Dec 2026', no: 'RC-2026-0418', type: 'RC', desc: 'Flat A-402 Quarterly Maintenance Receipt', amt: 18500 },
+                { date: '07 Dec 2026', no: 'PV-2026-0194', type: 'PV', desc: 'Kone Elevators Annual AMC Q3 Payout', amt: 42500 },
+                { date: '05 Dec 2026', no: 'SI-2026-0612', type: 'SI', desc: 'Dec 2026 Monthly Maintenance & Water Billing', amt: 580000 },
+                { date: '03 Dec 2026', no: 'PV-2026-0191', type: 'PV', desc: 'SecureGuard Housekeeping & Security Services', amt: 118400 },
+                { date: '01 Dec 2026', no: 'CV-2026-0044', type: 'CV', desc: 'Transfer HDFC Current -> SBI Sinking FD', amt: 300000 },
+                { date: '29 Nov 2026', no: 'JV-2026-0089', type: 'JV', desc: 'Monthly Lift & DG Depreciation Provision', amt: 24800 }
+            ]
+        }
+    };
+
+    const trendChart = new Chart(document.getElementById('financeTrendChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [
+                { label: 'Income', data: [], backgroundColor: '#4CB944', borderRadius: 6 },
+                { label: 'Expense', data: [], backgroundColor: '#5B7B9E', borderRadius: 6 }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { callback: (val) => '₹' + Number(val).toLocaleString('en-IN') }
+                }
+            }
+        }
+    });
+
+    const bucketDefs = [
+        { label: 'Not Due',    color: '#4CB944' },
+        { label: '1–30 Days',  color: '#2B72CE' },
+        { label: '31–60 Days', color: '#D97706' },
+        { label: '61–90 Days', color: '#EA580C' },
+        { label: '90+ Days',   color: '#DC2626' }
+    ];
+
+    const renderDashboard = () => {
+        const fyCode = document.getElementById('fySelector').value;
+        const blockVal = document.getElementById('blockSelector').value;
+        const d = datasetsByFy[fyCode] || datasetsByFy['2026-27'];
+        const scale = blockVal === 'all' ? 1 : (blockVal === 'A' ? 0.54 : 0.46);
+
+        const recDue = Math.round(d.recDue * scale);
+        const overdueDue = Math.round(d.overdueDue * scale);
+        const collected = Math.round(d.periodCollected * scale);
+        const recAgeing = d.recAgeing.map(v => Math.round(v * scale));
+        const recTotalAgeing = recAgeing.reduce((a, b) => a + b, 0);
+        const surplus = d.ieIncome - d.ieExpense;
+
+        document.getElementById('heroFyText').textContent = d.fyLabel;
+        document.getElementById('heroAsOfText').textContent = d.asOfText;
+
+        // 1. Bank & Cash Balance
+        document.getElementById('kpiLiquidTotal').textContent = fmtInr(d.liquidTotal);
+        document.getElementById('kpiLiquidMeta').innerHTML =
+            `Bank: <strong>${fmtInr(d.bankTotal)}</strong><br>Cash: <strong>${fmtInr(d.cashTotal)}</strong>`;
+        document.getElementById('kpiLiquidAccounts').textContent = `${d.accountsCount} liquid account(s)`;
+
+        // 2. Members Outstanding
+        document.getElementById('kpiRecDue').textContent = fmtInr(recDue);
+        document.getElementById('kpiRecMeta').innerHTML =
+            `Overdue: <strong class="${overdueDue > 0 ? 'text-danger' : ''}">${fmtInr(overdueDue)}</strong> (${Math.max(1, Math.round(d.overdueMembers * scale))} flats)<br>` +
+            `Collected: <strong>${fmtInr(collected)}</strong> (${d.collRate}%)`;
+        document.getElementById('kpiRecCount').textContent = `${Math.max(1, Math.round(d.unpaidInvoices * scale))} open invoice(s)`;
+
+        // 3. Expenses
+        document.getElementById('kpiExpenseTotal').textContent = fmtInr(d.ieExpense);
+        document.getElementById('kpiExpenseMeta').innerHTML =
+            `Payables Due: <strong>${fmtInr(d.payDue)}</strong> (${d.unpaidBills} bills)<br>` +
+            `Paid This Period: <strong>${fmtInr(d.paidOut)}</strong>`;
+
+        // 4. Fixed Deposits & Funds
+        document.getElementById('kpiCorpusFd').textContent = fmtInr(d.fdPrincipal + d.fundCorpus);
+        document.getElementById('kpiCorpusMeta').innerHTML =
+            `Fixed Deposits: <strong>${fmtInr(d.fdPrincipal)}</strong> (${d.fdCount})<br>` +
+            `Society Funds: <strong>${fmtInr(d.fundCorpus)}</strong> (${d.fundCount})`;
+
+        // 5. Income vs Expense
+        document.getElementById('ieIncomeVal').textContent = fmtInr(d.ieIncome);
+        document.getElementById('ieExpenseVal').textContent = fmtInr(d.ieExpense);
+        document.getElementById('ieSurplusLbl').textContent = surplus >= 0 ? 'Net Surplus' : 'Net Deficit';
+        document.getElementById('ieSurplusVal').textContent = fmtInr(Math.abs(surplus));
+
+        trendChart.data.labels = d.months.map(m => m.label);
+        trendChart.data.datasets[0].data = d.months.map(m => m.income);
+        trendChart.data.datasets[1].data = d.months.map(m => m.expense);
+        trendChart.update();
+
+        // 6. Ageing
+        document.getElementById('recAgeingTotal').textContent = fmtInr(recDue);
+        document.getElementById('recBucketsContainer').innerHTML = bucketDefs.map((b, idx) => {
+            const val = recAgeing[idx] || 0;
+            const pct = recTotalAgeing > 0 ? ((val / recTotalAgeing) * 100).toFixed(1) : '0.0';
+            return `<div class="aptivo-progress-row">
+                <div class="aptivo-progress-top">
+                    <span class="text-muted fw-medium">${b.label}</span>
+                    <span class="fw-semibold">${fmtInr(val)} <small class="text-muted">(${pct}%)</small></span>
+                </div>
+                <div class="aptivo-progress-track">
+                    <div class="aptivo-progress-fill" style="width: ${pct}%; background: ${b.color};"></div>
+                </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('payAgeingTotal').textContent = fmtInr(d.payDue);
+        document.getElementById('payNotDue').textContent = fmtInr(d.payAgeing[0]);
+        document.getElementById('pay1_30').textContent = fmtInr(d.payAgeing[1]);
+        document.getElementById('pay31_90').textContent = fmtInr(d.payAgeing[2]);
+        document.getElementById('pay90Plus').textContent = fmtInr(d.payAgeing[3]);
+
+        // 7. Fund Position
+        document.getElementById('fundReservesVal').textContent = fmtInr(d.fundCorpus);
+        document.getElementById('fdPrincipalVal').textContent = fmtInr(d.fdPrincipal);
+        document.getElementById('fundPositionTbody').innerHTML = d.funds.map(f => `
+            <tr>
+                <td class="fw-semibold">${f.name}</td>
+                <td><span class="aptivo-badge badge-engage">${f.category}</span></td>
+                <td class="text-end fw-bold">${fmtInr(f.balance)}</td>
+            </tr>
+        `).join('');
+
+        const noteEl = document.getElementById('fdMaturingNote');
+        if (d.fdMaturing30d > 0) {
+            noteEl.style.display = 'block';
+            noteEl.innerHTML = `<strong>${d.fdMaturing30d} FD(s)</strong> maturing within 30 days. Estimated maturity corpus: <strong>${fmtInr(d.fdMaturity)}</strong>.`;
+        } else {
+            noteEl.style.display = 'none';
+        }
+
+        // 8. Recent Transactions
+        document.getElementById('voucherTableSub').textContent = `Latest posted vouchers (${d.vouchersCount} in ${d.fyLabel})`;
+        document.getElementById('recentVouchersTbody').innerHTML = d.vouchers.map(v => `
+            <tr>
+                <td class="text-nowrap text-muted">${v.date}</td>
+                <td class="fw-semibold text-nowrap">${v.no}</td>
+                <td><span class="aptivo-badge badge-connect">${v.type}</span></td>
+                <td class="text-truncate" style="max-width: 240px;" title="${v.desc}">${v.desc}</td>
+                <td class="text-end fw-bold text-nowrap">${fmtInr(v.amt)}</td>
+            </tr>
+        `).join('');
+    };
+
+    document.getElementById('fySelector').addEventListener('change', renderDashboard);
+    document.getElementById('blockSelector').addEventListener('change', renderDashboard);
+    document.getElementById('resetFilterBtn').addEventListener('click', function () {
+        document.getElementById('fySelector').value = '2026-27';
+        document.getElementById('blockSelector').value = 'all';
+        renderDashboard();
+    });
+    
+    // Initial render
+    renderDashboard();
+});
+</script>
+</body>
+</html>
