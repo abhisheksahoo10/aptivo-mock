@@ -3,6 +3,7 @@
     "date": "2026-12-10",
     "items": [
       {"href": "finance-screens/receipt-voucher.html", "label": "Receipt Voucher Mockup"},
+      {"href": "finance-screens/payment-voucher.html", "label": "Payment Voucher Mockup"},
       {"href": "finance-screens/finance-dashboard-mockup2.html", "label": "Finance Dashboard"},
       {"href": "finance-screens/debit-note.html", "label": "Debit Note"}
     ]
