@@ -2,7 +2,10 @@
   {
     "date": "2026-12-11",
     "items": [
-      {"href": "finance-screens/bank-cash-screen.html", "label": "Bank Cash Mockup"},
+      {"href": "finance-screens/bank-reconciliation-screen.html", "label": "Reconciliation Mockup"},
+      {"href": "finance-screens/contra-voucher-screen.html", "label": "Contra Voucher Mockup"},
+      {"href": "finance-screens/cash-account-screen.html", "label": "Cash Mockup"},
+      {"href": "finance-screens/bank-accounts-screen.html", "label": "Bank Mockup"},
       {"href": "finance-screens/credit-note-screen.html", "label": "Credit Note Mockup"}
     ]
   },

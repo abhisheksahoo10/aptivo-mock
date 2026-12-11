@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Reconciliation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Aptivo Brand Guidelines - CSS Variables & Base Styles
+           ========================================================================== */
+        :root {
+            --aptivo-primary-blue: #2B72CE;
+            --aptivo-dark-blue: #0F1B35;
+            --aptivo-green: #4CB944;
+            --aptivo-slate: #5B7B9E;
+            --aptivo-mist: #F4F7F9;
+            --aptivo-white: #FFFFFF;
+            --aptivo-surface: #FFFFFF;
+            --aptivo-text-main: #1C2434;
+            --aptivo-text-muted: #64748B;
+            --aptivo-border: #E2E8F0;
+            --aptivo-danger: #DC2626;
+            --aptivo-warning: #D97706;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 27, 53, 0.06);
+            --shadow-md: 0 8px 20px -6px rgba(15, 27, 53, 0.12);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--aptivo-mist);
+            font-family: var(--font-body);
+            color: var(--aptivo-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-sidebar {
+            background-color: var(--aptivo-dark-blue);
+            color: var(--aptivo-white);
+            width: 260px;
+            height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+        .dashboard-sidebar h2 {
+            color: var(--aptivo-white);
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            font-family: var(--font-headings);
+        }
+        .dashboard-sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dashboard-sidebar nav li {
+            margin-bottom: 12px;
+        }
+        .dashboard-sidebar nav a {
+            color: #A0AEC0;
+            font-weight: 500;
+            display: block;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .dashboard-sidebar nav a:hover,
+        .dashboard-sidebar nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--aptivo-white);
+        }
+        .dashboard-main {
+            margin-left: 260px;
+            padding: 40px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Components */
+        .aptivo-page { max-width: 1440px; margin: 0 auto; }
+        .aptivo-header {
+            background: linear-gradient(135deg, var(--aptivo-dark-blue) 0%, #192E59 60%, var(--aptivo-primary-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            color: var(--aptivo-white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .aptivo-header-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aptivo-white) !important;
+            margin: 0 0 4px;
+        }
+        .aptivo-header-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .aptivo-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aptivo-green); display: inline-block; }
+        
+        .aptivo-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .aptivo-kpi-card {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--aptivo-primary-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .aptivo-kpi-card.accent-green { border-top-color: var(--aptivo-green); }
+        .aptivo-kpi-card.accent-blue  { border-top-color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-card.accent-slate { border-top-color: var(--aptivo-slate); }
+        .aptivo-kpi-card.accent-navy  { border-top-color: var(--aptivo-dark-blue); }
+        .aptivo-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .aptivo-kpi-label { font-family: var(--font-headings); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--aptivo-text-muted); }
+        .aptivo-kpi-value { font-family: var(--font-headings); font-size: 1.48rem; font-weight: 800; color: var(--aptivo-dark-blue); line-height: 1.15; margin-bottom: 8px; }
+        .aptivo-kpi-meta { font-size: 0.77rem; color: var(--aptivo-text-muted); }
+
+        .aptivo-panel {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .aptivo-panel-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--aptivo-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .aptivo-panel-title { font-family: var(--font-headings); font-size: 0.95rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .aptivo-panel-sub { font-size: 0.75rem; color: var(--aptivo-text-muted); margin-top: 2px; }
+        .aptivo-panel-body { padding: 0; }
+
+        .aptivo-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .aptivo-table th { font-family: var(--font-headings); font-size: 0.7rem; text-transform: uppercase; color: var(--aptivo-text-muted); background: var(--aptivo-mist); border-bottom: 1px solid var(--aptivo-border); padding: 12px 14px; font-weight: 700; text-align: left; }
+        .aptivo-table td { padding: 12px 14px; font-size: 0.82rem; color: var(--aptivo-text-main); border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+        .aptivo-table tbody tr:last-child td { border-bottom: 0; }
+        
+        .aptivo-btn, .btn-aptivo-primary, .btn-aptivo-outline {
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn-aptivo-primary { background-color: var(--aptivo-primary-blue); color: var(--aptivo-white); }
+        .btn-aptivo-primary:hover { background-color: #1C5EAF; }
+        .btn-aptivo-outline { background-color: var(--aptivo-white); border-color: var(--aptivo-border); color: var(--aptivo-dark-blue); }
+        .btn-aptivo-outline:hover { border-color: var(--aptivo-primary-blue); color: var(--aptivo-primary-blue); background-color: rgba(43, 114, 206, 0.04); }
+
+        .aptivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; font-family: var(--font-headings); }
+        .badge-success { background-color: rgba(76, 185, 68, 0.13); color: #2B8A25; }
+        .badge-connect { background-color: rgba(43, 114, 206, 0.11); color: var(--aptivo-primary-blue); }
+        .badge-warn { background-color: rgba(217, 119, 6, 0.12); color: #B45309; }
+
+        /* Modal */
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,27,53,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-backdrop.show { display: flex; }
+        .modal-content { background: var(--aptivo-white); border-radius: var(--radius-lg); max-width: 600px; width: 100%; padding: 24px; box-shadow: var(--shadow-md); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-family: var(--font-headings); font-size: 1.1rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--aptivo-text-muted); }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--aptivo-text-muted); margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--aptivo-border); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.85rem; color: var(--aptivo-text-main); box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: var(--aptivo-primary-blue); box-shadow: 0 0 0 2px rgba(43,114,206,0.1); }
+        
+        .aptivo-callout { font-size: 0.8rem; color: var(--aptivo-slate); background: var(--aptivo-mist); border-left: 3px solid var(--aptivo-primary-blue); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="dashboard-sidebar">
+        <h2>Aptivo</h2>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Chart of Accounts</a></li>
+                <li><a href="#">Billing</a></li>
+                <li><a href="#">Expenses / Payables</a></li>
+                <li><a href="#" class="active">Bank &amp; Cash</a></li>
+                <li><a href="#">Funds & Reserves</a></li>
+                <li><a href="#">Fixed Deposits</a></li>
+                <li>
+                    <a href="#">Vouchers</a>
+                    <ul style="list-style: none; padding-left: 12px; margin-top: 8px;">
+                        <li style="margin-bottom: 4px;"><a href="receipt-voucher.html" style="padding: 8px 12px; display: block;">Receipt Voucher</a></li>
+<li style="margin-bottom: 4px;"><a href="payment-voucher-screen.html" style="padding: 8px 12px; display: block;">Payment Voucher</a></li>
+                        <li style="margin-bottom: 4px;"><a href="credit-note.html" style="padding: 8px 12px; display: block;">Credit Note</a></li>
+                        <li><a href="debit-note.html" style="padding: 8px 12px; display: block;">Debit Note</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main"><div class="aptivo-page aptivo-theme"><div class="aptivo-header"><div><h1 class="aptivo-header-title">Bank Reconciliation</h1><p class="aptivo-header-sub"><span class="aptivo-status-dot"></span> Compare bank book entries with the bank statement and track cleared and unreconciled transactions.</p></div><select class="form-control" style="max-width: 380px;"><option>Society Maintenance A/c (01 Dec–11 Dec 2026)</option></select></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 16px 20px;"><strong>Reconciliation Setup</strong><div class="aptivo-panel-sub">Upload CSV / Excel statement (.csv, .xlsx, .xls) or add lines manually</div><form onsubmit="event.preventDefault(); alert('Statement loaded (mock)')"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;"><div class="form-group"><label class="form-label">Bank Account *</label><select class="form-control" required><option>Society Maintenance A/c (XXXX4521)</option></select></div><div class="form-group"><label class="form-label">Statement Period From *</label><input type="date" class="form-control" id="sFrom" value="2026-12-01" required></div><div class="form-group"><label class="form-label">Statement Period To *</label><input type="date" class="form-control" id="sTo" value="2026-12-11" required></div><div class="form-group"><label class="form-label">Statement Closing Balance (₹) *</label><input type="number" class="form-control" id="sClose" step="0.01" value="493500" required></div><div class="form-group"><label class="form-label">Statement File (CSV/XLSX)</label><input type="file" class="form-control" id="sFile" accept=".csv,.txt,.xlsx,.xls"></div><div class="form-group"><label class="form-label">Statement Reference</label><input type="text" class="form-control" id="sRef" placeholder="Statement ID / reference"></div></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;"><button type="submit" class="btn-aptivo-primary">Load Statement / Continue</button></div></form></div><div class="aptivo-kpi-grid"><div class="aptivo-kpi-card accent-blue"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Book Balance</span></div><div class="aptivo-kpi-value" id="kBook"></div><div class="aptivo-kpi-meta" id="kBookMeta"></div></div><div class="aptivo-kpi-card accent-blue"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Bank Statement Balance</span></div><div class="aptivo-kpi-value" id="kBank"></div><div class="aptivo-kpi-meta" id="kBankMeta"></div></div><div class="aptivo-kpi-card accent-green"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Matched Transactions</span></div><div class="aptivo-kpi-value" id="kMatched"></div><div class="aptivo-kpi-meta" id="kMatchedMeta"></div></div><div class="aptivo-kpi-card accent-slate"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Unmatched</span></div><div class="aptivo-kpi-value" id="kUn"></div><div class="aptivo-kpi-meta" id="kUnMeta"></div></div></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 16px 20px;"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px;"><strong>Transaction Matching — Society Maintenance A/c <span class="aptivo-badge badge-engage" id="status">In progress</span></strong><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;"><button class="btn-aptivo-outline" onclick="openModal('add')">+ Add Statement Line</button><button class="btn-aptivo-outline" onclick="autoMatch()">Auto-Match</button><button class="btn-aptivo-primary" id="complete" onclick="complete()">Complete Reconciliation</button></div></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;"><div class="form-group"><label class="form-label">Match Status</label><select class="form-control" id="fStatus" ><option value="">All</option><option value="matched">Matched</option><option value="books">Unmatched in Books</option><option value="bank">Unmatched in Bank</option></select></div><div class="form-group"><label class="form-label">Transaction Type</label><select class="form-control" id="fType" ><option value="">All</option><option value="Receipt">Receipt</option><option value="Payment">Payment</option><option value="Contra">Contra</option></select></div><div class="form-group"><label class="form-label">Search</label><input type="text" class="form-control" id="fSearch" placeholder="Voucher / UTR / cheque no."></div><div class="form-group"><label class="form-label">Amount</label><input type="number" class="form-control" id="fAmt" placeholder="Exact amount"></div></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;"><button class="btn-aptivo-outline" onclick="resetFilters()">&#8635; Reset</button><button class="btn-aptivo-primary" onclick="render()">Filter</button></div></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 16px 20px;"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;"><div class="form-group"><label class="form-label">Select Unmatched Bank Statement Line</label><select class="form-control" id="pickBank" ></select></div><div class="form-group"><label class="form-label">Select Unmatched Book Entry</label><select class="form-control" id="pickBook" ></select></div></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;"><button class="btn-aptivo-primary" onclick="manualMatch()">Match Selected</button></div></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 16px;"><div class="aptivo-panel" style="padding: 12px; overflow-x: auto;"><strong id="bankRowsTitle">Bank Statement Lines</strong><table class="aptivo-table"><thead><tr><th>Bank Date</th><th>Description / Ref</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="bankRows"></tbody></table></div><div class="aptivo-panel" style="padding: 12px; overflow-x: auto;"><strong id="bookRowsTitle">Book Transactions</strong><table class="aptivo-table"><thead><tr><th>Book Date</th><th>Voucher No.</th><th>Particulars</th><th>Book Amount</th><th>Status</th></tr></thead><tbody id="bookRows"></tbody></table></div></div><div class="aptivo-callout"><strong>Reconciliation rules:</strong> Matching compares amount, date, reference, and narration. Bank charges, interest, or direct bank entries not in books should be recorded via an authorised Receipt/Payment/Journal voucher rather than altering posted entries.</div></div></main><div class="modal-backdrop" id="add"><div class="modal-content"><div class="modal-header"><h3 class="modal-title">Add Bank Statement Line</h3><button class="modal-close" onclick="closeModal('add')">&times;</button></div><form onsubmit="addLine(event)"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;"><div class="form-group"><label class="form-label">Transaction Date *</label><input type="date" class="form-control" id="mDate" value="2026-12-11" required></div><div class="form-group"><label class="form-label">Type *</label><select class="form-control" id="mSide" ><option value="1">Deposit / Credit (+)</option><option value="-1">Withdrawal / Debit (-)</option></select></div><div class="form-group"><label class="form-label">Amount (₹) *</label><input type="number" class="form-control" id="mAmt" step="0.01" min="0.01" required></div><div class="form-group"><label class="form-label">Reference / UTR #</label><input type="text" class="form-control" id="mRef" placeholder="Optional"></div></div><div class="form-group"><label class="form-label">Description *</label><input type="text" class="form-control" id="mDesc" required placeholder="e.g. NEFT credit - Member"></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('add')">Cancel</button><button type="submit" class="btn-aptivo-primary">Add Line</button></div></form></div></div>
+<script>
+const el = id => document.getElementById(id);
+const openModal = id => el(id).classList.add('show');
+const closeModal = id => el(id).classList.remove('show');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => '₹' + Math.abs(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+// amount: positive = money in, negative = money out
+const bank = [
+  {id: 1, date: '2026-12-02', text: 'NEFT credit - Rajesh Kumar', ref: 'UTR88123', amount: 12500, match: 'RV-2026-0012'},
+  {id: 2, date: '2026-12-05', text: 'Cheque paid - ABC Traders', ref: 'CHQ00451', amount: -5900, match: null},
+  {id: 3, date: '2026-12-08', text: 'UPI credit - Priya Sharma', ref: 'UTR90210', amount: 15000, match: null},
+  {id: 4, date: '2026-12-10', text: 'Bank charges', ref: '-', amount: -236, match: null}
+];
+const books = [
+  {date: '2026-12-02', no: 'RV-2026-0012', text: 'Maintenance receipt', type: 'Receipt', amount: 12500},
+  {date: '2026-12-05', no: 'PV-2026-0004', text: 'Vendor bill payment', type: 'Payment', amount: -5900},
+  {date: '2026-12-08', no: 'RV-2026-0013', text: 'Maintenance receipt', type: 'Receipt', amount: 15000},
+  {date: '2026-12-09', no: 'CV-2026-0003', text: 'Transfer to Petty Cash', type: 'Contra', amount: -5000}
+];
+const bookBalance = 493000;
+const isMatched = no => bank.some(b => b.match === no);
+const day = d => d.split('-').reverse().join('-');
+const badge = (ok, text) => `<span class="aptivo-badge ${ok ? 'badge-success' : 'badge-engage'}">${text}</span>`;
+const signed = n => `<span style="white-space: nowrap; color: var(--aptivo-${n > 0 ? 'green' : 'danger'});">${n > 0 ? '+' : '-'}${money(n)}</span>`;
+function render() {
+  const status = el('fStatus').value, type = el('fType').value, q = el('fSearch').value.toLowerCase(), amount = Number(el('fAmt').value);
+  const common = (x, words) => words.toLowerCase().includes(q) && (!amount || Math.abs(x.amount) === amount);
+  const bankList = bank.filter(b => common(b, b.ref + ' ' + b.text + ' ' + (b.match || '')) && status !== 'bank' &&
+    (!status || (status === 'matched') === !!b.match) && (!type || books.some(x => x.no === b.match && x.type === type)));
+  const bookList = books.filter(x => common(x, x.no + ' ' + x.text) && status !== 'books' &&
+    (!status || (status === 'matched') === isMatched(x.no)) && (!type || x.type === type));
+  const empty = '<tr><td colspan="5">No transactions found.</td></tr>';
+  el('bankRows').innerHTML = bankList.map(b => `<tr><td style="white-space: nowrap;">${day(b.date)}</td><td>${esc(b.text)}<div class="aptivo-panel-sub">Ref: ${esc(b.ref)}</div></td><td>${signed(b.amount)}</td>
+    <td>${badge(b.match, b.match ? `Matched (${b.match})` : 'Unmatched in Books')}</td>
+    <td>${b.match ? `<button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="unmatch(${b.id})">Unmatch</button>` : '-'}</td></tr>`).join('') || empty;
+  el('bookRows').innerHTML = bookList.map(x => `<tr><td style="white-space: nowrap;">${day(x.date)}</td><td style="white-space: nowrap;"><strong>${x.no}</strong></td><td>${x.text}</td>
+    <td style="white-space: nowrap;">${money(x.amount)} ${x.amount > 0 ? 'Dr' : 'Cr'}</td><td>${badge(isMatched(x.no), isMatched(x.no) ? 'Matched' : 'Unmatched in Bank')}</td></tr>`).join('') || empty;
+  el('bankRowsTitle').textContent = `Bank Statement Lines (${bankList.length})`;
+  el('bookRowsTitle').textContent = `Book Transactions (${bookList.length})`;
+  const openBank = bank.filter(b => !b.match), openBook = books.filter(x => !isMatched(x.no));
+  el('pickBank').innerHTML = '<option value="">-- Choose statement line --</option>' + openBank.map(b => `<option value="${b.id}">${day(b.date)} · ${esc(b.text)} · ${money(b.amount)}</option>`).join('');
+  el('pickBook').innerHTML = '<option value="">-- Choose book entry --</option>' + openBook.map(x => `<option value="${x.no}">${day(x.date)} · ${x.no} · ${money(x.amount)}</option>`).join('');
+  const closing = Number(el('sClose').value);
+  el('kBook').textContent = money(bookBalance); el('kBookMeta').textContent = 'As of ' + day(el('sTo').value);
+  el('kBank').textContent = money(closing); el('kBankMeta').textContent = 'Diff: ' + (bookBalance < closing ? '-' : '') + money(bookBalance - closing);
+  el('kMatched').textContent = bank.length - openBank.length; el('kMatchedMeta').textContent = 'Paired book & bank lines';
+  el('kUn').textContent = openBank.length + openBook.length; el('kUnMeta').textContent = `Books: ${openBook.length} · Bank: ${openBank.length}`;
+}
+function autoMatch() {
+  bank.filter(b => !b.match).forEach(b => { const x = books.find(x => !isMatched(x.no) && x.amount === b.amount && x.date === b.date); if (x) b.match = x.no; });
+  render();
+}
+function manualMatch() {
+  const b = bank.find(b => b.id === Number(el('pickBank').value)), x = books.find(x => x.no === el('pickBook').value);
+  if (!b || !x) return alert('Choose one statement line and one book entry.');
+  if (b.amount !== x.amount) return alert('The amounts do not match.');
+  b.match = x.no; render();
+}
+function unmatch(id) { bank.find(b => b.id === id).match = null; render(); }
+function complete() { el('status').textContent = 'Completed'; el('status').className = 'aptivo-badge badge-success'; el('complete').hidden = true; }
+function addLine(e) {
+  e.preventDefault();
+  bank.push({id: bank.length + 1, date: el('mDate').value, text: el('mDesc').value, ref: el('mRef').value || '-', amount: Number(el('mAmt').value) * Number(el('mSide').value), match: null});
+  e.target.reset(); closeModal('add'); render();
+}
+function resetFilters() { ['fStatus','fType','fSearch','fAmt'].forEach(i => el(i).value = ''); render(); }
+render();
+</script></body></html>

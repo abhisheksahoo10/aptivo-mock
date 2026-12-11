@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contra Voucher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Aptivo Brand Guidelines - CSS Variables & Base Styles
+           ========================================================================== */
+        :root {
+            --aptivo-primary-blue: #2B72CE;
+            --aptivo-dark-blue: #0F1B35;
+            --aptivo-green: #4CB944;
+            --aptivo-slate: #5B7B9E;
+            --aptivo-mist: #F4F7F9;
+            --aptivo-white: #FFFFFF;
+            --aptivo-surface: #FFFFFF;
+            --aptivo-text-main: #1C2434;
+            --aptivo-text-muted: #64748B;
+            --aptivo-border: #E2E8F0;
+            --aptivo-danger: #DC2626;
+            --aptivo-warning: #D97706;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 27, 53, 0.06);
+            --shadow-md: 0 8px 20px -6px rgba(15, 27, 53, 0.12);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--aptivo-mist);
+            font-family: var(--font-body);
+            color: var(--aptivo-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-sidebar {
+            background-color: var(--aptivo-dark-blue);
+            color: var(--aptivo-white);
+            width: 260px;
+            height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+        .dashboard-sidebar h2 {
+            color: var(--aptivo-white);
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            font-family: var(--font-headings);
+        }
+        .dashboard-sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dashboard-sidebar nav li {
+            margin-bottom: 12px;
+        }
+        .dashboard-sidebar nav a {
+            color: #A0AEC0;
+            font-weight: 500;
+            display: block;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .dashboard-sidebar nav a:hover,
+        .dashboard-sidebar nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--aptivo-white);
+        }
+        .dashboard-main {
+            margin-left: 260px;
+            padding: 40px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Components */
+        .aptivo-page { max-width: 1440px; margin: 0 auto; }
+        .aptivo-header {
+            background: linear-gradient(135deg, var(--aptivo-dark-blue) 0%, #192E59 60%, var(--aptivo-primary-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            color: var(--aptivo-white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .aptivo-header-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aptivo-white) !important;
+            margin: 0 0 4px;
+        }
+        .aptivo-header-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .aptivo-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aptivo-green); display: inline-block; }
+        
+        .aptivo-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .aptivo-kpi-card {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--aptivo-primary-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .aptivo-kpi-card.accent-green { border-top-color: var(--aptivo-green); }
+        .aptivo-kpi-card.accent-blue  { border-top-color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-card.accent-slate { border-top-color: var(--aptivo-slate); }
+        .aptivo-kpi-card.accent-navy  { border-top-color: var(--aptivo-dark-blue); }
+        .aptivo-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .aptivo-kpi-label { font-family: var(--font-headings); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--aptivo-text-muted); }
+        .aptivo-kpi-value { font-family: var(--font-headings); font-size: 1.48rem; font-weight: 800; color: var(--aptivo-dark-blue); line-height: 1.15; margin-bottom: 8px; }
+        .aptivo-kpi-meta { font-size: 0.77rem; color: var(--aptivo-text-muted); }
+
+        .aptivo-panel {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .aptivo-panel-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--aptivo-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .aptivo-panel-title { font-family: var(--font-headings); font-size: 0.95rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .aptivo-panel-sub { font-size: 0.75rem; color: var(--aptivo-text-muted); margin-top: 2px; }
+        .aptivo-panel-body { padding: 0; }
+
+        .aptivo-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .aptivo-table th { font-family: var(--font-headings); font-size: 0.7rem; text-transform: uppercase; color: var(--aptivo-text-muted); background: var(--aptivo-mist); border-bottom: 1px solid var(--aptivo-border); padding: 12px 14px; font-weight: 700; text-align: left; }
+        .aptivo-table td { padding: 12px 14px; font-size: 0.82rem; color: var(--aptivo-text-main); border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+        .aptivo-table tbody tr:last-child td { border-bottom: 0; }
+        
+        .aptivo-btn, .btn-aptivo-primary, .btn-aptivo-outline {
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn-aptivo-primary { background-color: var(--aptivo-primary-blue); color: var(--aptivo-white); }
+        .btn-aptivo-primary:hover { background-color: #1C5EAF; }
+        .btn-aptivo-outline { background-color: var(--aptivo-white); border-color: var(--aptivo-border); color: var(--aptivo-dark-blue); }
+        .btn-aptivo-outline:hover { border-color: var(--aptivo-primary-blue); color: var(--aptivo-primary-blue); background-color: rgba(43, 114, 206, 0.04); }
+
+        .aptivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; font-family: var(--font-headings); }
+        .badge-success { background-color: rgba(76, 185, 68, 0.13); color: #2B8A25; }
+        .badge-connect { background-color: rgba(43, 114, 206, 0.11); color: var(--aptivo-primary-blue); }
+        .badge-warn { background-color: rgba(217, 119, 6, 0.12); color: #B45309; }
+
+        /* Modal */
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,27,53,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-backdrop.show { display: flex; }
+        .modal-content { background: var(--aptivo-white); border-radius: var(--radius-lg); max-width: 600px; width: 100%; padding: 24px; box-shadow: var(--shadow-md); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-family: var(--font-headings); font-size: 1.1rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--aptivo-text-muted); }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--aptivo-text-muted); margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--aptivo-border); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.85rem; color: var(--aptivo-text-main); box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: var(--aptivo-primary-blue); box-shadow: 0 0 0 2px rgba(43,114,206,0.1); }
+        
+        .aptivo-callout { font-size: 0.8rem; color: var(--aptivo-slate); background: var(--aptivo-mist); border-left: 3px solid var(--aptivo-primary-blue); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="dashboard-sidebar">
+        <h2>Aptivo</h2>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Chart of Accounts</a></li>
+                <li><a href="#">Billing</a></li>
+                <li><a href="#">Expenses / Payables</a></li>
+                <li><a href="#" class="active">Bank &amp; Cash</a></li>
+                <li><a href="#">Funds & Reserves</a></li>
+                <li><a href="#">Fixed Deposits</a></li>
+                <li>
+                    <a href="#">Vouchers</a>
+                    <ul style="list-style: none; padding-left: 12px; margin-top: 8px;">
+                        <li style="margin-bottom: 4px;"><a href="receipt-voucher.html" style="padding: 8px 12px; display: block;">Receipt Voucher</a></li>
+<li style="margin-bottom: 4px;"><a href="payment-voucher-screen.html" style="padding: 8px 12px; display: block;">Payment Voucher</a></li>
+                        <li style="margin-bottom: 4px;"><a href="credit-note.html" style="padding: 8px 12px; display: block;">Credit Note</a></li>
+                        <li><a href="debit-note.html" style="padding: 8px 12px; display: block;">Debit Note</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main"><div class="aptivo-page aptivo-theme"><div class="aptivo-header"><div><h1 class="aptivo-header-title">Contra Voucher</h1><p class="aptivo-header-sub"><span class="aptivo-status-dot"></span> Record transfers between the society’s own bank and cash accounts. Contra does not record income or expenses.</p></div><div style="display: flex; gap: 8px;"><button class="btn-aptivo-outline" onclick="openModal('guide')">Guide</button><button class="btn-aptivo-primary" onclick="openModal('create')">+ New Contra Voucher</button></div></div><div class="aptivo-kpi-grid"><div class="aptivo-kpi-card accent-blue"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Posted Vouchers</span></div><div class="aptivo-kpi-value" id="kPosted"></div><div class="aptivo-kpi-meta">Active bank/cash transfers</div></div><div class="aptivo-kpi-card accent-slate"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Draft Vouchers</span></div><div class="aptivo-kpi-value" id="kDraft"></div><div class="aptivo-kpi-meta">Saved, awaiting posting</div></div><div class="aptivo-kpi-card accent-green"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Posted Volume</span></div><div class="aptivo-kpi-value" id="kVolume"></div><div class="aptivo-kpi-meta">Cumulative contra transfers</div></div><div class="aptivo-kpi-card accent-blue"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Reversed</span></div><div class="aptivo-kpi-value" id="kReversed"></div><div class="aptivo-kpi-meta">Audit-trailed reversals</div></div></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 16px 20px;"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px;"><div class="form-group"><label class="form-label">From Date</label><input type="date" class="form-control" id="fFrom" ></div><div class="form-group"><label class="form-label">To Date</label><input type="date" class="form-control" id="fTo" ></div><div class="form-group"><label class="form-label">Transfer Type</label><select class="form-control" id="fType" ><option value="">All</option><option value="Bank to Bank">Bank to Bank</option><option value="Bank to Cash">Bank to Cash</option><option value="Cash to Bank">Cash to Bank</option></select></div><div class="form-group"><label class="form-label">Status</label><select class="form-control" id="fStatus" ><option value="">All</option><option value="Draft">Draft</option><option value="Posted">Posted</option><option value="Reversed">Reversed</option></select></div><div class="form-group"><label class="form-label">Search</label><input type="text" class="form-control" id="fSearch" placeholder="Voucher # or narration"></div></div><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;"><button class="btn-aptivo-outline" onclick="resetFilters()">&#8635; Reset</button><button class="btn-aptivo-primary" onclick="render()">Search</button></div></div><div class="aptivo-panel"><div class="aptivo-panel-body" style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>Voucher No.</th><th>Date</th><th>Transfer Type</th><th>From Account</th><th>To Account</th><th>Amount (₹)</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="aptivo-kpi-meta" id="count" style="margin-top: 16px;"></div></div></main><div class="modal-backdrop" id="create"><div class="modal-content" style="max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="createTitle">New Contra Voucher</h3><button type="button" class="modal-close" onclick="closeModal('create')">&times;</button></div><form onsubmit="save(event)" oninput="preview()"><div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px;"><div class="form-group"><label class="form-label">Voucher No.</label><input type="text" class="form-control" id="mNo" value="Auto-generated" disabled></div><div class="form-group"><label class="form-label">Voucher Date *</label><input type="date" class="form-control" id="mDate" value="2026-12-11" required></div><div class="form-group"><label class="form-label">Transfer Type *</label><select class="form-control" id="mType" onchange="fillAccounts()"><option value="Bank to Bank">Bank to Bank</option><option value="Bank to Cash">Bank to Cash</option><option value="Cash to Bank">Cash to Bank</option></select></div><div class="form-group"><label class="form-label">Amount (₹) *</label><input type="number" class="form-control" id="mAmt" step="0.01" min="0.01" required></div><div class="form-group"><label class="form-label">Transfer From *</label><select class="form-control" id="mFrom" required></select></div><div class="form-group"><label class="form-label">Transfer To *</label><select class="form-control" id="mTo" required></select></div><div class="form-group"><label class="form-label">Instrument / Reference No.</label><input type="text" class="form-control" id="mRef" placeholder="Cheque / UTR / transaction ID"></div><div class="form-group"><label class="form-label">Transfer / Value Date</label><input type="date" class="form-control" id="mValue" ></div><div class="form-group"><label class="form-label">Narration / Remarks *</label><textarea class="form-control" id="mNote" rows="2" required placeholder="Reason for transfer"></textarea></div><div class="form-group"><label class="form-label">Attachment (PDF/Image)</label><input type="file" class="form-control" id="mFile" accept=".pdf,.jpg,.jpeg,.png"></div></div><div class="aptivo-callout" id="preview"></div><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('create')">Cancel</button><button type="submit" class="btn-aptivo-outline" value="Draft">Save Draft</button><button type="submit" class="btn-aptivo-primary" value="Posted">Save &amp; Post</button></div></form></div></div>
+<div class="modal-backdrop" id="reverse"><div class="modal-content" style="max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="reverseTitle"></h3><button type="button" class="modal-close" onclick="closeModal('reverse')">&times;</button></div><form onsubmit="confirmReverse(event)"><div class="form-group"><label class="form-label">Reason for Reversal</label><input type="text" class="form-control" id="mReason" required maxlength="250"></div><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('reverse')">Cancel</button><button type="submit" class="btn-aptivo-primary">Confirm Reversal</button></div></form></div></div>
+<div class="modal-backdrop" id="view"><div class="modal-content" style="max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="viewTitle"></h3><button type="button" class="modal-close" onclick="closeModal('view')">&times;</button></div><table class="aptivo-table"><thead><tr><th>Ledger Account</th><th>Debit (₹)</th><th>Credit (₹)</th></tr></thead><tbody id="lines"></tbody></table><div class="aptivo-callout" id="note"></div></div></div>
+<div class="modal-backdrop" id="guide"><div class="modal-content" style="max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="guideTitle">Contra Voucher Rules</h3><button type="button" class="modal-close" onclick="closeModal('guide')">&times;</button></div><div class="aptivo-callout"><strong>1. Debit Destination / Credit Source:</strong> Moves funds between Bank and Cash accounts without impacting Income or Expenses.<br><br><strong>2. Same Account Blocked:</strong> Source and Destination must differ.<br><br><strong>3. Balance Check:</strong> Posting validates available balance on non-OD/CC accounts.</div></div></div>
+<script>
+const el = id => document.getElementById(id);
+const openModal = id => el(id).classList.add('show');
+const closeModal = id => el(id).classList.remove('show');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => '₹' + Number(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const balances = {'HDFC Bank Current A/c': 493000, 'SBI Savings A/c': 300000, 'Cash in Hand': 13500, 'Petty Cash': 3200};
+const isCash = name => name.includes('Cash');
+const row = (no, date, type, from, to, amount, status, note) => ({no, date, type, from, to, amount, status, note});
+const data = [
+  row('CV-2026-0003', '2026-12-09', 'Bank to Cash', 'HDFC Bank Current A/c', 'Petty Cash', 5000, 'Draft', 'Petty cash top-up'),
+  row('CV-2026-0002', '2026-12-05', 'Cash to Bank', 'Cash in Hand', 'SBI Savings A/c', 8000, 'Posted', 'Cash deposit'),
+  row('CV-2026-0001', '2026-12-01', 'Bank to Bank', 'HDFC Bank Current A/c', 'SBI Savings A/c', 50000, 'Posted', 'Transfer to savings')
+];
+let selected;
+function render() {
+  const q = el('fSearch').value.toLowerCase();
+  const list = data.filter(v => (!el('fFrom').value || v.date >= el('fFrom').value) && (!el('fTo').value || v.date <= el('fTo').value) &&
+    (!el('fType').value || v.type === el('fType').value) && (!el('fStatus').value || v.status === el('fStatus').value) && (v.no + ' ' + v.note).toLowerCase().includes(q));
+  const button = (label, fn, no, cls = 'outline') => `<button class="btn-aptivo-${cls}" style="padding: 4px 10px;" onclick="${fn}('${no}')">${label}</button>`;
+  el('rows').innerHTML = list.map(v => `<tr>
+    <td style="white-space: nowrap;"><a href="javascript:void(0)" onclick="view('${v.no}')">${v.no}</a></td>
+    <td style="white-space: nowrap;">${v.date.split('-').reverse().join('-')}</td><td style="white-space: nowrap;">${v.type}</td>
+    <td style="color: var(--aptivo-danger);">${v.from}</td><td style="color: var(--aptivo-green);">${v.to}</td>
+    <td style="text-align: right; white-space: nowrap;">${money(v.amount)}</td>
+    <td><span class="aptivo-badge ${v.status === 'Posted' ? 'badge-success' : 'badge-engage'}">${v.status}</span></td>
+    <td style="white-space: nowrap;">${button('View', 'view', v.no)} ${v.status === 'Draft' ? button('Post', 'postDraft', v.no, 'primary') : v.status === 'Posted' ? button('Reverse', 'reverse', v.no) : ''}</td></tr>`).join('') || '<tr><td colspan="8">No Contra Vouchers Found</td></tr>';
+  const posted = data.filter(v => v.status === 'Posted');
+  el('kPosted').textContent = posted.length;
+  el('kDraft').textContent = data.filter(v => v.status === 'Draft').length;
+  el('kVolume').textContent = money(posted.reduce((t, v) => t + v.amount, 0));
+  el('kReversed').textContent = data.filter(v => v.status === 'Reversed').length;
+  el('count').textContent = `Showing ${list.length} of ${data.length} entries`;
+}
+function fillAccounts() {
+  const type = el('mType').value;
+  const options = (cash, first) => `<option value="">${first}</option>` + Object.keys(balances).filter(n => isCash(n) === cash)
+    .map(n => `<option value="${n}">${n} (Bal: ${money(balances[n])})</option>`).join('');
+  el('mFrom').innerHTML = options(type === 'Cash to Bank', 'Select source account');
+  el('mTo').innerHTML = options(type === 'Bank to Cash', 'Select destination account');
+  preview();
+}
+function preview() {
+  const from = el('mFrom').value, to = el('mTo').value, amount = Number(el('mAmt').value);
+  el('preview').textContent = from && from === to ? 'Invalid: Transfer From and Transfer To cannot be the same account.'
+    : from && to && amount > 0 ? `Posting preview: Dr ${to} (${money(amount)}) / Cr ${from} (${money(amount)})`
+    : 'Posting logic: Debit the destination account and credit the source account for the same amount.';
+}
+function canPost(from, amount) {
+  if (amount <= balances[from]) return true;
+  alert('Insufficient balance in ' + from);
+  return false;
+}
+const find = no => data.find(v => v.no === no);
+function postDraft(no) { const v = find(no); if (canPost(v.from, v.amount)) { v.status = 'Posted'; render(); } }
+function reverse(no) { selected = find(no); el('reverseTitle').textContent = 'Reverse Contra Voucher (' + no + ')'; el('mReason').value = ''; openModal('reverse'); }
+function confirmReverse(e) { e.preventDefault(); selected.status = 'Reversed'; closeModal('reverse'); render(); }
+function view(no) {
+  const v = find(no);
+  el('viewTitle').textContent = `${v.no} · ${v.status}`;
+  el('lines').innerHTML = `<tr><td>${v.to}</td><td>${money(v.amount)}</td><td>-</td></tr><tr><td>${v.from}</td><td>-</td><td>${money(v.amount)}</td></tr>`;
+  el('note').textContent = 'Narration: ' + v.note;
+  openModal('view');
+}
+function save(e) {
+  e.preventDefault();
+  const from = el('mFrom').value, to = el('mTo').value, amount = Number(el('mAmt').value), status = e.submitter.value;
+  if (from === to || (status === 'Posted' && !canPost(from, amount))) return;
+  data.unshift(row('CV-2026-' + String(data.length + 1).padStart(4, '0'), el('mDate').value, el('mType').value, from, to, amount, status, el('mNote').value));
+  e.target.reset(); fillAccounts(); closeModal('create'); render();
+}
+function resetFilters() { ['fFrom','fTo','fType','fStatus','fSearch'].forEach(i => el(i).value = ''); render(); }
+fillAccounts(); render();
+</script></body></html>
