@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-11",
+    "items": [
+      {"href": "finance-screens/bank-cash-screen.html", "label": "Bank Cash Mockup"},
+      {"href": "finance-screens/credit-note-screen.html", "label": "Credit Note Mockup"}
+    ]
+  },
+  {
     "date": "2026-12-10",
     "items": [
       {"href": "finance-screens/receipt-voucher.html", "label": "Receipt Voucher Mockup"},
