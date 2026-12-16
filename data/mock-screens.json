@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-16",
+    "items": [
+      {"href": "finance-screens/journal-voucher-screen.html", "label": "journal-voucher Creation Mockup"}
+    ]
+  },
+  {
     "date": "2026-12-11",
     "items": [
       {"href": "finance-screens/bank-reconciliation-screen.html", "label": "Reconciliation Mockup"},
