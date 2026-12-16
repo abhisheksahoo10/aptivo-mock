@@ -2,9 +2,9 @@
   {
     "date": "2026-12-16",
     "items": [
-      {"href": "community/Community_Rules_Client_Guide.pdf", "label": "Community Rules Client Guide"},
-      {"href": "society/Helpdesk.pdf", "label": "Helpdesk & Ticket SLA Technical Specification"},
-      {"href": "society/helpdesk-guide.pdf", "label": "Helpdesk & Ticket Management Client Guide"},
+      {"href": "community/Community_Rules_Client_Guide.pdf", "label": "Community Rules Guide"},
+      {"href": "society/Helpdesk.pdf", "label": "Helpdesk Technical Specification"},
+      {"href": "society/helpdesk-guide.pdf", "label": "Helpdesk Management Guide"},
       {"href": "Finance/General_Ledger_Specification.pdf", "label": "General Ledger Developer Specification"},
       {"href": "Finance/General_Ledger_Feature_Guide.pdf", "label": "General Ledger Feature Guide"}
     ]
