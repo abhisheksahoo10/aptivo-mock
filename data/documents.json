@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-16",
+    "items": [
+      {"href": "community/Community_Rules_Client_Guide.pdf", "label": "Community Rules Client Guide"},
+      {"href": "Finance/General_Ledger_Specification.pdf", "label": "General Ledger Developer Specification"},
+      {"href": "Finance/General_Ledger_Feature_Guide.pdf", "label": "General Ledger Feature Guide"}
+    ]
+  },
+  {
     "date": "2026-12-04",
     "items": [
       {"href": "community/Community_Rules_Penalty_Matrix_Spec.pdf", "label": "Community Rules Specification Updated"}
