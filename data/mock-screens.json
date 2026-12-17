@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-17",
+    "items": [
+      {"href": "finance-screens/purchase-requests-screen.html", "label": "Purchase Requests"},
+      {"href": "finance-screens/purchase-setup-approvals-screen.html", "label": "Purchase Setup - Approval"},
+      {"href": "finance-screens/purchase-setup-screen.html", "label": "Purchase Setup - Budget"}
+    ]
+  },
+  {
     "date": "2026-12-16",
     "items": [
       {"href": "finance-screens/journal-voucher-screen.html", "label": "journal-voucher Creation Mockup"}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Requests</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Aptivo Brand Guidelines - CSS Variables & Base Styles
+           ========================================================================== */
+        :root {
+            --aptivo-primary-blue: #2B72CE;
+            --aptivo-dark-blue: #0F1B35;
+            --aptivo-green: #4CB944;
+            --aptivo-slate: #5B7B9E;
+            --aptivo-mist: #F4F7F9;
+            --aptivo-white: #FFFFFF;
+            --aptivo-surface: #FFFFFF;
+            --aptivo-text-main: #1C2434;
+            --aptivo-text-muted: #64748B;
+            --aptivo-border: #E2E8F0;
+            --aptivo-danger: #DC2626;
+            --aptivo-warning: #D97706;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 27, 53, 0.06);
+            --shadow-md: 0 8px 20px -6px rgba(15, 27, 53, 0.12);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--aptivo-mist);
+            font-family: var(--font-body);
+            color: var(--aptivo-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-sidebar {
+            background-color: var(--aptivo-dark-blue);
+            color: var(--aptivo-white);
+            width: 260px;
+            height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+        .dashboard-sidebar h2 {
+            color: var(--aptivo-white);
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            font-family: var(--font-headings);
+        }
+        .dashboard-sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dashboard-sidebar nav li {
+            margin-bottom: 12px;
+        }
+        .dashboard-sidebar nav a {
+            color: #A0AEC0;
+            font-weight: 500;
+            display: block;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .dashboard-sidebar nav a:hover,
+        .dashboard-sidebar nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--aptivo-white);
+        }
+        .dashboard-main {
+            margin-left: 260px;
+            padding: 40px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Components */
+        .aptivo-page { max-width: 1440px; margin: 0 auto; }
+        .aptivo-header {
+            background: linear-gradient(135deg, var(--aptivo-dark-blue) 0%, #192E59 60%, var(--aptivo-primary-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            color: var(--aptivo-white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .aptivo-header-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aptivo-white) !important;
+            margin: 0 0 4px;
+        }
+        .aptivo-header-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .aptivo-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aptivo-green); display: inline-block; }
+        
+        .aptivo-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .aptivo-kpi-card {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--aptivo-primary-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .aptivo-kpi-card.accent-green { border-top-color: var(--aptivo-green); }
+        .aptivo-kpi-card.accent-blue  { border-top-color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-card.accent-slate { border-top-color: var(--aptivo-slate); }
+        .aptivo-kpi-card.accent-navy  { border-top-color: var(--aptivo-dark-blue); }
+        .aptivo-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .aptivo-kpi-label { font-family: var(--font-headings); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--aptivo-text-muted); }
+        .aptivo-kpi-value { font-family: var(--font-headings); font-size: 1.48rem; font-weight: 800; color: var(--aptivo-dark-blue); line-height: 1.15; margin-bottom: 8px; }
+        .aptivo-kpi-meta { font-size: 0.77rem; color: var(--aptivo-text-muted); }
+
+        .aptivo-panel {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .aptivo-panel-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--aptivo-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .aptivo-panel-title { font-family: var(--font-headings); font-size: 0.95rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .aptivo-panel-sub { font-size: 0.75rem; color: var(--aptivo-text-muted); margin-top: 2px; }
+        .aptivo-panel-body { padding: 0; }
+
+        .aptivo-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .aptivo-table th { font-family: var(--font-headings); font-size: 0.7rem; text-transform: uppercase; color: var(--aptivo-text-muted); background: var(--aptivo-mist); border-bottom: 1px solid var(--aptivo-border); padding: 12px 14px; font-weight: 700; text-align: left; }
+        .aptivo-table td { padding: 12px 14px; font-size: 0.82rem; color: var(--aptivo-text-main); border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+        .aptivo-table tbody tr:last-child td { border-bottom: 0; }
+        
+        .aptivo-btn, .btn-aptivo-primary, .btn-aptivo-outline {
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn-aptivo-primary { background-color: var(--aptivo-primary-blue); color: var(--aptivo-white); }
+        .btn-aptivo-primary:hover { background-color: #1C5EAF; }
+        .btn-aptivo-outline { background-color: var(--aptivo-white); border-color: var(--aptivo-border); color: var(--aptivo-dark-blue); }
+        .btn-aptivo-outline:hover { border-color: var(--aptivo-primary-blue); color: var(--aptivo-primary-blue); background-color: rgba(43, 114, 206, 0.04); }
+
+        .aptivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; font-family: var(--font-headings); }
+        .badge-success { background-color: rgba(76, 185, 68, 0.13); color: #2B8A25; }
+        .badge-connect { background-color: rgba(43, 114, 206, 0.11); color: var(--aptivo-primary-blue); }
+        .badge-warn { background-color: rgba(217, 119, 6, 0.12); color: #B45309; }
+
+        /* Modal */
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,27,53,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-backdrop.show { display: flex; }
+        .modal-content { background: var(--aptivo-white); border-radius: var(--radius-lg); max-width: 600px; width: 100%; padding: 24px; box-shadow: var(--shadow-md); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-family: var(--font-headings); font-size: 1.1rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--aptivo-text-muted); }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--aptivo-text-muted); margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--aptivo-border); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.85rem; color: var(--aptivo-text-main); box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: var(--aptivo-primary-blue); box-shadow: 0 0 0 2px rgba(43,114,206,0.1); }
+        
+        .aptivo-callout { font-size: 0.8rem; color: var(--aptivo-slate); background: var(--aptivo-mist); border-left: 3px solid var(--aptivo-primary-blue); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="dashboard-sidebar">
+        <h2>Aptivo</h2>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Chart of Accounts</a></li>
+                <li><a href="#">Billing</a></li>
+                <li><a href="#" class="active">Expenses / Payables</a></li>
+                <li><a href="#">Bank &amp; Cash</a></li>
+                <li><a href="#">Funds & Reserves</a></li>
+                <li><a href="#">Fixed Deposits</a></li>
+                <li>
+                    <a href="#">Vouchers</a>
+                    <ul style="list-style: none; padding-left: 12px; margin-top: 8px;">
+                        <li style="margin-bottom: 4px;"><a href="receipt-voucher.html" style="padding: 8px 12px; display: block;">Receipt Voucher</a></li>
+<li style="margin-bottom: 4px;"><a href="payment-voucher-screen.html" style="padding: 8px 12px; display: block;">Payment Voucher</a></li>
+                        <li style="margin-bottom: 4px;"><a href="credit-note.html" style="padding: 8px 12px; display: block;">Credit Note</a></li>
+                        <li><a href="debit-note.html" style="padding: 8px 12px; display: block;">Debit Note</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main"><div class="aptivo-page aptivo-theme"><div class="aptivo-header"><div><h1 class="aptivo-header-title">Purchase Requests (PR)</h1><p class="aptivo-header-sub"><span class="aptivo-status-dot"></span> Create requests, track sequential approvals, and convert approved PRs to Purchase Orders.</p></div><div style="display: flex; gap: 8px;"><button class="btn-aptivo-outline" onclick="alert('Opens Purchase Setup')">Setup</button><button class="btn-aptivo-primary" onclick="openForm()">+ New Purchase Request</button></div></div><div class="aptivo-kpi-grid"><div class="aptivo-kpi-card accent-navy"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Pending Approval</span></div><div class="aptivo-kpi-value" id="kPending"></div><div class="aptivo-kpi-meta">Awaiting sequential L1/L2 sign-off</div></div><div class="aptivo-kpi-card accent-green"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Approved (Ready)</span></div><div class="aptivo-kpi-value" id="kApproved"></div><div class="aptivo-kpi-meta">Ready to convert to Purchase Order</div></div><div class="aptivo-kpi-card accent-blue"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Purchase Orders</span></div><div class="aptivo-kpi-value" id="kPo"></div><div class="aptivo-kpi-meta">Active orders issued to vendors</div></div><div class="aptivo-kpi-card accent-slate"><div class="aptivo-kpi-top"><span class="aptivo-kpi-label">Receipts (GR/SR)</span></div><div class="aptivo-kpi-value" id="kGr"></div><div class="aptivo-kpi-meta">Goods &amp; service receipts logged</div></div></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 14px 18px;"><div style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end;"><div class="form-group" ><label class="form-label">Search</label><input type="text" class="form-control" id="fSearch" placeholder="PR #, title, vendor..."></div><div class="form-group" ><label class="form-label">Status</label><select class="form-control" id="fStatus" ><option value="">All Statuses</option><option value="draft">Draft</option><option value="pending_approval">Pending Approval</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="converted_to_po">PO Created</option></select></div><div class="form-group" style="display: flex; gap: 8px;"><button class="btn-aptivo-primary" onclick="render()">Filter</button><button class="btn-aptivo-outline" onclick="resetFilters()">Reset</button></div></div></div><div class="aptivo-panel"><div class="aptivo-panel-body" style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>PR #</th><th>Date</th><th>Title &amp; Expense Head</th><th>Preferred Vendor</th><th>Est. Amount (₹)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="aptivo-kpi-meta" id="count" style="margin-top: 16px;"></div></div></main>
+<div class="modal-backdrop" id="form"><div class="modal-content" style="max-width: 1000px; max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="formTitle">New Purchase Request</h3><button type="button" class="modal-close" onclick="closeModal('form')">&times;</button></div><form onsubmit="save(event)" oninput="recalc()"><div style="display: grid; grid-template-columns: 5fr 2fr 5fr; column-gap: 14px;"><div class="form-group" ><label class="form-label">Title *</label><input type="text" class="form-control" id="pTitle" required placeholder="e.g., Lobby CCTV Upgrade"></div><div class="form-group" ><label class="form-label">Request Date *</label><input type="date" class="form-control" id="pDate" value="2026-12-11" required></div><div class="form-group" ><label class="form-label">Expense Head (Budget Link) *</label><select class="form-control" id="pHead" required onchange="hint()"></select><div class="aptivo-panel-sub" id="pHint"></div></div></div><div style="display: grid; grid-template-columns: 4fr 5fr 3fr; column-gap: 14px;"><div class="form-group" ><label class="form-label">Preferred Vendor (Optional)</label><select class="form-control" id="pVendor" ></select></div><div class="form-group" ><label class="form-label">Description / Justification</label><input type="text" class="form-control" id="pDesc" placeholder="Brief purpose or scope"></div><div class="form-group" ><label class="form-label">Attachment</label><input type="file" class="form-control" id="pFile" accept=".pdf,.jpg,.jpeg,.png"></div></div><div style="display: flex; justify-content: space-between; align-items: center;"><strong>Requested Items</strong><button type="button" class="btn-aptivo-outline" style="padding: 2px 10px;" onclick="addItem()">+ Add Item</button></div><div style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Est. Cost</th><th>Amount</th><th></th></tr></thead><tbody id="items"></tbody></table></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px;"><div class="aptivo-callout" style="margin: 0;" id="flow"></div><strong>Estimated Total: ₹<span id="pTotal">0.00</span></strong></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('form')">Cancel</button><div style="display: flex; gap: 8px;"><button type="submit" class="btn-aptivo-outline" value="draft">Save as Draft</button><button type="submit" class="btn-aptivo-primary" value="submit">Submit for Approval</button></div></div></form></div></div>
+<div class="modal-backdrop" id="view"><div class="modal-content" style="max-width: 800px; max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="viewTitle"></h3><button type="button" class="modal-close" onclick="closeModal('view')">&times;</button></div><div id="viewBody"></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px;"><div id="viewLeft" style="display: flex; gap: 8px;"></div><button class="btn-aptivo-outline" onclick="closeModal('view')">Close</button></div></div></div>
+<script>
+const el = id => document.getElementById(id);
+const openModal = id => el(id).classList.add('show');
+const closeModal = id => el(id).classList.remove('show');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => Number(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const day = d => d.split('-').reverse().join('-');
+const labels = {draft: 'Draft', pending_approval: 'Pending Approval', approved: 'Approved', rejected: 'Rejected', converted_to_po: 'PO Created'};
+const badges = {approved: 'badge-success', pending_approval: 'badge-engage', rejected: 'badge-engage', converted_to_po: 'badge-connect', draft: 'badge-engage'};
+const heads = {'Repairs & Maintenance': 600000 - 325000, 'Security Services': 480000 - 240000, 'Electricity Charges': 0};
+const budgetInfo = {'Repairs & Maintenance': 600000, 'Security Services': 480000, 'Electricity Charges': 300000};
+const vendors = ['ABC Traders', 'SecureGuard Services', 'Global Solutions'];
+const approvers = [{name: 'L1 Approver', who: 'Vikram Shah'}, {name: 'L2 Approver', who: 'Sunita Rao'}];
+const item = (description, hsn, qty, price) => ({description, hsn, qty, price});
+const total = r => r.items.reduce((t, i) => t + i.qty * i.price, 0);
+const data = [
+  {no: 'PR-2026-0004', date: '2026-12-09', title: 'Lobby CCTV Upgrade', head: 'Repairs & Maintenance', vendor: 'ABC Traders', desc: 'Replace 6 faulty cameras', status: 'draft', level: 0, steps: [], items: [item('Dome camera 4MP', '8525', 6, 4500), item('Installation', '9954', 1, 8000)]},
+  {no: 'PR-2026-0003', date: '2026-12-06', title: 'Guard uniforms', head: 'Security Services', vendor: 'SecureGuard Services', desc: '', status: 'pending_approval', level: 1, steps: [], items: [item('Uniform set', '6203', 10, 1800)]},
+  {no: 'PR-2026-0002', date: '2026-12-02', title: 'Clubhouse AC servicing', head: 'Repairs & Maintenance', vendor: 'Global Solutions', desc: 'Annual maintenance', status: 'approved', level: 2, steps: [{status: 'approved', comments: 'Within budget'}, {status: 'approved', comments: ''}], items: [item('AC service visit', '9987', 4, 1500)]},
+  {no: 'PR-2026-0001', date: '2026-11-20', title: 'Garden tools', head: 'Repairs & Maintenance', vendor: '', desc: '', status: 'rejected', level: 1, steps: [{status: 'rejected', comments: 'Defer to next quarter'}], items: [item('Lawn mower', '8433', 1, 22000)]}
+];
+let current = null, editing = null;
+function render() {
+  const q = el('fSearch').value.toLowerCase(), st = el('fStatus').value;
+  const list = data.filter(r => (!st || r.status === st) && [r.no, r.title, r.vendor].join(' ').toLowerCase().includes(q));
+  el('rows').innerHTML = list.map(r => `<tr><td style="white-space: nowrap;"><a href="javascript:void(0)" onclick="view('${r.no}')"><strong>${r.no}</strong></a></td>
+    <td style="white-space: nowrap;">${day(r.date)}</td><td>${esc(r.title)}<div class="aptivo-panel-sub">${esc(r.head)}</div></td><td>${esc(r.vendor) || '-'}</td>
+    <td style="text-align: right;"><strong>₹${money(total(r))}</strong></td>
+    <td><span class="aptivo-badge ${badges[r.status]}">${labels[r.status]}</span>${r.status === 'pending_approval' ? ` <small>L${r.level}</small>` : ''}</td>
+    <td style="white-space: nowrap;"><button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="view('${r.no}')">View</button>
+    ${r.status === 'approved' ? `<button class="btn-aptivo-primary" style="padding: 4px 10px;" onclick="createPo('${r.no}')">Create PO</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7">No purchase requests found.</td></tr>';
+  const n = s => data.filter(r => r.status === s).length;
+  el('kPending').textContent = n('pending_approval'); el('kApproved').textContent = n('approved'); el('kPo').textContent = n('converted_to_po'); el('kGr').textContent = 0;
+  el('count').textContent = `Showing ${list.length} of ${data.length} entries`;
+}
+function resetFilters() { el('fSearch').value = el('fStatus').value = ''; render(); }
+const find = no => data.find(r => r.no === no);
+function createPo(no) { find(no).status = 'converted_to_po'; closeModal('view'); render(); alert('Opens Purchase Orders for ' + no + ' (mock)'); }
+function view(no) {
+  const r = find(no); current = r;
+  el('viewTitle').textContent = `${r.no} — ${r.title}`;
+  const flow = approvers.map((a, i) => { const s = r.steps[i], st = s ? s.status : 'pending';
+    return `<div style="display: flex; justify-content: space-between; padding: 6px 0;"><div><strong>L${i + 1}: ${a.name}</strong> (${a.who})${s && s.comments ? `<div class="aptivo-panel-sub">${esc(s.comments)}</div>` : ''}</div><span class="aptivo-badge ${st === 'approved' ? 'badge-success' : 'badge-engage'}">${st.toUpperCase()}</span></div>`; }).join('');
+  const bud = budgetInfo[r.head], avail = heads[r.head];
+  const canAct = r.status === 'pending_approval';
+  el('viewBody').innerHTML = `<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;">
+      <div><div class="aptivo-panel-sub">Expense Head</div><strong>${esc(r.head)}</strong></div><div><div class="aptivo-panel-sub">Preferred Vendor</div><strong>${esc(r.vendor) || '-'}</strong></div>
+      <div><div class="aptivo-panel-sub">Date / Status</div><strong>${day(r.date)} (${labels[r.status]})</strong></div></div>
+    ${r.desc ? `<div class="aptivo-callout">${esc(r.desc)}</div>` : ''}
+    <table class="aptivo-table"><thead><tr><th>#</th><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Est. Cost</th><th>Total</th></tr></thead><tbody>${r.items.map((i, n) => `<tr><td>${n + 1}</td><td>${esc(i.description)}</td><td>${esc(i.hsn) || '-'}</td><td>${i.qty.toFixed(2)}</td><td>₹${money(i.price)}</td><td><strong>₹${money(i.qty * i.price)}</strong></td></tr>`).join('')}
+    <tr><td colspan="5" style="text-align: right;"><strong>Estimated Total</strong></td><td><strong>₹${money(total(r))}</strong></td></tr></tbody></table>
+    <div class="aptivo-callout"><strong>Budget (2026-27):</strong> Allocated ₹${money(bud)} | Available <strong style="color: var(--aptivo-${avail >= total(r) ? 'green' : 'danger'});">₹${money(avail)}</strong></div>
+    <strong>Approval History</strong>${flow}
+    ${canAct ? `<div class="aptivo-callout"><strong>Action Required (${approvers[r.level - 1].name})</strong><textarea class="form-control" id="comment" rows="2" placeholder="Comments (required if rejecting)..."></textarea>
+      ${'<div style="display: flex; gap: 8px; margin-top: 8px;"><button class="btn-aptivo-primary" onclick="decide(true)">Approve</button><button class="btn-aptivo-outline" style="color: var(--aptivo-danger);" onclick="decide(false)">Reject</button></div>'}</div>` : ''}`;
+  el('viewLeft').innerHTML = (r.status === 'draft' ? '<button class="btn-aptivo-outline" onclick="openForm(current)">Edit</button><button class="btn-aptivo-primary" onclick="submitPr()">Submit</button>' : '') +
+    (r.status === 'approved' ? `<button class="btn-aptivo-primary" onclick="createPo('${r.no}')">+ Create PO</button>` : '');
+  openModal('view');
+}
+function submitPr() { current.status = 'pending_approval'; current.level = 1; current.steps = []; view(current.no); render(); }
+function decide(ok) {
+  const comment = el('comment').value.trim();
+  if (!ok && !comment) return alert('Comments are required when rejecting.');
+  current.steps[current.level - 1] = {status: ok ? 'approved' : 'rejected', comments: comment};
+  if (!ok) current.status = 'rejected'; else if (current.level === approvers.length) current.status = 'approved'; else current.level++;
+  view(current.no); render();
+}
+// ---- create / edit form ----
+function openForm(r) {
+  editing = r || null;
+  el('pHead').innerHTML = '<option value="">-- Select Expense Account --</option>' + Object.keys(budgetInfo).map(h => `<option>${h}</option>`).join('');
+  el('pVendor').innerHTML = '<option value="">-- Any / Select Later in PO --</option>' + vendors.map(v => `<option>${v}</option>`).join('');
+  el('pTitle').value = r ? r.title : ''; el('pDate').value = r ? r.date : '2026-12-11'; el('pHead').value = r ? r.head : ''; el('pVendor').value = r ? r.vendor : ''; el('pDesc').value = r ? r.desc : '';
+  el('items').innerHTML = ''; (r ? r.items : [item('', '', 1, 0)]).forEach(addItem);
+  el('formTitle').textContent = r ? 'Edit ' + r.no : 'New Purchase Request (PR-2026-' + String(data.length + 1).padStart(4, '0') + ')';
+  el('flow').innerHTML = '<strong>Approval Flow (Set by President):</strong> ' + approvers.map((a, i) => `L${i + 1}: ${a.who}`).join(' → ');
+  hint(); recalc(); closeModal('view'); openModal('form');
+}
+function addItem(i = item('', '', 1, 0)) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input class="form-control" required value="${esc(i.description)}"></td><td><input class="form-control" value="${esc(i.hsn)}"></td>
+    <td><input type="number" class="form-control" step="0.01" min="0.01" value="${i.qty}"></td><td><input type="number" class="form-control" step="0.01" min="0" value="${i.price}"></td>
+    <td class="amt" style="text-align: right;">0.00</td><td><button type="button" class="btn-aptivo-outline" style="padding: 2px 8px;" onclick="this.closest('tr').remove(); recalc()">&times;</button></td>`;
+  el('items').appendChild(tr); recalc();
+}
+const readItems = () => Array.from(el('items').rows).map(tr => { const x = tr.querySelectorAll('input'); return item(x[0].value, x[1].value, Number(x[2].value) || 0, Number(x[3].value) || 0); });
+function recalc() {
+  const rows = Array.from(el('items').rows); let sum = 0;
+  readItems().forEach((i, n) => { rows[n].querySelector('.amt').textContent = money(i.qty * i.price); sum += i.qty * i.price; });
+  el('pTotal').textContent = money(sum);
+}
+function hint() {
+  const h = el('pHead').value;
+  el('pHint').textContent = h ? (heads[h] > 0 ? `FY 2026-27 Available: ₹${money(heads[h])} (Allocated: ₹${money(budgetInfo[h])})` : `FY 2026-27 Available: ₹0.00 (Allocated: ₹${money(budgetInfo[h])})`) : 'No budget cap configured for this expense head.';
+}
+function save(e) {
+  e.preventDefault();
+  const status = e.submitter.value === 'submit' ? 'pending_approval' : 'draft';
+  const r = editing || {no: 'PR-2026-' + String(data.length + 1).padStart(4, '0'), steps: []};
+  Object.assign(r, {date: el('pDate').value, title: el('pTitle').value, head: el('pHead').value, vendor: el('pVendor').value, desc: el('pDesc').value, status, level: status === 'draft' ? 0 : 1, items: readItems()});
+  if (!editing) data.unshift(r);
+  closeModal('form'); render();
+}
+render();
+</script></body></html>
