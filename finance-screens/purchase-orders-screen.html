@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Aptivo Brand Guidelines - CSS Variables & Base Styles
+           ========================================================================== */
+        :root {
+            --aptivo-primary-blue: #2B72CE;
+            --aptivo-dark-blue: #0F1B35;
+            --aptivo-green: #4CB944;
+            --aptivo-slate: #5B7B9E;
+            --aptivo-mist: #F4F7F9;
+            --aptivo-white: #FFFFFF;
+            --aptivo-surface: #FFFFFF;
+            --aptivo-text-main: #1C2434;
+            --aptivo-text-muted: #64748B;
+            --aptivo-border: #E2E8F0;
+            --aptivo-danger: #DC2626;
+            --aptivo-warning: #D97706;
+            --font-headings: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 27, 53, 0.06);
+            --shadow-md: 0 8px 20px -6px rgba(15, 27, 53, 0.12);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--aptivo-mist);
+            font-family: var(--font-body);
+            color: var(--aptivo-text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-sidebar {
+            background-color: var(--aptivo-dark-blue);
+            color: var(--aptivo-white);
+            width: 260px;
+            height: 100vh;
+            padding: 24px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+        .dashboard-sidebar h2 {
+            color: var(--aptivo-white);
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            font-family: var(--font-headings);
+        }
+        .dashboard-sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .dashboard-sidebar nav li {
+            margin-bottom: 12px;
+        }
+        .dashboard-sidebar nav a {
+            color: #A0AEC0;
+            font-weight: 500;
+            display: block;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .dashboard-sidebar nav a:hover,
+        .dashboard-sidebar nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--aptivo-white);
+        }
+        .dashboard-main {
+            margin-left: 260px;
+            padding: 40px;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Components */
+        .aptivo-page { max-width: 1440px; margin: 0 auto; }
+        .aptivo-header {
+            background: linear-gradient(135deg, var(--aptivo-dark-blue) 0%, #192E59 60%, var(--aptivo-primary-blue) 100%);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            color: var(--aptivo-white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .aptivo-header-title {
+            font-family: var(--font-headings);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--aptivo-white) !important;
+            margin: 0 0 4px;
+        }
+        .aptivo-header-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .aptivo-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aptivo-green); display: inline-block; }
+        
+        .aptivo-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .aptivo-kpi-card {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 3px solid var(--aptivo-primary-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .aptivo-kpi-card.accent-green { border-top-color: var(--aptivo-green); }
+        .aptivo-kpi-card.accent-blue  { border-top-color: var(--aptivo-primary-blue); }
+        .aptivo-kpi-card.accent-slate { border-top-color: var(--aptivo-slate); }
+        .aptivo-kpi-card.accent-navy  { border-top-color: var(--aptivo-dark-blue); }
+        .aptivo-kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .aptivo-kpi-label { font-family: var(--font-headings); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--aptivo-text-muted); }
+        .aptivo-kpi-value { font-family: var(--font-headings); font-size: 1.48rem; font-weight: 800; color: var(--aptivo-dark-blue); line-height: 1.15; margin-bottom: 8px; }
+        .aptivo-kpi-meta { font-size: 0.77rem; color: var(--aptivo-text-muted); }
+
+        .aptivo-panel {
+            background: var(--aptivo-white);
+            border: 1px solid var(--aptivo-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .aptivo-panel-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--aptivo-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .aptivo-panel-title { font-family: var(--font-headings); font-size: 0.95rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .aptivo-panel-sub { font-size: 0.75rem; color: var(--aptivo-text-muted); margin-top: 2px; }
+        .aptivo-panel-body { padding: 0; }
+
+        .aptivo-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .aptivo-table th { font-family: var(--font-headings); font-size: 0.7rem; text-transform: uppercase; color: var(--aptivo-text-muted); background: var(--aptivo-mist); border-bottom: 1px solid var(--aptivo-border); padding: 12px 14px; font-weight: 700; text-align: left; }
+        .aptivo-table td { padding: 12px 14px; font-size: 0.82rem; color: var(--aptivo-text-main); border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+        .aptivo-table tbody tr:last-child td { border-bottom: 0; }
+        
+        .aptivo-btn, .btn-aptivo-primary, .btn-aptivo-outline {
+            font-family: var(--font-body);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            text-decoration: none;
+        }
+        .btn-aptivo-primary { background-color: var(--aptivo-primary-blue); color: var(--aptivo-white); }
+        .btn-aptivo-primary:hover { background-color: #1C5EAF; }
+        .btn-aptivo-outline { background-color: var(--aptivo-white); border-color: var(--aptivo-border); color: var(--aptivo-dark-blue); }
+        .btn-aptivo-outline:hover { border-color: var(--aptivo-primary-blue); color: var(--aptivo-primary-blue); background-color: rgba(43, 114, 206, 0.04); }
+
+        .aptivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; font-family: var(--font-headings); }
+        .badge-success { background-color: rgba(76, 185, 68, 0.13); color: #2B8A25; }
+        .badge-connect { background-color: rgba(43, 114, 206, 0.11); color: var(--aptivo-primary-blue); }
+        .badge-warn { background-color: rgba(217, 119, 6, 0.12); color: #B45309; }
+
+        /* Modal */
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,27,53,0.6); z-index: 1000; align-items: center; justify-content: center; }
+        .modal-backdrop.show { display: flex; }
+        .modal-content { background: var(--aptivo-white); border-radius: var(--radius-lg); max-width: 600px; width: 100%; padding: 24px; box-shadow: var(--shadow-md); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-title { font-family: var(--font-headings); font-size: 1.1rem; font-weight: 700; color: var(--aptivo-dark-blue); margin: 0; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--aptivo-text-muted); }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--aptivo-text-muted); margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--aptivo-border); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 0.85rem; color: var(--aptivo-text-main); box-sizing: border-box; }
+        .form-control:focus { outline: none; border-color: var(--aptivo-primary-blue); box-shadow: 0 0 0 2px rgba(43,114,206,0.1); }
+        
+        .aptivo-callout { font-size: 0.8rem; color: var(--aptivo-slate); background: var(--aptivo-mist); border-left: 3px solid var(--aptivo-primary-blue); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="dashboard-sidebar">
+        <h2>Aptivo</h2>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Chart of Accounts</a></li>
+                <li><a href="#">Billing</a></li>
+                <li><a href="#" class="active">Expenses / Payables</a></li>
+                <li><a href="#">Bank &amp; Cash</a></li>
+                <li><a href="#">Funds & Reserves</a></li>
+                <li><a href="#">Fixed Deposits</a></li>
+                <li>
+                    <a href="#">Vouchers</a>
+                    <ul style="list-style: none; padding-left: 12px; margin-top: 8px;">
+                        <li style="margin-bottom: 4px;"><a href="receipt-voucher.html" style="padding: 8px 12px; display: block;">Receipt Voucher</a></li>
+<li style="margin-bottom: 4px;"><a href="payment-voucher-screen.html" style="padding: 8px 12px; display: block;">Payment Voucher</a></li>
+                        <li style="margin-bottom: 4px;"><a href="credit-note.html" style="padding: 8px 12px; display: block;">Credit Note</a></li>
+                        <li><a href="debit-note.html" style="padding: 8px 12px; display: block;">Debit Note</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="dashboard-main"><div class="aptivo-page aptivo-theme"><div class="aptivo-header"><div><h1 class="aptivo-header-title">Purchase Orders (PO)</h1><p class="aptivo-header-sub"><span class="aptivo-status-dot"></span> Issue vendor orders, print POs, record receipts, and generate Vendor Bills.</p></div><div style="display: flex; gap: 8px;"><button class="btn-aptivo-outline" onclick="alert('Opens Purchase Requests')">Purchase Requests</button><button class="btn-aptivo-primary" onclick="openPo()">+ New Purchase Order</button></div></div><div class="aptivo-panel" style="margin-bottom: 20px; padding: 14px 18px;"><div style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end;"><div class="form-group"><label class="form-label">Search</label><input type="text" class="form-control" id="fSearch" placeholder="PO # or vendor..."></div><div class="form-group"><label class="form-label">Status</label><select class="form-control" id="fStatus" ><option value="">All Statuses</option><option value="issued">Issued</option><option value="partially_received">Partially Received</option><option value="received">Received</option><option value="billed">Invoiced</option><option value="cancelled">Cancelled</option></select></div><div class="form-group" style="display: flex; gap: 8px;"><button class="btn-aptivo-primary" onclick="render()">Filter</button><button class="btn-aptivo-outline" onclick="el('fSearch').value = el('fStatus').value = ''; render()">Reset</button></div></div></div><div class="aptivo-panel"><div class="aptivo-panel-body" style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>PO #</th><th>Date</th><th>Vendor</th><th>PR Ref</th><th>Total (₹)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="aptivo-kpi-meta" id="count" style="margin-top: 16px;"></div></div></main>
+<div class="modal-backdrop" id="po"><div class="modal-content" style="max-width: 1000px; max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="poTitle">Create Purchase Order</h3><button type="button" class="modal-close" onclick="closeModal('po')">&times;</button></div><form onsubmit="savePo(event)" oninput="recalcPo()"><div style="display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px;"><div class="form-group"><label class="form-label">Order No</label><input type="text" class="form-control" id="oNo" readonly style="background: var(--aptivo-mist);"></div><div class="form-group"><label class="form-label">Created Date *</label><input type="date" class="form-control" id="oDate" value="2026-12-11" required></div><div class="form-group"><label class="form-label">Approved PR (Optional)</label><select class="form-control" id="oPr" onchange="seedFromPr()"></select></div><div class="form-group"><label class="form-label">Expected Delivery</label><input type="date" class="form-control" id="oDelivery" ></div></div><div style="display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 14px;"><div class="form-group"><label class="form-label">Vendor *</label><select class="form-control" id="oVendor" required></select></div><div class="form-group"><label class="form-label">Expense Head *</label><select class="form-control" id="oHead" required></select></div></div><div style="display: flex; justify-content: space-between; align-items: center;"><strong>Order Items</strong><button type="button" class="btn-aptivo-outline" style="padding: 2px 10px;" onclick="addPoItem()">+ Add Item</button></div><div style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Cost (₹)</th><th>GST (%)</th><th>Amount (₹)</th><th></th></tr></thead><tbody id="oItems"></tbody></table></div><div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 12px;"><div class="form-group"><label class="form-label">Delivery Terms</label><textarea class="form-control" id="oDelTerms" rows="2" placeholder="Delivery location / schedule..."></textarea></div><div class="form-group"><label class="form-label">Payment Terms</label><textarea class="form-control" id="oPayTerms" rows="2" placeholder="e.g., 50% on delivery, 50% within 15 days"></textarea></div><div class="aptivo-callout" style="margin: 0;"><div style="display: flex; justify-content: space-between;"><span>Subtotal:</span><strong>₹<span id="oSub">0.00</span></strong></div><div style="display: flex; justify-content: space-between;"><span>SGST/CGST:</span><strong>₹<span id="oTax">0.00</span></strong></div><div style="display: flex; justify-content: space-between;"><span>Grand Total:</span><strong>₹<span id="oGrand">0.00</span></strong></div></div></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('po')">Cancel</button><button type="submit" class="btn-aptivo-primary">Save &amp; Issue PO</button></div></form></div></div>
+<div class="modal-backdrop" id="view"><div class="modal-content" style="max-width: 900px; max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="viewTitle"></h3><button type="button" class="modal-close" onclick="closeModal('view')">&times;</button></div><div id="viewBody"></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 16px;"><div id="viewLeft" style="display: flex; flex-wrap: wrap; gap: 8px;"></div><button class="btn-aptivo-outline" onclick="closeModal('view')">Close</button></div></div></div>
+<div class="modal-backdrop" id="invoice"><div class="modal-content" style="max-width: 1000px; max-height: 92vh; overflow-y: auto;"><div class="modal-header"><h3 class="modal-title" id="invoiceTitle">Create Vendor Invoice</h3><button type="button" class="modal-close" onclick="closeModal('invoice')">&times;</button></div><form onsubmit="saveInvoice(event)" oninput="recalcInv()"><div style="display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 14px;"><div class="form-group"><label class="form-label">Vendor</label><input type="text" class="form-control" id="iVendor" readonly style="background: var(--aptivo-mist);"></div><div class="form-group"><label class="form-label">Invoice No *</label><input type="text" class="form-control" id="iNo" required placeholder="e.g., INV-2026-101"></div><div class="form-group"><label class="form-label">Post Date *</label><input type="date" class="form-control" id="iDate" value="2026-12-11" required></div><div class="form-group"><label class="form-label">Due Date</label><input type="date" class="form-control" id="iDue" value="2026-12-26"></div></div><div style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Cost</th><th>GST %</th><th>Amount</th></tr></thead><tbody id="iLines"></tbody></table></div><div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 12px;"><div class="form-group"><label class="form-label">TDS Deducted (₹)</label><input type="number" class="form-control" id="iTds" step="0.01" min="0" value="0.00"></div><div class="form-group"><label class="form-label">Attach Scanned Invoice *</label><input type="file" class="form-control" id="iFile" accept=".pdf,.jpg,.jpeg,.png" required></div><div class="aptivo-callout" style="margin: 0;"><div style="display: flex; justify-content: space-between;"><span>Subtotal:</span><strong>₹<span id="iSub">0.00</span></strong></div><div style="display: flex; justify-content: space-between;"><span>Input GST:</span><strong>₹<span id="iTax">0.00</span></strong></div><div style="display: flex; justify-content: space-between;"><span>Net Payable:</span><strong>₹<span id="iNet">0.00</span></strong></div></div></div><div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px;"><button type="button" class="btn-aptivo-outline" onclick="closeModal('invoice')">Cancel</button><button type="submit" class="btn-aptivo-primary">Post Vendor Invoice to GL</button></div></form></div></div>
+<script>
+const el = id => document.getElementById(id);
+const openModal = id => el(id).classList.add('show');
+const closeModal = id => el(id).classList.remove('show');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => Number(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const day = d => d ? d.split('-').reverse().join('-') : '-';
+const labels = {issued: 'Issued', partially_received: 'Partially Received', received: 'Received', billed: 'Invoiced', cancelled: 'Cancelled'};
+const badges = {issued: 'badge-connect', partially_received: 'badge-engage', received: 'badge-engage', billed: 'badge-success', cancelled: 'badge-engage'};
+const vendors = ['ABC Traders', 'SecureGuard Services', 'Global Solutions'];
+const heads = ['Repairs & Maintenance', 'Security Services', 'Electricity Charges'];
+const item = (description, hsn, qty, price, tax = 18, received = 0, billed = 0) => ({description, hsn, qty, price, tax, received, billed});
+const approvedPrs = [{no: 'PR-2026-0002', title: 'Clubhouse AC servicing', vendor: 'Global Solutions', head: 'Repairs & Maintenance', items: [item('AC service visit', '9987', 4, 1500)]}];
+const data = [
+  {no: 'PO-2026-0003', date: '2026-12-08', vendor: 'ABC Traders', pr: 'PR-2026-0004', head: 'Repairs & Maintenance', delivery: '2026-12-20', delTerms: 'Deliver to society office', payTerms: '50% on delivery, 50% in 15 days', status: 'issued', bill: null, items: [item('Dome camera 4MP', '8525', 6, 4500)]},
+  {no: 'PO-2026-0002', date: '2026-12-03', vendor: 'SecureGuard Services', pr: '-', head: 'Security Services', delivery: '2026-12-10', delTerms: '', payTerms: '', status: 'partially_received', bill: null, items: [item('Uniform set', '6203', 10, 1800, 12, 6)]},
+  {no: 'PO-2026-0001', date: '2026-11-25', vendor: 'Global Solutions', pr: 'PR-2026-0001', head: 'Repairs & Maintenance', delivery: '2026-11-30', delTerms: '', payTerms: '', status: 'billed', bill: {no: 'INV-2026-101', total: 17700, paid: false}, items: [item('Pump repair', '9987', 1, 15000, 18, 1, 1)]}
+];
+const lineTotal = i => i.qty * i.price * (1 + i.tax / 100);
+const poTotal = r => r.items.reduce((t, i) => t + lineTotal(i), 0);
+const find = no => data.find(r => r.no === no);
+let current = null, row = null;
+const canReceive = r => ['issued', 'partially_received'].includes(r.status);
+function render() {
+  const q = el('fSearch').value.toLowerCase(), st = el('fStatus').value;
+  const list = data.filter(r => (!st || r.status === st) && (r.no + ' ' + r.vendor).toLowerCase().includes(q));
+  el('rows').innerHTML = list.map(r => `<tr><td><a href="javascript:void(0)" onclick="view('${r.no}')"><strong>${r.no}</strong></a></td><td style="white-space: nowrap;">${day(r.date)}</td>
+    <td><strong>${esc(r.vendor)}</strong></td><td>${r.pr}</td><td style="text-align: right;"><strong>₹${money(poTotal(r))}</strong></td>
+    <td><span class="aptivo-badge ${badges[r.status]}">${labels[r.status]}</span></td>
+    <td style="white-space: nowrap;"><button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="view('${r.no}')">View</button>
+    <button class="btn-aptivo-outline" style="padding: 4px 10px;" onclick="alert('Print ${r.no}')">Print</button>
+    ${canReceive(r) ? `<button class="btn-aptivo-primary" style="padding: 4px 10px;" onclick="receive('${r.no}')">+ GR/SR</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7">No purchase orders found.</td></tr>';
+  el('count').textContent = `Showing ${list.length} of ${data.length} entries`;
+}
+function receive(no) {
+  const r = find(no); r.items.forEach(i => i.received = i.qty); r.status = 'received';
+  alert('GR/SR recorded for ' + no + ' (mock: all items received).'); render(); if (current === r) view(no);
+}
+function cancel(no) { if (confirm('Cancel this PO?')) { find(no).status = 'cancelled'; closeModal('view'); render(); } }
+function view(no) {
+  const r = current = find(no);
+  el('viewTitle').textContent = `${r.no} — ${r.vendor}`;
+  const unbilled = r.items.filter(i => i.received > i.billed);
+  el('viewBody').innerHTML = `<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px;">
+    <div><div class="aptivo-panel-sub">PO Date</div><strong>${day(r.date)}</strong></div><div><div class="aptivo-panel-sub">Expected Delivery</div><strong>${day(r.delivery)}</strong></div>
+    <div><div class="aptivo-panel-sub">Expense Head</div><strong>${esc(r.head)}</strong></div><div><div class="aptivo-panel-sub">Status / PR</div><strong>${labels[r.status]} (${r.pr})</strong></div>
+    ${r.delTerms ? `<div style="grid-column: span 2;"><div class="aptivo-panel-sub">Delivery Terms</div>${esc(r.delTerms)}</div>` : ''}${r.payTerms ? `<div style="grid-column: span 2;"><div class="aptivo-panel-sub">Payment Terms</div>${esc(r.payTerms)}</div>` : ''}</div>
+    <div style="overflow-x: auto;"><table class="aptivo-table"><thead><tr><th>#</th><th>Description</th><th>HSN</th><th>Ord</th><th>Recv</th><th>Billed</th><th>Cost</th><th>GST</th><th>Total</th></tr></thead><tbody>
+    ${r.items.map((i, n) => `<tr><td>${n + 1}</td><td>${esc(i.description)}</td><td>${esc(i.hsn) || '-'}</td><td>${i.qty.toFixed(2)}</td><td>${i.received.toFixed(2)}</td><td>${i.billed.toFixed(2)}</td><td>₹${money(i.price)}</td><td>${i.tax}%</td><td><strong>₹${money(lineTotal(i))}</strong></td></tr>`).join('')}
+    <tr><td colspan="8" style="text-align: right;"><strong>Grand Total</strong></td><td><strong>₹${money(poTotal(r))}</strong></td></tr></tbody></table></div>
+    <p><strong>Goods/Service Receipts:</strong> ${r.items.some(i => i.received) ? '<span class="aptivo-badge badge-engage">GR-' + r.no.slice(-4) + '</span>' : '<span class="aptivo-panel-sub">None yet</span>'}</p>
+    ${r.bill ? `<div class="aptivo-callout" style="display: flex; justify-content: space-between; align-items: center;"><div><strong>Linked Vendor Bill:</strong> #${esc(r.bill.no)} (₹${money(r.bill.total)})</div><div style="display: flex; gap: 8px;"><button class="btn-aptivo-outline" onclick="alert('Opens bill')">View Bill</button>${r.bill.paid ? '' : '<button class="btn-aptivo-primary" onclick="alert(\'Opens Payment Voucher\')">Pay (PV)</button>'}</div></div>` : ''}`;
+  el('viewLeft').innerHTML = `<button class="btn-aptivo-outline" onclick="alert('Print ${r.no}')">Print PO</button>` +
+    (canReceive(r) ? `<button class="btn-aptivo-outline" onclick="receive('${r.no}')">+ Record GR/SR</button>` : '') +
+    (unbilled.length && r.status !== 'cancelled' ? '<button class="btn-aptivo-primary" onclick="openInvoice()">+ Create Vendor Invoice</button>' : '') +
+    (r.status === 'issued' ? `<button class="btn-aptivo-outline" style="color: var(--aptivo-danger);" onclick="cancel('${r.no}')">Cancel PO</button>` : '');
+  openModal('view');
+}
+// ---- create PO ----
+function openPo() {
+  el('oNo').value = 'PO-2026-' + String(data.length + 1).padStart(4, '0');
+  el('oPr').innerHTML = '<option value="">-- Direct PO --</option>' + approvedPrs.map(p => `<option value="${p.no}">${p.no} - ${p.title}</option>`).join('');
+  el('oVendor').innerHTML = '<option value="">-- Select Vendor --</option>' + vendors.map(v => `<option>${v}</option>`).join('');
+  el('oHead').innerHTML = '<option value="">-- Select Expense Ledger --</option>' + heads.map(h => `<option>${h}</option>`).join('');
+  ['oDelivery', 'oDelTerms', 'oPayTerms'].forEach(i => el(i).value = '');
+  seedFromPr(); openModal('po');
+}
+function seedFromPr() {
+  const p = approvedPrs.find(x => x.no === el('oPr').value);
+  if (p) { el('oVendor').value = p.vendor; el('oHead').value = p.head; }
+  el('oItems').innerHTML = ''; (p ? p.items : [item('', '', 1, 0)]).forEach(addPoItem);
+}
+function addPoItem(i = item('', '', 1, 0)) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input class="form-control" required value="${esc(i.description)}"></td><td><input class="form-control" value="${esc(i.hsn)}"></td>
+    <td><input type="number" class="form-control" step="0.01" min="0.01" value="${i.qty}"></td><td><input type="number" class="form-control" step="0.01" min="0" value="${i.price}"></td>
+    <td><input type="number" class="form-control" step="0.01" min="0" max="100" value="${i.tax}"></td><td class="amt" style="text-align: right;">0.00</td>
+    <td><button type="button" class="btn-aptivo-outline" style="padding: 2px 8px;" onclick="this.closest('tr').remove(); recalcPo()">&times;</button></td>`;
+  el('oItems').appendChild(tr); recalcPo();
+}
+const readItems = body => Array.from(el(body).rows).map(tr => { const x = tr.querySelectorAll('input:not([type=hidden])'); return item(x[0].value, x[1].value, Number(x[2].value) || 0, Number(x[3].value) || 0, Number(x[4].value) || 0); });
+function sums(items) { const sub = items.reduce((t, i) => t + i.qty * i.price, 0), tax = items.reduce((t, i) => t + i.qty * i.price * i.tax / 100, 0); return {sub, tax}; }
+function recalcPo() {
+  const items = readItems('oItems'), {sub, tax} = sums(items);
+  Array.from(el('oItems').rows).forEach((tr, n) => tr.querySelector('.amt').textContent = money(lineTotal(items[n])));
+  el('oSub').textContent = money(sub); el('oTax').textContent = money(tax); el('oGrand').textContent = money(sub + tax);
+}
+function savePo(e) {
+  e.preventDefault();
+  const p = el('oPr').value;
+  data.unshift({no: el('oNo').value, date: el('oDate').value, vendor: el('oVendor').value, pr: p || '-', head: el('oHead').value, delivery: el('oDelivery').value, delTerms: el('oDelTerms').value, payTerms: el('oPayTerms').value, status: 'issued', bill: null, items: readItems('oItems')});
+  closeModal('po'); render();
+}
+// ---- vendor invoice ----
+function openInvoice() {
+  closeModal('view');
+  el('iVendor').value = current.vendor; el('iNo').value = ''; el('iTds').value = '0.00';
+  el('iLines').innerHTML = current.items.filter(i => i.received > i.billed).map(i => `<tr><td><input class="form-control" required value="${esc(i.description)}"></td><td><input class="form-control" readonly value="${esc(i.hsn)}"></td>
+    <td><input type="number" class="form-control" step="0.01" min="0.01" max="${i.received - i.billed}" value="${i.received - i.billed}"></td><td><input type="number" class="form-control" step="0.01" min="0" value="${i.price}"></td>
+    <td><input type="number" class="form-control" step="0.01" min="0" max="100" value="${i.tax}"></td><td class="amt" style="text-align: right;">0.00</td></tr>`).join('');
+  recalcInv(); openModal('invoice');
+}
+function recalcInv() {
+  const items = readItems('iLines'), {sub, tax} = sums(items), tds = Number(el('iTds').value) || 0;
+  Array.from(el('iLines').rows).forEach((tr, n) => tr.querySelector('.amt').textContent = money(lineTotal(items[n])));
+  el('iSub').textContent = money(sub); el('iTax').textContent = money(tax); el('iNet').textContent = money(Math.max(0, sub + tax - tds));
+}
+function saveInvoice(e) {
+  e.preventDefault();
+  const items = readItems('iLines'), {sub, tax} = sums(items);
+  Array.from(el('iLines').rows).forEach((tr, n) => { const mine = current.items.filter(i => i.received > i.billed)[n]; mine.billed += items[n].qty; });
+  current.bill = {no: el('iNo').value, total: sub + tax - (Number(el('iTds').value) || 0), paid: false};
+  if (current.items.every(i => i.billed >= i.qty)) current.status = 'billed';
+  closeModal('invoice'); render(); view(current.no);
+}
+render();
+</script></body></html>
